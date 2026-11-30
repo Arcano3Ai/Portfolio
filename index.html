@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sergio Pérez — AI Business Solutions &amp; Commercial Systems</title>
+  <meta name="description" content="Sergio Pérez · Arcano: IA aplicada y sistemas comerciales. Reducimos el CAC y la fatiga creativa con embudos diseñados para convertir." />
+  <meta name="theme-color" content="#070709" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Sergio Pérez · Arcano — AI Business Solutions" />
+  <meta property="og:description" content="IA aplicada y sistemas comerciales: bajamos el CAC y frenamos la fatiga creativa." />
+  <!-- TODO antes de publicar: añadir og:url y og:image con URL absoluta https:// (imagen < 300KB) -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#070709',
+            velvet: '#4a0813',
+            crimson: '#6b0f1a',
+            gold: '#d4af37',
+            champagne: '#f3d98b',
+            ivory: '#f5f0e6',
+          },
+          fontFamily: {
+            cinzel: ['"Cinzel"', 'serif'],
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+        },
+      },
+    };
+
+    window.resolveSergioPhoto = function (img) {
+      const idx = parseInt(img.dataset.try || '0', 10);
+      const candidates = [
+        'sergio.jpg',
+        'Sergio.jpg',
+        'sergio.jpg.jpg',
+        'Sergio.jpg.jpg',
+        'assets/sergio.jpg',
+        'assets/Sergio.jpg',
+        'sergio.jpeg',
+        'Sergio.jpeg',
+        'sergio.png',
+        'Sergio.png'
+      ];
+      if (idx < candidates.length) {
+        img.dataset.try = String(idx + 1);
+        img.src = candidates[idx];
+      } else {
+        img.style.display = 'none';
+      }
+    };
+
+    window.resolveArcanoPhoto = function (img) {
+      const idx = parseInt(img.dataset.try || '0', 10);
+      const candidates = [
+        'arcano.jpg',
+        'Arcano.jpg',
+        'arcano.jpg.jpg',
+        'Arcano.jpg.jpg',
+        'assets/arcano.jpg',
+        'assets/Arcano.jpg',
+        'arcano.png',
+        'Arcano.png'
+      ];
+      if (idx < candidates.length) {
+        img.dataset.try = String(idx + 1);
+        img.src = candidates[idx];
+      } else {
+        img.onerror = null;
+        img.src = 'https://placehold.co/1200x675/19050a/f3d98b?text=ARCANO+5-ANGLE+TURNAROUND+SHEET';
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #070709;
+      color: #f5f0e6;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070709;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #6b0f1a;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #d4af37;
+    }
+
+    .reveal-card {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-crimson selection:text-champagne">
+
+  <!-- Partículas doradas ambientales -->
+  <canvas id="gold-particles" class="fixed inset-0 pointer-events-none z-10"></canvas>
+
+  <!-- =====================================================================
+       CIMA • 1. BARRA SUPERIOR
+       ===================================================================== -->
+  <header id="top-nav" class="fixed top-0 left-0 right-0 z-40 h-16 px-4 sm:px-8 flex items-center justify-between bg-obsidian/90 backdrop-blur-md border-b border-gold/25">
+    <a href="#top-stage" onclick="replayIntro(event)" class="flex items-center gap-3 group">
+      <div class="w-9 h-9 rounded-full overflow-hidden border border-gold/70 bg-velvet flex items-center justify-center shrink-0">
+        <img
+          src="sergio.jpg"
+          alt="Sergio Pérez"
+          class="w-full h-full object-cover object-top"
+          onerror="resolveSergioPhoto(this)"
+        />
+      </div>
+      <div>
+        <div class="font-cinzel text-xs sm:text-sm tracking-[0.2em] uppercase text-ivory group-hover:text-champagne transition-colors">
+          Sergio Pérez <span class="text-gold">· Arcano</span>
+        </div>
+        <div data-i18n="navSubtitle" class="text-[10px] text-ivory/60 tracking-wider">AI Business Solutions • Commercial Systems</div>
+      </div>
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-5 text-[11px] font-cinzel tracking-[0.16em] uppercase text-ivory/80 whitespace-nowrap">
+      <a href="#reel-stage" onclick="jumpToSection(event, 'reel-stage')" data-i18n="nav5" class="hover:text-champagne transition-colors">Main Reel</a>
+      <a href="#sec-anatomy" onclick="jumpToSection(event, 'sec-anatomy')" data-i18n="navAnatomy" class="hover:text-champagne transition-colors">Retention (98.7%)</a>
+      <a href="#sec-arcano" onclick="jumpToSection(event, 'sec-arcano')" data-i18n="nav3" class="hover:text-champagne transition-colors">Funnel &amp; AI Fixes</a>
+      <a href="#sec-cta" onclick="jumpToSection(event, 'sec-cta')" data-i18n="navCta" class="text-gold hover:text-champagne transition-colors">Execution</a>
+      <a href="#sec-direction" onclick="jumpToSection(event, 'sec-direction')" data-i18n="nav1" class="hover:text-champagne transition-colors">Direct Line</a>
+    </nav>
+
+    <div class="flex items-center gap-2 sm:gap-2.5 whitespace-nowrap">
+      <div class="relative">
+        <button
+          id="datos-toggle-btn"
+          type="button"
+          onclick="toggleDatosPanel(event)"
+          data-i18n="navDatos"
+          class="px-3.5 py-1.5 rounded-full bg-velvet/70 hover:bg-velvet border border-gold/50 text-[11px] font-cinzel tracking-widest uppercase text-champagne transition-all cursor-pointer whitespace-nowrap"
+        >
+          Contact
+        </button>
+
+        <div id="datos-panel" class="hidden absolute right-0 mt-3 w-80 rounded-2xl bg-[#0d0a0e]/95 backdrop-blur-xl border border-gold/45 p-5 shadow-[0_24px_60px_rgba(0,0,0,0.95)] z-50 text-left space-y-3 whitespace-normal">
+          <div data-i18n="datosHeader" class="font-cinzel text-xs tracking-[0.2em] uppercase text-gold border-b border-gold/25 pb-2">
+            Executive Contact &amp; Links
+          </div>
+          <a data-wa-cta="1" href="https://wa.me/528121912778?text=Hello%20Sergio%2C%20I%27m%20%5BName%5D%20from%20%5BCompany%5D.%20I%27m%20interested%20in%20your%20Applied%20AI%20and%20Commercial%20Marketing%20services%20and%20would%20like%20to%20schedule%20a%20brief%20conversation." target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-xl bg-white/5 hover:bg-velvet/55 border border-white/10 text-xs text-ivory transition-colors">
+            <span>WhatsApp Direct</span>
+            <span class="font-mono text-champagne">+52 8121912778 ↗</span>
+          </a>
+          <a href="mailto:soporte@agenteweb.com.mx" class="flex items-center justify-between p-2.5 rounded-xl bg-white/5 hover:bg-velvet/55 border border-white/10 text-xs text-ivory transition-colors">
+            <span>Email</span>
+            <span class="font-mono text-ivory/85 truncate max-w-[165px]">soporte@agenteweb.com.mx</span>
+          </a>
+          <div class="grid grid-cols-1 gap-2 pt-1 text-[11px] font-mono">
+            <a href="https://agenteweb.com.mx/#precios" target="_blank" rel="noopener noreferrer" data-i18n="navWebsite" class="p-2 rounded-lg bg-velvet/45 hover:bg-velvet/70 border border-gold/45 text-champagne text-center">Website</a>
+            <a href="https://www.credly.com/users/sergio-perez.308a1066" target="_blank" rel="noopener noreferrer" class="p-2 rounded-lg bg-white/5 hover:bg-velvet/50 border border-gold/30 text-champagne text-center">Credly ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <a data-wa-cta="1" href="https://wa.me/528121912778?text=Hello%20Sergio%2C%20I%27m%20%5BName%5D%20from%20%5BCompany%5D.%20I%27m%20interested%20in%20your%20Applied%20AI%20and%20Commercial%20Marketing%20services%20and%20would%20like%20to%20schedule%20a%20brief%20conversation." target="_blank" rel="noopener noreferrer" class="hidden md:inline-flex items-center px-3 py-1.5 rounded-full bg-white/5 hover:bg-velvet/50 border border-white/10 text-[10px] font-mono uppercase tracking-wider text-champagne transition-colors whitespace-nowrap">
+        WhatsApp
+      </a>
+      <a href="mailto:soporte@agenteweb.com.mx" class="hidden xl:inline-flex items-center px-3 py-1.5 rounded-full bg-white/5 hover:bg-velvet/50 border border-white/10 text-[10px] font-mono text-ivory/85 transition-colors whitespace-nowrap">
+        soporte@agenteweb.com.mx
+      </a>
+      <a href="https://agenteweb.com.mx/#precios" target="_blank" rel="noopener noreferrer" data-i18n="navWebsite" class="hidden lg:inline-flex items-center px-3 py-1.5 rounded-full bg-velvet/45 hover:bg-velvet/70 border border-gold/40 text-[10px] font-mono uppercase tracking-wider text-gold transition-colors whitespace-nowrap">
+        Website
+      </a>
+
+      <button
+        id="nav-lang-btn"
+        type="button"
+        onclick="toggleLang()"
+        class="px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/20 text-[10px] font-mono tracking-widest uppercase text-ivory/85 cursor-pointer whitespace-nowrap"
+      >
+        ESPAÑOL
+      </button>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       CIMA • 2. ESCENARIO HERO & VIDEO DE APERTURA (clip2.mp4)
+       ===================================================================== -->
+  <section id="top-stage" class="relative w-full min-h-screen pt-28 pb-16 px-4 bg-black overflow-hidden flex items-center justify-center">
+    <!-- Fondo desenfocado sincronizado para encuadres horizontales -->
+    <video
+      id="top-video-bg"
+      class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-25 blur-2xl scale-110"
+      src="clip2.mp4"
+      muted
+      playsinline
+      preload="auto"
+    ></video>
+
+    <!-- Video principal de apertura -->
+    <video
+      id="top-video"
+      class="relative z-10 w-full max-w-6xl max-h-[82vh] object-contain rounded-2xl shadow-[0_24px_80px_rgba(0,0,0,0.95)]"
+      src="clip2.mp4"
+      playsinline
+      preload="auto"
+    ></video>
+
+    <!-- Tarjeta Hero superpuesta dentro del propio escenario de altura completa -->
+    <div id="start-overlay" class="absolute inset-0 pt-24 pb-10 px-4 z-30 flex items-center justify-center bg-obsidian/88 backdrop-blur-md transition-opacity duration-500">
+      <div class="max-w-3xl w-full rounded-3xl bg-gradient-to-br from-[#19050a]/95 via-obsidian/95 to-[#120d08]/95 border border-gold/45 p-8 sm:p-12 text-center shadow-[0_28px_80px_rgba(0,0,0,0.95)]">
+        <span data-i18n="heroEyebrow" class="inline-block px-4 py-1.5 rounded-full text-xs font-cinzel uppercase tracking-[0.24em] bg-velvet/70 text-champagne border border-gold/40 mb-5">
+          Applied AI &amp; Commercial Systems
+        </span>
+
+        <h1 data-i18n="heroTitle" class="font-cinzel text-4xl sm:text-6xl text-ivory font-bold tracking-wide leading-tight mb-5">
+          Sergio Pérez · Arcano
+        </h1>
+
+        <p data-i18n="heroIntro" class="text-lg sm:text-2xl text-ivory/90 font-light leading-snug mb-8 max-w-2xl mx-auto">
+          Your sales funnel is leaking budget in the first 3 seconds. We fix high CAC, ad fatigue, and disconnected AI with conversion-engineered systems.
+        </p>
+
+        <div class="flex items-center justify-center">
+          <button
+            type="button"
+            onclick="startExperience()"
+            class="w-full sm:w-auto px-11 py-4 rounded-full bg-gradient-to-r from-velvet via-crimson to-velvet border-2 border-gold text-champagne font-cinzel font-semibold text-sm sm:text-base uppercase tracking-[0.22em] hover:scale-105 hover:border-champagne transition-all shadow-[0_0_30px_rgba(212,175,55,0.35)] cursor-pointer"
+          >
+            ▶ <span data-i18n="startBtn">Start Experience</span>
+          </button>
+        </div>
+
+        <p data-i18n="heroHint" class="mt-6 text-sm text-ivory/65 font-serif italic">
+          Sound on • Auto-scrolls to the full showcase reel.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       CUERPO • 3. RECORRIDO ASCENDENTE DE ABAJO HACIA ARRIBA
+       ===================================================================== -->
+  <main id="sections-root" class="relative z-20 max-w-6xl mx-auto px-4 sm:px-8 py-24 space-y-24 border-y border-gold/20"></main>
+
+  <!-- =====================================================================
+       BASE / FONDO • 4. VIDEO INFERIOR (ARCANO MAIN REEL + SELECTOR DE RED SOCIAL)
+       ===================================================================== -->
+  <section id="reel-stage" class="relative w-full min-h-screen pt-20 pb-8 px-4 overflow-hidden bg-black select-none flex flex-col items-center justify-center">
+    <!-- Resplandor ambiental sutil dorado/carmesí detrás del marco -->
+    <div class="pointer-events-none absolute w-[360px] sm:w-[540px] h-[72vh] rounded-full bg-gradient-to-tr from-velvet/35 via-gold/10 to-crimson/30 blur-3xl"></div>
+
+    <!-- Botón directo a Tienda Arcano arriba del video -->
+    <div class="relative z-20 mb-4 flex items-center justify-center">
+      <a
+        href="https://arcanosolutions.com/tienda/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-velvet via-crimson to-velvet border border-gold/70 hover:border-champagne text-champagne font-cinzel text-xs sm:text-sm uppercase tracking-[0.2em] shadow-[0_0_24px_rgba(212,175,55,0.28)] hover:scale-105 transition-all"
+      >
+        <span data-i18n="storeBtn">Visit Arcano Store</span>
+        <span>↗</span>
+      </a>
+    </div>
+
+    <!-- Contenedor principal: Selector lateral izquierdo + Marco adaptativo centrado -->
+    <div id="reel-stage-carousel" class="relative z-10 w-full max-w-7xl flex flex-col xl:grid xl:grid-cols-[1fr_auto_1fr] items-center justify-center gap-4 xl:gap-6">
+      <!-- Panel lateral izquierdo: Badge + Selector de Red Social (no empuja el video hacia arriba) -->
+      <aside class="z-20 w-full xl:w-auto xl:justify-self-end flex flex-col items-center xl:items-stretch justify-center gap-2 shrink-0">
+        <div id="reel-stage-badge" class="px-3.5 py-2 rounded-2xl bg-obsidian/90 backdrop-blur-md border border-gold/35 flex items-center justify-center gap-2 text-[11px] font-mono text-champagne shadow-lg">
+          <span class="text-gold font-semibold">ARCANO</span>
+          <span class="text-white/25">•</span>
+          <span id="reel-stage-title" class="font-cinzel tracking-wider text-ivory">MAIN SHOWCASE REEL</span>
+        </div>
+
+        <div id="platform-switcher" class="p-1.5 rounded-2xl bg-obsidian/90 backdrop-blur-md border border-gold/35 flex flex-wrap xl:flex-col items-center xl:items-stretch justify-center gap-1.5 shadow-lg">
+          <div data-i18n="adPreviewLabel" class="hidden xl:block px-2.5 pt-1 pb-0.5 text-[9px] font-mono uppercase tracking-[0.2em] text-gold/80">
+            Ad Preview
+          </div>
+          <button type="button" data-platform="clean" onclick="setSocialPlatform('clean')" class="platform-pill px-3 py-1.5 rounded-xl text-[11px] font-mono uppercase tracking-wider bg-velvet text-champagne border border-gold/50 transition-all cursor-pointer flex items-center justify-between gap-2">
+            <span>Clean</span>
+            <span class="hidden xl:inline text-[9px] opacity-70">RAW</span>
+          </button>
+          <button type="button" data-platform="youtube" onclick="setSocialPlatform('youtube')" class="platform-pill px-3 py-1.5 rounded-xl text-[11px] font-mono uppercase tracking-wider text-ivory/75 hover:text-ivory border border-transparent transition-all cursor-pointer flex items-center justify-between gap-2">
+            <span class="flex items-center gap-1.5"><span class="inline-block w-2 h-2 rounded-full bg-red-500"></span> YouTube</span>
+            <span class="hidden xl:inline text-[9px] opacity-60">AD</span>
+          </button>
+          <button type="button" data-platform="instagram" onclick="setSocialPlatform('instagram')" class="platform-pill px-3 py-1.5 rounded-xl text-[11px] font-mono uppercase tracking-wider text-ivory/75 hover:text-ivory border border-transparent transition-all cursor-pointer flex items-center justify-between gap-2">
+            <span class="flex items-center gap-1.5"><span class="inline-block w-2 h-2 rounded-full bg-pink-500"></span> Instagram</span>
+            <span class="hidden xl:inline text-[9px] opacity-60">AD</span>
+          </button>
+          <button type="button" data-platform="facebook" onclick="setSocialPlatform('facebook')" class="platform-pill px-3 py-1.5 rounded-xl text-[11px] font-mono uppercase tracking-wider text-ivory/75 hover:text-ivory border border-transparent transition-all cursor-pointer flex items-center justify-between gap-2">
+            <span class="flex items-center gap-1.5"><span class="inline-block w-2 h-2 rounded-full bg-blue-500"></span> Facebook</span>
+            <span class="hidden xl:inline text-[9px] opacity-60">AD</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Marco adaptativo sin franjas negras: se ajusta al aspect-ratio exacto del video y muestra UI nativa acorde a cada red social -->
+      <div
+        id="phone-mockup-frame"
+        data-mode="landscape"
+        class="relative z-10 w-fit max-w-[92vw] rounded-[24px] p-[7px] bg-gradient-to-b from-zinc-700 via-zinc-900 to-zinc-800 border border-gold/45 shadow-[0_30px_90px_rgba(0,0,0,0.98),0_0_45px_rgba(212,175,55,0.14)] flex flex-col items-center justify-center"
+      >
+        <!-- Botones laterales metálicos (visibles solo en modo celular vertical) -->
+        <div id="phone-btn-1" class="hidden absolute -left-[3px] top-24 w-[3px] h-9 rounded-l bg-zinc-600"></div>
+        <div id="phone-btn-2" class="hidden absolute -left-[3px] top-36 w-[3px] h-14 rounded-l bg-zinc-600"></div>
+        <div id="phone-btn-3" class="hidden absolute -left-[3px] top-52 w-[3px] h-14 rounded-l bg-zinc-600"></div>
+        <div id="phone-btn-4" class="hidden absolute -right-[3px] top-40 w-[3px] h-20 rounded-r bg-zinc-600"></div>
+
+        <!-- Barra superior de red social (Instagram / Facebook / YouTube Ad header) -->
+        <div id="social-top-bar" class="hidden w-full bg-[#111115] border-b border-white/10 px-3.5 py-2 flex items-center justify-between gap-3 text-xs rounded-t-[18px]">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div id="social-avatar-ring" class="p-[1.5px] rounded-full bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 shrink-0">
+              <img src="sergio.jpg" alt="Sergio Pérez" onerror="resolveSergioPhoto(this)" class="w-7 h-7 rounded-full object-cover object-top bg-zinc-900 block" />
+            </div>
+            <div class="leading-tight truncate">
+              <div class="font-semibold text-white text-[11px] flex items-center gap-1 truncate">
+                <span>Sergio Pérez · Arcano</span>
+                <span id="social-verified-badge" class="text-[10px] text-sky-400">✔</span>
+              </div>
+              <div id="social-sub-label" class="text-[10px] text-zinc-300 font-medium">Sponsored · 🌐</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span id="social-platform-tag" class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-white/10 text-zinc-200">Sponsored</span>
+            <span class="text-zinc-400 text-xs px-1">•••</span>
+          </div>
+        </div>
+
+        <!-- Pantalla interna (abrazada al tamaño exacto del video, cero espacios negros) -->
+        <div id="phone-screen-inner" class="relative overflow-hidden bg-black flex items-center justify-center transition-all duration-500">
+          <!-- Dynamic Island (visible solo en modo celular vertical y vista Clean) -->
+          <div id="phone-island" class="hidden pointer-events-none absolute top-2.5 left-1/2 -translate-x-1/2 z-20 w-24 h-4 rounded-full bg-black/90 border border-white/10 flex items-center justify-end px-2 shadow-md">
+            <span class="w-2 h-2 rounded-full bg-zinc-800 ring-1 ring-indigo-500/40"></span>
+          </div>
+
+          <!-- Header superior sutil dentro de pantalla vertical para Shorts / Reels -->
+          <div id="social-vertical-top" class="hidden pointer-events-none absolute top-3 inset-x-3.5 z-20 flex items-center justify-between text-white drop-shadow">
+            <span id="social-vertical-mode-label" class="text-[11px] font-bold tracking-wide">Reels</span>
+            <span id="social-vertical-sponsored-pill" class="px-2 py-0.5 rounded bg-black/55 backdrop-blur-md border border-white/20 text-[9px] font-semibold tracking-wide text-white/95">Sponsored</span>
+          </div>
+
+          <!-- Video principal ajustado exactamente a sus dimensiones reales sin bandas negras -->
+          <video
+            id="bottom-video"
+            class="block w-[88vw] max-w-[820px] aspect-video object-contain bg-black"
+            src="reel_completo_web.mp4"
+            controls
+            playsinline
+            preload="metadata"
+          ></video>
+
+          <!-- Overlay estilo Reels / Shorts / Facebook Reels Ads (elevado sobre la barra de controles nativa) -->
+          <div id="social-vertical-overlay" class="hidden pointer-events-none absolute inset-x-0 bottom-12 z-20 p-3.5 pt-12 bg-gradient-to-t from-black/95 via-black/55 to-transparent flex items-end justify-between text-white">
+            <div class="space-y-1.5 max-w-[78%]">
+              <div class="flex items-center gap-2">
+                <img src="sergio.jpg" alt="Sergio Pérez" onerror="resolveSergioPhoto(this)" class="w-6 h-6 rounded-full object-cover object-top border border-white/60 shrink-0" />
+                <div class="min-w-0 leading-tight">
+                  <div class="text-[11px] font-semibold truncate">Sergio Pérez · Arcano</div>
+                  <div id="social-vertical-sponsored-sub" class="text-[9px] text-white/80 font-medium">Sponsored</div>
+                </div>
+                <span id="social-follow-pill" class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-red-600 text-white shrink-0">Subscribe</span>
+              </div>
+              <p id="social-vertical-caption" class="text-[11px] text-white/95 leading-snug line-clamp-2">Engineered 0–3s hook &amp; beat-synced retention creative.</p>
+              <div id="social-vertical-cta-bar" class="w-full px-3 py-1.5 rounded-lg bg-[#1877F2] text-white text-[10px] font-semibold flex items-center justify-between shadow-md">
+                <span id="social-vertical-cta-text">Learn More</span>
+                <span>›</span>
+              </div>
+            </div>
+            <div class="flex flex-col items-center gap-2.5 text-xs text-white/95 shrink-0">
+              <div class="flex flex-col items-center"><span id="social-v-icon-1">♥</span><span class="text-[9px] font-mono">98.7%</span></div>
+              <div class="flex flex-col items-center"><span id="social-v-icon-2">💬</span><span class="text-[9px] font-mono">412</span></div>
+              <div class="flex flex-col items-center"><span id="social-v-icon-3">↗</span><span class="text-[9px] font-mono">Share</span></div>
+            </div>
+          </div>
+
+          <!-- Barra inferior estilo iOS (visible solo en modo celular vertical y vista Clean) -->
+          <div id="phone-home-bar" class="hidden pointer-events-none absolute bottom-1.5 left-1/2 -translate-x-1/2 z-20 w-28 h-1 rounded-full bg-white/45"></div>
+        </div>
+
+        <!-- Barra inferior de red social (YouTube / Instagram / Facebook Ad CTA & engagement bar) -->
+        <div id="social-bottom-bar" class="hidden w-full bg-[#111115] border-t border-white/10 px-3.5 py-2 text-xs text-zinc-200 rounded-b-[18px]">
+          <div id="social-bottom-content" class="flex items-center justify-between gap-2"></div>
+        </div>
+      </div>
+    </div>
+
+    <button
+      id="audio-unlock-pill"
+      type="button"
+      onclick="forceBottomAudio()"
+      class="hidden absolute top-20 right-6 z-20 px-4 py-2 rounded-full bg-black/90 backdrop-blur-md border border-gold text-xs font-cinzel tracking-widest uppercase text-champagne shadow-lg hover:bg-velvet transition-all cursor-pointer"
+    >
+      🔊 Enable Audio / Activar Sonido
+    </button>
+  </section>
+
+  <!-- =====================================================================
+       SCRIPT PRINCIPAL
+       ===================================================================== -->
+  <script>
+    (function () {
+      let lang = 'en';
+      let isDescending = false;
+      let descentRafId = null;
+      let introPlaying = false;
+
+      const COPY = {
+        en: {
+          heroEyebrow: 'Applied AI • Funnels & Paid Acquisition',
+          heroTitle: 'Sergio Pérez · Arcano',
+          heroIntro: 'Your sales funnel is leaking budget in the first 3 seconds. We fix high CAC, ad fatigue, and disconnected AI with conversion-engineered systems.',
+          startBtn: 'Start Experience',
+          heroHint: 'Sound on • Auto-scrolls to the full showcase reel.',
+          navSubtitle: 'AI Business Solutions • Commercial Systems',
+          nav1: 'Direct Line',
+          nav2: 'Funnel & AI Fixes',
+          navCta: 'Execution',
+          nav3: 'Funnel & AI Fixes',
+          navAnatomy: 'Retention (98.7%)',
+          nav4: 'Contact',
+          nav5: 'Main Reel',
+          navDatos: 'Contact',
+          navWebsite: 'Website',
+          datosHeader: 'Executive Contact & Links',
+          navReplay: 'Replay Intro',
+          adPreviewLabel: 'Ad Format',
+          storeBtn: 'Visit Arcano Store',
+          langBtn: 'ESPAÑOL',
+          pillar: 'FIX'
+        },
+        es: {
+          heroEyebrow: 'IA Aplicada • Embudos de Venta y Adquisición',
+          heroTitle: 'Sergio Pérez · Arcano',
+          heroIntro: 'Tu embudo de ventas fuga presupuesto en los primeros 3 segundos. Bajamos el CAC y frenamos la fatiga creativa con sistemas medibles.',
+          startBtn: 'Iniciar Experiencia',
+          heroHint: 'Con audio • Baja automáticamente al reel completo.',
+          navSubtitle: 'Soluciones de IA • Sistemas Comerciales',
+          nav1: 'Línea Directa',
+          nav2: 'Embudos e IA',
+          navCta: 'Ejecución',
+          nav3: 'Embudos e IA',
+          navAnatomy: 'Retención (98.7%)',
+          nav4: 'Contacto',
+          nav5: 'Reel Principal',
+          navDatos: 'Contacto',
+          navWebsite: 'Sitio Web',
+          datosHeader: 'Contacto Ejecutivo y Enlaces',
+          navReplay: 'Repetir Apertura',
+          adPreviewLabel: 'Formato Pauta',
+          storeBtn: 'Visita Tienda Arcano',
+          langBtn: 'ENGLISH',
+          pillar: 'SOLUCIÓN'
+        }
+      };
+
+      const SECTIONS = {
+        en: {
+          msg: 'Hello Sergio, I\'m [Name] from [Company]. I\'m interested in your Applied AI and Commercial Marketing services and would like to schedule a brief conversation.',
+          cta: { msg: 'Hello Sergio, I\'m [Name] from [Company]. I\'m interested in your Applied AI and Commercial Marketing services and would like to schedule a brief conversation.' },
+          direction: {
+            kicker: '04 · Executive Direct Line',
+            title: 'Fewer Meetings. Measurable Pipeline.',
+            body: '',
+            wa: 'Direct WhatsApp'
+          },
+          model: {
+            kicker: '03 · Execution Model',
+            title: 'How We Stop Ad Spend Leaks',
+            steps: [
+              { n: '01 · Audit', t: 'Spend & Funnel Telemetry', d: 'Pinpoint the exact second prospects drop off, where CAC spikes, and which ad sets are burning budget through creative fatigue.' },
+              { n: '02 · AI System', t: 'Consistent AI Creative', d: 'Build high-contrast assets with locked multi-angle identity and lighting so every A/B test isolates real commercial variables.' },
+              { n: '03 · A/B Scale', t: 'Data Over Ego', d: 'Replace subjective review loops with clean A/B telemetry. Only winning creatives with verified retention and ROAS get scaled.' }
+            ]
+          },
+          fixes: {
+            kicker: '02 · Funnel & AI Fixes',
+            title: 'What Hurts Now & How We Fix It',
+            pain: 'The Pain', fix: 'The Fix',
+            items: [
+              { h: '01 · 3-Second Drop-Off', pain: 'Paid traffic hits generic creatives people swipe past immediately, inflating your CAC.', fix: 'High-contrast visual hooks and beat-synced pacing engineered to lock attention from frame one.' },
+              { h: '02 · Cheap, Inconsistent AI', pain: 'AI creatives where faces, lighting, and wardrobe shift between cuts erode buyer trust.', fix: '5-angle visual lock (Arcano) delivering consistent, cinema-grade brand authority across every ad variant.' }
+            ],
+            lockTag: '5-Angle Visual Lock', lockName: 'Arcano',
+            angles: '01 Front • 02 3/4 • 03 Profile • 04 Back • 05 Macro',
+            hook: '0–2.5s: Scroll-stopping hook.',
+            pacing: 'Pacing: Beat-synced cuts + 1 CTA.',
+            alt: 'Arcano 5-angle turnaround sheet'
+          },
+          proof: {
+            kicker: '01 · Verified Reel Proof',
+            title: 'Verified Retention Before Scaling Spend',
+            body: 'Without attention in the first 3 seconds, paid media spend evaporates. These are the live retention metrics behind the reel below.',
+            stats: [
+              { v: '98.7%', l: '0–3s Hook Hold' },
+              { v: '1:13', l: 'Avg View / 1:15' },
+              { v: '2,438', l: 'Watch Hours' },
+              { v: '290K+', l: 'Organic Views' }
+            ]
+          }
+        },
+        es: {
+          msg: 'Hola Sergio, soy [Nombre] de [Empresa]. Me interesan tus servicios de IA Aplicada y Marketing Comercial y quisiera agendar una breve conversación.',
+          cta: { msg: 'Hola Sergio, soy [Nombre] de [Empresa]. Me interesan tus servicios de IA Aplicada y Marketing Comercial y quisiera agendar una breve conversación.' },
+          direction: {
+            kicker: '04 · Línea Directa Ejecutiva',
+            title: 'Menos Reuniones. Pipeline Medible.',
+            body: '',
+            wa: 'WhatsApp Directo'
+          },
+          model: {
+            kicker: '03 · Modelo de Ejecución',
+            title: 'Cómo Frenamos las Fugas de Inversión Publicitaria',
+            steps: [
+              { n: '01 · Auditoría', t: 'Telemetría de Inversión y Embudo', d: 'Detectamos el segundo exacto en que los prospectos abandonan, dónde se dispara el CAC y qué conjuntos de anuncios queman presupuesto por fatiga creativa.' },
+              { n: '02 · Sistema de IA', t: 'Creativo de IA Consistente', d: 'Creamos assets de alto contraste con identidad multiángulo e iluminación fijas, para que cada prueba A/B aísle variables comerciales reales.' },
+              { n: '03 · Escala A/B', t: 'Datos por Encima del Ego', d: 'Sustituimos revisiones subjetivas por telemetría A/B limpia. Solo se escalan los creativos ganadores con retención y ROAS verificados.' }
+            ]
+          },
+          fixes: {
+            kicker: '02 · Embudo y Soluciones de IA',
+            title: 'Lo Que Duele Hoy y Cómo lo Resolvemos',
+            pain: 'El Problema', fix: 'La Solución',
+            items: [
+              { h: '01 · Abandono en 3 Segundos', pain: 'El tráfico pagado llega a creativos genéricos que la gente descarta al instante, inflando tu CAC.', fix: 'Ganchos visuales de alto contraste y ritmo sincronizado al beat, diseñados para fijar la atención desde el primer fotograma.' },
+              { h: '02 · IA Barata e Inconsistente', pain: 'Creativos de IA donde rostros, iluminación y vestuario cambian entre cortes erosionan la confianza del comprador.', fix: 'Bloqueo visual de 5 ángulos (Arcano) que entrega autoridad de marca consistente y de calidad cinematográfica en cada variante.' }
+            ],
+            lockTag: 'Bloqueo Visual de 5 Ángulos', lockName: 'Arcano',
+            angles: '01 Frente • 02 3/4 • 03 Perfil • 04 Espalda • 05 Macro',
+            hook: '0–2.5 s: Gancho que frena el scroll.',
+            pacing: 'Ritmo: cortes sincronizados al beat + 1 CTA.',
+            alt: 'Hoja de 5 ángulos de Arcano'
+          },
+          proof: {
+            kicker: '01 · Prueba Verificada del Reel',
+            title: 'Retención Verificada Antes de Escalar la Inversión',
+            body: 'Sin atención en los primeros 3 segundos, la inversión en medios pagados se evapora. Estas son las métricas de retención reales detrás del reel de abajo.',
+            stats: [
+              { v: '98.7%', l: 'Retención del Gancho 0–3 s' },
+              { v: '1:13', l: 'Vista Promedio / 1:15' },
+              { v: '2,438', l: 'Horas de Reproducción' },
+              { v: '290K+', l: 'Vistas Orgánicas' }
+            ]
+          }
+        }
+      };
+
+      const STACK = {
+        en: {
+          kicker: '05 · Technical Stack',
+          title: 'One Integrated Architecture, Scale-to-Zero',
+          body: 'From AI video generation to ad conversion tracking, built on lightweight serverless infrastructure.',
+          layerLabel: 'Function at Arcano',
+          layers: [
+            { icon: '✦', name: 'AI & Creative', tech: ['Gemini / Vertex AI', 'Veo', 'Suno', 'FFmpeg'], fn: 'Ad production, 5-angle consistency and high-impact editing.' },
+            { icon: '◈', name: 'Web & Product', tech: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'], fn: 'Fast platform, native ad-format simulator and online store.' },
+            { icon: '◎', name: 'Paid Media & Data', tech: ['Google Ads', 'Meta Ads', 'Google Tag', 'WhatsApp Business'], fn: 'Demand Gen acquisition, retention telemetry and automated closing.' },
+            { icon: '☁', name: 'Cloud & FinOps', tech: ['Google Cloud', 'Firebase', 'BigQuery', 'Hostinger DNS'], fn: 'Serverless scale-to-zero infrastructure with strict cost control.' }
+          ]
+        },
+        es: {
+          kicker: '05 · Stack Técnico',
+          title: 'Una Sola Arquitectura Integrada, Escalable a Cero',
+          body: 'Desde la generación de video con IA hasta la medición de conversiones en pauta, sobre infraestructura serverless ligera.',
+          layerLabel: 'Función en Arcano',
+          layers: [
+            { icon: '✦', name: 'IA y Creatividad', tech: ['Gemini / Vertex AI', 'Veo', 'Suno', 'FFmpeg'], fn: 'Producción de anuncios, consistencia de 5 ángulos y edición de alto impacto.' },
+            { icon: '◈', name: 'Web y Producto', tech: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'], fn: 'Plataforma rápida, simulador nativo de pautas y tienda en línea.' },
+            { icon: '◎', name: 'Paid Media y Datos', tech: ['Google Ads', 'Meta Ads', 'Google Tag', 'WhatsApp Business'], fn: 'Adquisición Demand Gen, telemetría de retención y cierre automatizado.' },
+            { icon: '☁', name: 'Cloud y FinOps', tech: ['Google Cloud', 'Firebase', 'BigQuery', 'Hostinger DNS'], fn: 'Infraestructura serverless escalable a cero y control estricto de costos.' }
+          ]
+        }
+      };
+
+      const WA = 'https://wa.me/528121912778?text=';
+      const EMAIL = 'soporte@agenteweb.com.mx';
+
+      const PLATFORMS = {
+        clean: { vertical: '', sub: '', tag: '', cta: '', ctaColor: '', follow: '', followColor: '' },
+        youtube: { vertical: 'Shorts', sub: 'Sponsored', tag: 'Ad · YouTube', cta: 'Learn More', ctaColor: '#cc0000', follow: 'Subscribe', followColor: '#dc2626', verified: true },
+        instagram: { vertical: 'Reels', sub: 'Sponsored', tag: 'Ad · Instagram', cta: 'Learn More', ctaColor: '#0095f6', follow: 'Follow', followColor: '#0095f6', verified: true },
+        facebook: { vertical: 'Reels', sub: 'Sponsored · 🌐', tag: 'Ad · Facebook', cta: 'Send Message', ctaColor: '#1877F2', follow: 'Follow', followColor: '#1877F2', verified: false }
+      };
+
+      const $ = (id) => document.getElementById(id);
+      let currentPlatform = 'clean';
+
+      function shell(id, inner) {
+        return `<section id="${id}" class="reveal-card scroll-mt-24 w-full max-w-5xl mx-auto rounded-3xl border border-gold/25 bg-gradient-to-br from-[#19050a]/85 via-obsidian to-[#120d08]/85 px-6 py-12 sm:px-12 sm:py-16 text-center shadow-[0_24px_70px_rgba(0,0,0,0.6)]">${inner}</section>`;
+      }
+      function head(kicker, title, body) {
+        return `<div class="flex flex-col items-center text-center mx-auto max-w-3xl">
+          <span class="inline-block mb-5 px-4 py-1.5 rounded-full text-[11px] font-cinzel uppercase tracking-[0.22em] bg-velvet/70 text-champagne border border-gold/40">${kicker}</span>
+          <h2 class="font-cinzel text-3xl sm:text-5xl font-semibold text-ivory leading-tight text-balance">${title}</h2>
+          ${body ? `<p class="mt-5 text-base sm:text-lg text-ivory/80 font-light leading-relaxed">${body}</p>` : ''}
+        </div>`;
+      }
+
+      function renderSections() {
+        const s = SECTIONS[lang];
+        const waHref = WA + encodeURIComponent(s.msg);
+
+        // 05 · Stack técnico
+        const st = STACK[lang];
+        const stack = shell('sec-stack',
+          head(st.kicker, st.title, st.body) +
+          `<div class="mt-12 grid gap-5 sm:grid-cols-2 text-center">${st.layers.map(function (l) {
+            return `<article class="flex flex-col items-center rounded-2xl border border-gold/25 bg-white/[0.03] p-6 sm:p-7 hover:border-gold/60 transition-colors">
+              <div class="w-11 h-11 rounded-full border border-gold/50 bg-velvet/60 flex items-center justify-center text-gold text-lg" aria-hidden="true">${l.icon}</div>
+              <h3 class="mt-4 font-cinzel text-xl text-ivory">${l.name}</h3>
+              <ul class="mt-4 flex flex-wrap items-center justify-center gap-2">${l.tech.map(function (t) {
+                return `<li class="px-3 py-1 rounded-full bg-obsidian/70 border border-gold/30 text-[11px] font-mono text-champagne">${t}</li>`;
+              }).join('')}</ul>
+              <p class="mt-4 text-sm sm:text-base text-ivory/75 leading-relaxed"><span class="block font-mono text-[10px] uppercase tracking-[0.22em] text-gold mb-1">${st.layerLabel}</span>${l.fn}</p>
+            </article>`;
+          }).join('')}</div>`);
+
+        // 04 · Línea directa
+        const direction = shell('sec-direction',
+          head(s.direction.kicker, s.direction.title, s.direction.body) +
+          `<div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a data-wa-cta="1" href="${waHref}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-9 py-4 rounded-full bg-gradient-to-r from-velvet via-crimson to-velvet border-2 border-gold text-champagne font-cinzel text-sm uppercase tracking-[0.2em] hover:scale-105 transition-all shadow-[0_0_30px_rgba(212,175,55,0.35)]">${s.direction.wa} ↗</a>
+            <a href="mailto:${EMAIL}" class="inline-flex items-center justify-center w-full sm:w-auto px-7 py-4 rounded-full bg-white/5 hover:bg-velvet/55 border border-white/20 text-ivory font-mono text-sm break-all transition-colors">${EMAIL}</a>
+          </div>`);
+
+        // 03 · Modelo de ejecución
+        const model = shell('sec-cta',
+          head(s.model.kicker, s.model.title) +
+          `<div class="mt-12 grid gap-5 md:grid-cols-3 text-center">${s.model.steps.map(function (st) {
+            return `<article class="flex flex-col items-center rounded-2xl border border-gold/25 bg-white/[0.03] p-7 hover:border-gold/60 transition-colors">
+              <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">${st.n}</span>
+              <h3 class="mt-3 font-cinzel text-xl text-ivory">${st.t}</h3>
+              <p class="mt-3 text-sm sm:text-base text-ivory/75 leading-relaxed">${st.d}</p>
+            </article>`;
+          }).join('')}</div>`);
+
+        // 02 · Embudo y soluciones
+        const fixes = shell('sec-arcano',
+          head(s.fixes.kicker, s.fixes.title) +
+          `<div class="mt-12 grid gap-8 lg:grid-cols-2 items-stretch text-center">
+            <div class="flex flex-col gap-5">${s.fixes.items.map(function (it) {
+              return `<article class="rounded-2xl border border-gold/25 bg-white/[0.03] p-6 sm:p-7 flex flex-col items-center gap-4">
+                <h3 class="font-cinzel text-lg text-champagne">${it.h}</h3>
+                <div class="w-full rounded-xl bg-crimson/20 border border-crimson/50 p-4">
+                  <div class="font-mono text-[10px] uppercase tracking-[0.22em] text-red-300/90 mb-1.5">${s.fixes.pain}</div>
+                  <p class="text-sm sm:text-base text-ivory/85 leading-relaxed">${it.pain}</p>
+                </div>
+                <div class="w-full rounded-xl bg-gold/10 border border-gold/40 p-4">
+                  <div class="font-mono text-[10px] uppercase tracking-[0.22em] text-gold mb-1.5">${s.fixes.fix}</div>
+                  <p class="text-sm sm:text-base text-ivory/90 leading-relaxed">${it.fix}</p>
+                </div>
+              </article>`;
+            }).join('')}</div>
+            <figure class="flex flex-col items-center justify-center gap-4 rounded-2xl border border-gold/25 bg-white/[0.03] p-5 sm:p-6">
+              <div class="flex items-center justify-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em]"><span class="text-champagne">${s.fixes.lockTag}</span><span class="text-white/25">•</span><span class="text-gold font-semibold">${s.fixes.lockName}</span></div>
+              <img src="arcano.jpg" alt="${s.fixes.alt}" loading="lazy" decoding="async" onerror="resolveArcanoPhoto(this)" class="w-full rounded-xl border border-gold/30 shadow-[0_20px_60px_rgba(0,0,0,0.8)]" />
+              <figcaption class="space-y-1 text-sm text-ivory/70 font-mono">
+                <div>${s.fixes.angles}</div>
+                <div class="text-champagne">${s.fixes.hook}</div>
+                <div>${s.fixes.pacing}</div>
+              </figcaption>
+            </figure>
+          </div>`);
+
+        // 01 · Prueba verificada
+        const proof = shell('sec-anatomy',
+          head(s.proof.kicker, s.proof.title, s.proof.body) +
+          `<div class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4">${s.proof.stats.map(function (st) {
+            return `<div class="flex flex-col items-center justify-center rounded-2xl border border-gold/30 bg-gradient-to-b from-velvet/40 to-transparent px-3 py-7">
+              <div class="font-cinzel text-3xl sm:text-5xl font-bold text-champagne tabular-nums">${st.v}</div>
+              <div class="mt-2 text-[11px] sm:text-xs font-mono uppercase tracking-wider text-ivory/70">${st.l}</div>
+            </div>`;
+          }).join('')}</div>`);
+
+        $('sections-root').innerHTML = stack + direction + model + fixes + proof;
+        observeReveal();
+      }
+
+      let revealObserver = null;
+      function observeReveal() {
+        if (!('IntersectionObserver' in window)) {
+          document.querySelectorAll('.reveal-card').forEach(function (el) { el.classList.add('is-visible'); });
+          return;
+        }
+        if (!revealObserver) {
+          revealObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) { e.target.classList.add('is-visible'); revealObserver.unobserve(e.target); }
+            });
+          }, { threshold: 0.12 });
+        }
+        document.querySelectorAll('.reveal-card:not(.is-visible)').forEach(function (el) { revealObserver.observe(el); });
+      }
+
+      function applyLang() {
+        const dict = COPY[lang];
+        document.documentElement.lang = lang;
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          const k = el.getAttribute('data-i18n');
+          if (dict[k] !== undefined) el.textContent = dict[k];
+        });
+        $('nav-lang-btn').textContent = dict.langBtn;
+        document.querySelectorAll('[data-wa-cta]').forEach(function (a) {
+          a.href = WA + encodeURIComponent(SECTIONS[lang].cta.msg);
+        });
+        renderSections();
+        setSocialPlatform(currentPlatform);
+      }
+
+      window.toggleLang = function () {
+        lang = lang === 'en' ? 'es' : 'en';
+        applyLang();
+      };
+
+      window.toggleDatosPanel = function (e) {
+        if (e) e.stopPropagation();
+        $('datos-panel').classList.toggle('hidden');
+      };
+      document.addEventListener('click', function (e) {
+        const panel = $('datos-panel');
+        if (!panel.classList.contains('hidden') && !panel.contains(e.target)) panel.classList.add('hidden');
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') $('datos-panel').classList.add('hidden');
+      });
+
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      window.jumpToSection = function (e, id) {
+        if (e) e.preventDefault();
+        cancelDescent();
+        const el = $(id);
+        if (el) el.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+      };
+
+      function cancelDescent() {
+        if (descentRafId) cancelAnimationFrame(descentRafId);
+        descentRafId = null;
+        isDescending = false;
+      }
+
+      function descendTo(targetId, duration, done) {
+        cancelDescent();
+        const target = $(targetId);
+        if (!target) return;
+        const startY = window.scrollY;
+        const endY = target.getBoundingClientRect().top + window.scrollY;
+        if (prefersReduced) { window.scrollTo(0, endY); if (done) done(); return; }
+        const t0 = performance.now();
+        isDescending = true;
+        const ease = function (t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; };
+        function step(now) {
+          if (!isDescending) return;
+          const t = Math.min((now - t0) / duration, 1);
+          window.scrollTo(0, startY + (endY - startY) * ease(t));
+          if (t < 1) descentRafId = requestAnimationFrame(step);
+          else { isDescending = false; if (done) done(); }
+        }
+        descentRafId = requestAnimationFrame(step);
+      }
+      ['wheel', 'touchstart', 'keydown'].forEach(function (ev) {
+        window.addEventListener(ev, function () { if (isDescending) cancelDescent(); }, { passive: true });
+      });
+
+      function playBottom() {
+        const v = $('bottom-video');
+        v.muted = false;
+        const pr = v.play();
+        if (pr && pr.catch) {
+          pr.catch(function () {
+            v.muted = true;
+            v.play().catch(function () {});
+            $('audio-unlock-pill').classList.remove('hidden');
+          });
+        }
+      }
+
+      window.forceBottomAudio = function () {
+        const v = $('bottom-video');
+        v.muted = false;
+        v.play().catch(function () {});
+        $('audio-unlock-pill').classList.add('hidden');
+      };
+
+      function finishIntro() {
+        if (!introPlaying) return;
+        introPlaying = false;
+        descendTo('reel-stage', 2600, playBottom);
+      }
+
+      window.startExperience = function () {
+        const overlay = $('start-overlay');
+        const v = $('top-video');
+        const bg = $('top-video-bg');
+        overlay.style.opacity = '0';
+        setTimeout(function () { overlay.classList.add('hidden'); }, 500);
+        introPlaying = true;
+        $('bottom-video').pause();
+        v.currentTime = 0;
+        v.muted = false;
+        v.onended = finishIntro;
+        const pr = v.play();
+        if (pr && pr.catch) {
+          pr.catch(function () {
+            v.muted = true;
+            v.play().catch(finishIntro);
+          });
+        }
+        bg.currentTime = 0;
+        bg.play().catch(function () {});
+      };
+
+      window.replayIntro = function (e) {
+        if (e) e.preventDefault();
+        cancelDescent();
+        introPlaying = false;
+        $('top-video').pause();
+        $('top-video-bg').pause();
+        $('bottom-video').pause();
+        const overlay = $('start-overlay');
+        overlay.classList.remove('hidden');
+        requestAnimationFrame(function () { overlay.style.opacity = '1'; });
+        window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+      };
+
+      // Pausar el video de apertura si el usuario se va a otra sección manualmente
+      $('top-video').addEventListener('error', function () { finishIntro(); });
+
+      function applyVideoMode() {
+        const v = $('bottom-video');
+        const frame = $('phone-mockup-frame');
+        const vertical = v.videoHeight > v.videoWidth;
+        frame.dataset.mode = vertical ? 'portrait' : 'landscape';
+        v.className = vertical
+          ? 'block h-[72vh] max-h-[760px] w-auto max-w-[92vw] bg-black object-contain'
+          : 'block w-[88vw] max-w-[820px] aspect-video object-contain bg-black';
+        ['phone-btn-1', 'phone-btn-2', 'phone-btn-3', 'phone-btn-4'].forEach(function (id) {
+          $(id).classList.toggle('hidden', !(vertical && currentPlatform === 'clean'));
+        });
+        $('phone-island').classList.toggle('hidden', !(vertical && currentPlatform === 'clean'));
+        $('phone-home-bar').classList.toggle('hidden', !(vertical && currentPlatform === 'clean'));
+      }
+      $('bottom-video').addEventListener('loadedmetadata', function () { applyVideoMode(); });
+
+      window.setSocialPlatform = function (key) {
+        currentPlatform = PLATFORMS[key] ? key : 'clean';
+        const cfg = PLATFORMS[currentPlatform];
+        const vertical = $('phone-mockup-frame').dataset.mode === 'portrait';
+        const ad = currentPlatform !== 'clean';
+
+        document.querySelectorAll('.platform-pill').forEach(function (b) {
+          const on = b.dataset.platform === currentPlatform;
+          b.classList.toggle('bg-velvet', on);
+          b.classList.toggle('text-champagne', on);
+          b.classList.toggle('border-gold/50', on);
+          b.classList.toggle('text-ivory/75', !on);
+          b.classList.toggle('border-transparent', !on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+
+        const showBars = ad && !vertical;
+        $('social-top-bar').classList.toggle('hidden', !showBars);
+        $('social-bottom-bar').classList.toggle('hidden', !showBars);
+        $('social-vertical-top').classList.toggle('hidden', !(ad && vertical));
+        $('social-vertical-overlay').classList.toggle('hidden', !(ad && vertical));
+
+        if (ad) {
+          $('social-sub-label').textContent = cfg.sub;
+          $('social-platform-tag').textContent = cfg.tag;
+          $('social-verified-badge').style.display = cfg.verified ? '' : 'none';
+          $('social-vertical-mode-label').textContent = cfg.vertical;
+          $('social-vertical-sponsored-sub').textContent = cfg.sub;
+          $('social-follow-pill').textContent = cfg.follow;
+          $('social-follow-pill').style.background = cfg.followColor;
+          $('social-vertical-cta-text').textContent = cfg.cta;
+          $('social-vertical-cta-bar').style.background = cfg.ctaColor;
+          $('social-bottom-content').innerHTML =
+            '<span class="flex items-center gap-3 text-zinc-300"><span>♥ 98.7%</span><span>💬 412</span><span>↗ Share</span></span>' +
+            '<span class="px-3 py-1 rounded-md text-white text-[11px] font-semibold" style="background:' + cfg.ctaColor + '">' + cfg.cta + '</span>';
+        }
+        applyVideoMode();
+      };
+
+      // Partículas doradas ambientales
+      function initParticles() {
+        const canvas = $('gold-particles');
+        if (!canvas || prefersReduced) return;
+        const ctx = canvas.getContext('2d');
+        let w, h, parts = [];
+        function resize() {
+          w = canvas.width = window.innerWidth;
+          h = canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener('resize', resize);
+        const N = window.innerWidth < 640 ? 25 : 55;
+        for (let i = 0; i < N; i++) {
+          parts.push({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.4 + 0.3, v: Math.random() * 0.3 + 0.08, a: Math.random() * 0.5 + 0.15 });
+        }
+        let running = true;
+        document.addEventListener('visibilitychange', function () {
+          running = !document.hidden;
+          if (running) requestAnimationFrame(draw);
+        });
+        function draw() {
+          if (!running) return;
+          ctx.clearRect(0, 0, w, h);
+          parts.forEach(function (p) {
+            p.y -= p.v;
+            if (p.y < -5) { p.y = h + 5; p.x = Math.random() * w; }
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(212,175,55,' + p.a + ')';
+            ctx.fill();
+          });
+          requestAnimationFrame(draw);
+        }
+        draw();
+      }
+
+      applyLang();
+      initParticles();
+    })();
+  </script>
+</body>
+</html>
