@@ -563,6 +563,35 @@
       pointer-events: none;
     }
 
+    #macro-target {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(241, 220, 168, 0.95);
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.65), inset 0 0 4px rgba(241, 220, 168, 0.35);
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.75);
+      transition: opacity 0.18s ease, transform 0.18s var(--ease-cinema);
+      z-index: 14;
+    }
+    #macro-target.is-visible {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    #macro-target::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 4px;
+      height: 4px;
+      border-radius: 9999px;
+      background: rgba(241, 220, 168, 0.98);
+      transform: translate(-50%, -50%);
+    }
+
     .curtain-btn {
       position: relative;
       overflow: hidden;
@@ -1686,6 +1715,7 @@
       function bindMacroLoupe() {
         const card = document.getElementById('macro-swatch-card');
         const srcCanvas = document.getElementById('macro-swatch-canvas');
+        const target = document.getElementById('macro-target');
         const loupe = document.getElementById('macro-loupe');
         const loupeCanvas = document.getElementById('macro-loupe-canvas');
         if (!card || !srcCanvas || !loupe || !loupeCanvas) return;
@@ -1693,19 +1723,49 @@
         const lCtx = loupeCanvas.getContext('2d');
         const zoom = 2.4;
 
-        const updateLoupe = (clientX, clientY) => {
+        const hideLoupe = () => {
+          loupe.classList.remove('is-visible');
+          if (target) target.classList.remove('is-visible');
+        };
+
+        const updateLoupe = (clientX, clientY, isTouch) => {
           const rect = card.getBoundingClientRect();
           if (rect.width <= 0 || rect.height <= 0) return;
           const x = clientX - rect.left;
           const y = clientY - rect.top;
 
           if (x < 0 || y < 0 || x > rect.width || y > rect.height) {
-            loupe.classList.remove('is-visible');
+            hideLoupe();
             return;
           }
 
-          loupe.style.left = `${x}px`;
-          loupe.style.top = `${y}px`;
+          if (target) {
+            target.style.left = `${x}px`;
+            target.style.top = `${y}px`;
+            target.classList.add('is-visible');
+          }
+
+          const loupeSize = loupe.offsetWidth || (isTouch ? 106 : 132);
+          const r = loupeSize / 2;
+          const pad = 10;
+          const offsetX = r + (isTouch ? 32 : 26);
+          const offsetY = isTouch ? -22 : 0;
+          const minX = r + pad;
+          const maxX = rect.width - r - pad;
+          const minY = r + pad;
+          const maxY = rect.height - r - pad;
+
+          let lx = x - offsetX;
+          if (lx < minX) {
+            lx = x + offsetX;
+          }
+          lx = minX <= maxX ? Math.max(minX, Math.min(maxX, lx)) : rect.width / 2;
+
+          let ly = y + offsetY;
+          ly = minY <= maxY ? Math.max(minY, Math.min(maxY, ly)) : rect.height / 2;
+
+          loupe.style.left = `${lx}px`;
+          loupe.style.top = `${ly}px`;
           loupe.classList.add('is-visible');
 
           const sx = (x / rect.width) * srcCanvas.width;
@@ -1727,22 +1787,23 @@
           );
         };
 
-        card.addEventListener('pointermove', (e) => updateLoupe(e.clientX, e.clientY));
-        card.addEventListener('pointerleave', () => loupe.classList.remove('is-visible'));
+        card.addEventListener('pointermove', (e) => updateLoupe(e.clientX, e.clientY, e.pointerType === 'touch' || STATE.isTouch));
+        card.addEventListener('pointerleave', hideLoupe);
         card.addEventListener('touchstart', (e) => {
           if (e.touches && e.touches[0]) {
             e.stopPropagation();
-            updateLoupe(e.touches[0].clientX, e.touches[0].clientY);
+            updateLoupe(e.touches[0].clientX, e.touches[0].clientY, true);
           }
         }, { passive: true });
         card.addEventListener('touchmove', (e) => {
           if (e.touches && e.touches[0]) {
             e.stopPropagation();
             e.preventDefault();
-            updateLoupe(e.touches[0].clientX, e.touches[0].clientY);
+            updateLoupe(e.touches[0].clientX, e.touches[0].clientY, true);
           }
         }, { passive: false });
-        card.addEventListener('touchend', () => loupe.classList.remove('is-visible'), { passive: true });
+        card.addEventListener('touchend', hideLoupe, { passive: true });
+        card.addEventListener('touchcancel', hideLoupe, { passive: true });
       }
 
       function buildZGalleryForItem(itemId) {
@@ -1792,6 +1853,7 @@
                 <div id="macro-swatch-card" class="macro-swatch-card aspect-[4/3] w-full">
                   <canvas id="macro-swatch-canvas" width="900" height="675" class="w-full h-full block object-cover"></canvas>
                   <div class="macro-sheen"></div>
+                  <div id="macro-target" aria-hidden="true"></div>
                   <div id="macro-loupe">
                     <canvas id="macro-loupe-canvas" width="132" height="132" class="w-full h-full block"></canvas>
                   </div>

@@ -430,8 +430,8 @@
     }
 
     .macro-img {
-      height: 7rem;
-      background-color: #222;
+      height: auto;
+      background-color: #111;
       transition: transform .5s cubic-bezier(.16, 1, .3, 1), border-color .3s, box-shadow .3s;
     }
 
@@ -837,10 +837,19 @@
       class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-25 blur-2xl scale-110"
       src="clip2.mp4" muted playsinline preload="auto"></video>
 
-    <!-- Video principal de apertura -->
+    <!-- Video principal de apertura (siempre silenciado: el audio viene de assets/audio/) -->
     <video id="top-video"
       class="relative z-10 w-full max-w-6xl max-h-[82vh] object-contain rounded-2xl shadow-[0_24px_80px_rgba(0,0,0,0.95)]"
-      src="clip2.mp4" playsinline preload="auto"></video>
+      src="clip2.mp4" muted playsinline preload="auto"></video>
+
+    <audio id="hero-audio-en" src="assets/audio/arcano_intro_cinematic_en.mp3" preload="auto"></audio>
+    <audio id="hero-audio-es" src="assets/audio/arcano_intro_cinematic_es.mp3" preload="auto"></audio>
+
+    <button id="hero-sound-btn" type="button" onclick="toggleHeroSound()" aria-pressed="false"
+      class="hidden absolute top-20 right-4 sm:right-8 z-40 inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-obsidian/80 hover:bg-velvet/80 backdrop-blur-md border border-gold/45 hover:border-champagne text-[11px] font-mono uppercase tracking-wider text-champagne shadow-[0_8px_24px_rgba(0,0,0,0.65)] transition-all cursor-pointer">
+      <span id="hero-sound-icon" aria-hidden="true">🔇</span>
+      <span id="hero-sound-label">Enable sound</span>
+    </button>
 
     <!-- Tarjeta Hero superpuesta dentro del propio escenario de altura completa -->
     <div id="start-overlay"
@@ -1111,6 +1120,8 @@
           startBtn: 'Start Experience',
           heroHint: 'Sound on • Auto-scrolls to the full showcase reel.',
           heroAiNote: '✦ Note: All reels were created entirely with AI.',
+          heroSoundOn: 'Enable sound',
+          heroSoundOff: 'Mute sound',
           navSubtitle: 'AI Business Solutions • Commercial Systems',
           nav1: 'Direct Line',
           nav2: 'Funnel & AI Fixes',
@@ -1137,6 +1148,8 @@
           startBtn: 'Iniciar Experiencia',
           heroHint: 'Con audio • Baja automáticamente al reel completo.',
           heroAiNote: '✦ Nota: Todos los reels fueron creados enteramente con IA.',
+          heroSoundOn: 'Activar sonido',
+          heroSoundOff: 'Silenciar',
           navSubtitle: 'Soluciones de IA • Sistemas Comerciales',
           nav1: 'Línea Directa',
           nav2: 'Embudos e IA',
@@ -1575,7 +1588,12 @@
 
         // 02 · Embudo y soluciones + Visual Lock interactivo
         const LOCK_PANELS = [[0, 290], [290, 285], [575, 245], [820, 273], [1093, 283]];
-        const LOCK_MACRO = [[228, 12, 120, 136], [242, 507, 108, 141], [519, 522, 126, 126], [1045, 507, 102, 141]];
+        const LOCK_MACRO = [
+          'assets/macro/hair-beads.jpg',
+          'assets/macro/portrait.jpg',
+          'assets/macro/accessory.jpg',
+          'assets/macro/collar-fabric.jpg'
+        ];
         const LOCK_TXT = {
           en: { panels: ['Front', '3/4', 'Profile', 'Back 3/4', 'Back'], macroTitle: 'Macro Details', macro: ['Hair & beads', 'Portrait', 'Accessory', 'Collar & fabric'] },
           es: { panels: ['Frente', '3/4', 'Perfil', 'Espalda 3/4', 'Espalda'], macroTitle: 'Detalles Macro', macro: ['Cabello y cuentas', 'Retrato', 'Accesorio', 'Cuello y tela'] }
@@ -1585,11 +1603,10 @@
         }).join('') + LOCK_PANELS.map(function (p, i) {
           return `<button type="button" class="zone" data-i="${i}" aria-label="${LOCK_TXT.panels[i]}" style="left:${(p[0] / 1376 * 100).toFixed(3)}%;width:${(p[1] / 1376 * 100).toFixed(3)}%"><span class="chip font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-champagne">0${i + 1} · ${LOCK_TXT.panels[i]}</span></button>`;
         }).join('');
-        const lockMacro = LOCK_MACRO.map(function (m, i) {
-          const x = m[0] + 3, y = m[1] + 3, w = m[2] - 6, h = m[3] - 6;
-          return `<figure class="macro-tile m-0 flex flex-col items-center gap-2">
-            <div class="macro-img rounded-lg border border-gold/40 shadow-[0_10px_30px_rgba(0,0,0,0.6)]" style="aspect-ratio:${w}/${h};background-image:url(arcano.jpg);background-repeat:no-repeat;background-size:${(1376 / w * 100).toFixed(2)}% auto;background-position:${(x / (1376 - w) * 100).toFixed(2)}% ${(y / (768 - h) * 100).toFixed(2)}%"></div>
-            <figcaption class="text-[10px] font-mono uppercase tracking-[0.18em] text-ivory/60">${LOCK_TXT.macro[i]}</figcaption>
+        const lockMacro = LOCK_MACRO.map(function (src, i) {
+          return `<figure class="macro-tile m-0 flex flex-col items-center gap-2.5">
+            <img src="${src}" alt="${LOCK_TXT.macro[i]}" loading="lazy" decoding="async" class="macro-img w-32 sm:w-40 aspect-[4/5] object-cover object-center rounded-xl border border-gold/45 shadow-[0_12px_32px_rgba(0,0,0,0.65)] block" />
+            <figcaption class="text-[10px] font-mono uppercase tracking-[0.18em] text-ivory/70">${LOCK_TXT.macro[i]}</figcaption>
           </figure>`;
         }).join('');
 
@@ -1621,7 +1638,7 @@
             </div>
             <div class="mt-4 w-full">
               <div class="mb-5 flex items-center justify-center gap-3"><span class="h-px w-12 bg-gradient-to-r from-transparent to-gold/60"></span><span class="font-cinzel text-xs tracking-[0.3em] uppercase text-gold">${LOCK_TXT.macroTitle}</span><span class="h-px w-12 bg-gradient-to-l from-transparent to-gold/60"></span></div>
-              <div class="flex flex-wrap items-end justify-center gap-4 sm:gap-6 [&_.macro-img]:h-28 sm:[&_.macro-img]:h-40">${lockMacro}</div>
+              <div class="flex flex-wrap items-end justify-center gap-4 sm:gap-6">${lockMacro}</div>
             </div>
           </div>`);
 
@@ -1670,7 +1687,7 @@
             entries.forEach(function (e) {
               if (e.isIntersecting) { e.target.classList.add('is-visible'); revealObserver.unobserve(e.target); }
             });
-          }, { threshold: 0.12 });
+          }, { threshold: 0.02, rootMargin: '0px 0px 180px 0px' });
         }
         document.querySelectorAll('.reveal-card:not(.is-visible)').forEach(function (el) { revealObserver.observe(el); });
       }
@@ -1688,6 +1705,7 @@
         });
         renderSections();
         setSocialPlatform(currentPlatform);
+        if (typeof syncHeroAudioOnLangChange === 'function') syncHeroAudioOnLangChange();
       }
 
       window.toggleLang = function () {
@@ -1720,6 +1738,7 @@
         if (descentRafId) cancelAnimationFrame(descentRafId);
         descentRafId = null;
         isDescending = false;
+        document.documentElement.style.scrollBehavior = '';
       }
 
       function descendTo(targetId, duration, done) {
@@ -1727,17 +1746,38 @@
         const target = $(targetId);
         if (!target) return;
         const startY = window.scrollY;
-        const endY = target.getBoundingClientRect().top + window.scrollY;
-        if (prefersReduced) { window.scrollTo(0, endY); if (done) done(); return; }
+        const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        const endY = Math.min(target.getBoundingClientRect().top + window.scrollY, maxY);
+        const dist = Math.abs(endY - startY);
+        if (dist < 2) {
+          try { window.scrollTo({ top: endY, left: 0, behavior: 'instant' }); } catch (e) { window.scrollTo(0, endY); }
+          if (done) done();
+          return;
+        }
+        const dur = duration || Math.max(1800, Math.min(12000, Math.round((dist / 620) * 1000)));
+        document.documentElement.style.scrollBehavior = 'auto';
         const t0 = performance.now();
         isDescending = true;
-        const ease = function (t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; };
+        const a = 0.12;
+        const ease = function (t) {
+          if (t < a) return (t * t) / (2 * a * (1 - a));
+          if (t <= 1 - a) return (t - a / 2) / (1 - a);
+          const u = 1 - t;
+          return 1 - (u * u) / (2 * a * (1 - a));
+        };
+        function scrollInstant(y) {
+          try { window.scrollTo({ top: y, left: 0, behavior: 'instant' }); } catch (e) { window.scrollTo(0, y); }
+        }
         function step(now) {
           if (!isDescending) return;
-          const t = Math.min((now - t0) / duration, 1);
-          window.scrollTo(0, startY + (endY - startY) * ease(t));
+          const t = Math.min((now - t0) / dur, 1);
+          scrollInstant(startY + (endY - startY) * ease(t));
           if (t < 1) descentRafId = requestAnimationFrame(step);
-          else { isDescending = false; if (done) done(); }
+          else {
+            isDescending = false;
+            document.documentElement.style.scrollBehavior = '';
+            if (done) done();
+          }
         }
         descentRafId = requestAnimationFrame(step);
       }
@@ -1750,6 +1790,307 @@
       const topVideo = $('top-video');
       const topBg = $('top-video-bg');
       const bottomVideo = $('bottom-video');
+      const heroAudioEn = $('hero-audio-en');
+      const heroAudioEs = $('hero-audio-es');
+      const heroSoundBtn = $('hero-sound-btn');
+      const HERO_AUDIO_URLS = {
+        en: 'assets/audio/arcano_intro_cinematic_en.mp3',
+        es: 'assets/audio/arcano_intro_cinematic_es.mp3'
+      };
+      const heroBuffers = { en: null, es: null };
+      const heroRawBuffers = { en: null, es: null };
+      let heroCtx = null;
+      let heroActiveSource = null;
+      let heroActiveGain = null;
+      let heroPlayStartedAt = 0;
+      let heroPlayOffset = 0;
+      let heroPlayLang = null;
+      let heroSoundEnabled = false;
+      let heroFadeRaf = null;
+      let heroFadeTimer = null;
+      let unlockingBottom = false;
+
+      // Garantizar que el video del Hero nunca reproduzca su audio original
+      if (topVideo) { topVideo.muted = true; topVideo.defaultMuted = true; }
+      if (topBg) { topBg.muted = true; topBg.defaultMuted = true; }
+
+      function decodeHeroKey(k) {
+        if (!heroCtx || heroBuffers[k] || !heroRawBuffers[k]) return;
+        try {
+          const copy = heroRawBuffers[k].slice(0);
+          heroCtx.decodeAudioData(copy, function (buf) {
+            heroBuffers[k] = buf;
+          }, function () {});
+        } catch (e) {}
+      }
+
+      if (window.location.protocol !== 'file:' && typeof window.fetch === 'function') {
+        ['en', 'es'].forEach(function (k) {
+          fetch(HERO_AUDIO_URLS[k])
+            .then(function (r) { return r.ok ? r.arrayBuffer() : null; })
+            .then(function (ab) {
+              if (!ab) return;
+              heroRawBuffers[k] = ab;
+              if (heroCtx) decodeHeroKey(k);
+            })
+            .catch(function () {});
+        });
+      }
+
+      function ensureHeroCtx() {
+        if (!heroCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) {
+            try { heroCtx = new AC(); } catch (e) { heroCtx = null; }
+          }
+        }
+        if (heroCtx && heroCtx.state === 'suspended' && typeof heroCtx.resume === 'function') {
+          heroCtx.resume().catch(function () {});
+        }
+        decodeHeroKey('en');
+        decodeHeroKey('es');
+        return heroCtx;
+      }
+
+      function getHeroAudio(l) {
+        return (l || lang) === 'es' ? heroAudioEs : heroAudioEn;
+      }
+
+      function getOtherHeroAudio(l) {
+        return (l || lang) === 'es' ? heroAudioEn : heroAudioEs;
+      }
+
+      function isHeroAudioActive() {
+        return !!(heroSoundEnabled || heroActiveSource || (heroAudioEn && !heroAudioEn.paused) || (heroAudioEs && !heroAudioEs.paused));
+      }
+
+      function cancelHeroFade() {
+        if (heroFadeRaf) {
+          cancelAnimationFrame(heroFadeRaf);
+          heroFadeRaf = null;
+        }
+        if (heroFadeTimer) {
+          clearTimeout(heroFadeTimer);
+          heroFadeTimer = null;
+        }
+      }
+
+      function stopWebAudio() {
+        if (heroActiveSource) {
+          heroActiveSource.onended = null;
+          try { heroActiveSource.stop(); } catch (e) {}
+          try { heroActiveSource.disconnect(); } catch (e) {}
+          heroActiveSource = null;
+        }
+        if (heroActiveGain) {
+          try { heroActiveGain.disconnect(); } catch (e) {}
+          heroActiveGain = null;
+        }
+        heroPlayLang = null;
+      }
+
+      function updateHeroSoundBtn() {
+        if (!heroSoundBtn) return;
+        const dict = COPY[lang];
+        const icon = $('hero-sound-icon');
+        const label = $('hero-sound-label');
+        if (icon) icon.textContent = heroSoundEnabled ? '🔊' : '🔇';
+        if (label) label.textContent = heroSoundEnabled ? dict.heroSoundOff : dict.heroSoundOn;
+        heroSoundBtn.setAttribute('aria-pressed', heroSoundEnabled ? 'true' : 'false');
+        heroSoundBtn.classList.toggle('border-champagne', heroSoundEnabled);
+        heroSoundBtn.classList.toggle('bg-velvet/80', heroSoundEnabled);
+        heroSoundBtn.classList.toggle('bg-obsidian/80', !heroSoundEnabled);
+      }
+
+      function stopHeroAudio(resetTime) {
+        cancelHeroFade();
+        stopWebAudio();
+        [heroAudioEn, heroAudioEs].forEach(function (a) {
+          if (!a) return;
+          a.pause();
+          a.volume = 1;
+          if (resetTime && a.readyState >= 1) {
+            try { a.currentTime = 0; } catch (e) {}
+          }
+        });
+      }
+
+      function fadeOutHeroAudio(durationMs, onDone) {
+        cancelHeroFade();
+        heroSoundEnabled = false;
+        updateHeroSoundBtn();
+        const dur = durationMs || 450;
+
+        if (heroActiveSource && heroActiveGain && heroCtx) {
+          const now = heroCtx.currentTime;
+          try {
+            heroActiveGain.gain.cancelScheduledValues(now);
+            heroActiveGain.gain.setValueAtTime(heroActiveGain.gain.value, now);
+            heroActiveGain.gain.linearRampToValueAtTime(0, now + dur / 1000);
+          } catch (e) {}
+          heroFadeTimer = setTimeout(function () {
+            heroFadeTimer = null;
+            stopHeroAudio(false);
+            if (onDone) onDone();
+          }, dur + 20);
+          return;
+        }
+
+        const playing = [heroAudioEn, heroAudioEs].filter(function (a) { return a && !a.paused; });
+        if (!playing.length) {
+          stopHeroAudio(false);
+          if (onDone) onDone();
+          return;
+        }
+        const startVols = playing.map(function (a) { return a.volume; });
+        const t0 = performance.now();
+        function step(now) {
+          const p = Math.min((now - t0) / dur, 1);
+          playing.forEach(function (a, i) {
+            a.volume = Math.max(0, startVols[i] * (1 - p));
+          });
+          if (p < 1) {
+            heroFadeRaf = requestAnimationFrame(step);
+          } else {
+            heroFadeRaf = null;
+            stopHeroAudio(false);
+            if (onDone) onDone();
+          }
+        }
+        heroFadeRaf = requestAnimationFrame(step);
+      }
+
+      function playHeroAudioForCurrentLang(targetTime) {
+        stopHeroAudio(false);
+        const ctx = ensureHeroCtx();
+        const buf = heroBuffers[lang];
+
+        if (ctx && buf) {
+          const safeTime = (typeof targetTime === 'number' && isFinite(targetTime) && targetTime >= 0 && targetTime < buf.duration - 0.15)
+            ? targetTime
+            : 0;
+          try {
+            const src = ctx.createBufferSource();
+            const gain = ctx.createGain();
+            src.buffer = buf;
+            gain.gain.setValueAtTime(1, ctx.currentTime);
+            src.connect(gain);
+            gain.connect(ctx.destination);
+            src.onended = function () {
+              if (heroActiveSource === src && !heroFadeTimer) {
+                heroActiveSource = null;
+                heroActiveGain = null;
+                heroPlayLang = null;
+                heroSoundEnabled = false;
+                updateHeroSoundBtn();
+              }
+            };
+            heroActiveSource = src;
+            heroActiveGain = gain;
+            heroPlayStartedAt = ctx.currentTime;
+            heroPlayOffset = safeTime;
+            heroPlayLang = lang;
+            src.start(0, safeTime);
+            return;
+          } catch (e) {
+            stopWebAudio();
+          }
+        }
+
+        const active = getHeroAudio(lang);
+        if (!active) return;
+        active.muted = false;
+        active.volume = 1;
+        if (active.readyState >= 1) {
+          const dur = isFinite(active.duration) && active.duration > 0 ? active.duration : 6.5;
+          const safeTime = (typeof targetTime === 'number' && isFinite(targetTime) && targetTime >= 0 && targetTime < dur - 0.2)
+            ? targetTime
+            : 0;
+          if (Math.abs(active.currentTime - safeTime) > 0.05) {
+            try { active.currentTime = safeTime; } catch (e) {}
+          }
+        } else {
+          try { active.load(); } catch (e) {}
+        }
+        const pr = active.play();
+        if (pr && pr.catch) {
+          pr.catch(function (err) {
+            console.warn('[HeroAudio]', err);
+            heroSoundEnabled = false;
+            updateHeroSoundBtn();
+          });
+        }
+        decodeHeroKey(lang);
+      }
+
+      [heroAudioEn, heroAudioEs].forEach(function (a) {
+        if (!a) return;
+        a.addEventListener('ended', function () {
+          if (a === getHeroAudio(lang) && !heroFadeRaf && !heroActiveSource) {
+            heroSoundEnabled = false;
+            updateHeroSoundBtn();
+          }
+        });
+      });
+
+      window.toggleHeroSound = function () {
+        if (topVideo) topVideo.muted = true;
+        if (topBg) topBg.muted = true;
+        ensureHeroCtx();
+        if (heroSoundEnabled) {
+          fadeOutHeroAudio(250);
+          return;
+        }
+        heroSoundEnabled = true;
+        updateHeroSoundBtn();
+        const buf = heroBuffers[lang];
+        const active = getHeroAudio(lang);
+        const dur = buf ? buf.duration : (active && isFinite(active.duration) && active.duration > 0 ? active.duration : 6.5);
+        if (topVideo && !topVideo.paused && !topVideo.ended) {
+          if (topVideo.currentTime < dur - 0.3) {
+            playHeroAudioForCurrentLang(topVideo.currentTime);
+          } else {
+            try { topVideo.currentTime = 0; } catch (e) {}
+            if (topBg) { try { topBg.currentTime = 0; } catch (e) {} }
+            playHeroAudioForCurrentLang(0);
+          }
+        } else {
+          if (topVideo) {
+            try { topVideo.currentTime = 0; } catch (e) {}
+            topVideo.play().catch(function () {});
+          }
+          if (topBg) {
+            try { topBg.currentTime = 0; } catch (e) {}
+            topBg.play().catch(function () {});
+          }
+          playHeroAudioForCurrentLang(0);
+        }
+      };
+
+      function syncHeroAudioOnLangChange() {
+        updateHeroSoundBtn();
+        if (!heroSoundEnabled) return;
+        let prevTime = 0;
+        if (heroActiveSource && heroCtx) {
+          prevTime = heroPlayOffset + Math.max(0, heroCtx.currentTime - heroPlayStartedAt);
+        } else {
+          const prev = getOtherHeroAudio(lang);
+          prevTime = prev ? prev.currentTime : 0;
+        }
+        playHeroAudioForCurrentLang(prevTime);
+      }
+
+      // Fade-out suave si el usuario hace scroll fuera del hero
+      if ('IntersectionObserver' in window && $('top-stage')) {
+        const heroObs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (window.scrollY > 120 && !e.isIntersecting && isHeroAudioActive()) {
+              fadeOutHeroAudio(450);
+            }
+          });
+        }, { threshold: 0.25 });
+        heroObs.observe($('top-stage'));
+      }
 
       function playBottom() {
         bottomVideo.muted = false;
@@ -1772,10 +2113,19 @@
 
       // Dentro del gesto del usuario: "desbloquea" el video inferior para que su play() posterior no sea bloqueado
       function unlockBottomAudio() {
+        unlockingBottom = true;
         bottomVideo.muted = false;
         const pr = bottomVideo.play();
         if (pr && pr.then) {
-          pr.then(function () { bottomVideo.pause(); bottomVideo.currentTime = 0; }).catch(function () { });
+          pr.then(function () {
+            bottomVideo.pause();
+            bottomVideo.currentTime = 0;
+            setTimeout(function () { unlockingBottom = false; }, 50);
+          }).catch(function () {
+            unlockingBottom = false;
+          });
+        } else {
+          setTimeout(function () { unlockingBottom = false; }, 50);
         }
       }
 
@@ -1783,10 +2133,11 @@
         if (!introPlaying) return;
         introPlaying = false;
         cancelDescent();
+        fadeOutHeroAudio(400);
+        if (heroSoundBtn) heroSoundBtn.classList.add('hidden');
         bottomVideo.currentTime = 0;
         setReelVertical(false);
-        $('reel-stage').scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
-        playBottom();
+        descendTo('reel-stage', 0, playBottom);
       }
 
       window.startExperience = function () {
@@ -1795,21 +2146,25 @@
         setTimeout(function () { overlay.classList.add('hidden'); }, 500);
         introPlaying = true;
 
-        // Regla crítica: sin loop, o 'ended' nunca se dispara
+        // Regla crítica: sin loop, o 'ended' nunca se dispara; y siempre silenciado
         topVideo.loop = false;
         topBg.loop = false;
+        topVideo.muted = true;
+        topBg.muted = true;
         topVideo.currentTime = 0;
-        topVideo.muted = false;
         topVideo.onended = finishIntro;
+
+        ensureHeroCtx();
+        heroSoundEnabled = true;
+        updateHeroSoundBtn();
+        if (heroSoundBtn) heroSoundBtn.classList.remove('hidden');
+        playHeroAudioForCurrentLang(0);
 
         unlockBottomAudio();
 
         const pr = topVideo.play();
         if (pr && pr.catch) {
-          pr.catch(function () {
-            topVideo.muted = true;
-            topVideo.play().catch(finishIntro);
-          });
+          pr.catch(finishIntro);
         }
         topBg.currentTime = 0;
         topBg.play().catch(function () { });
@@ -1819,6 +2174,10 @@
         if (e) e.preventDefault();
         cancelDescent();
         introPlaying = false;
+        stopHeroAudio(true);
+        heroSoundEnabled = false;
+        updateHeroSoundBtn();
+        if (heroSoundBtn) heroSoundBtn.classList.add('hidden');
         topVideo.pause();
         topBg.pause();
         bottomVideo.pause();
@@ -1921,9 +2280,12 @@
       if (secondReelVideo) {
         secondReelVideo.addEventListener('play', function () {
           if (!bottomVideo.paused) bottomVideo.pause();
+          if (isHeroAudioActive()) fadeOutHeroAudio(250);
         });
         bottomVideo.addEventListener('play', function () {
+          if (unlockingBottom || introPlaying) return;
           if (!secondReelVideo.paused) secondReelVideo.pause();
+          if (isHeroAudioActive()) fadeOutHeroAudio(250);
         });
       }
 
