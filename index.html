@@ -1,20 +1,27 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sergio Pérez — AI Business Solutions &amp; Commercial Systems</title>
-  <meta name="description" content="Sergio Pérez · Arcano: IA aplicada y sistemas comerciales. Reducimos el CAC y la fatiga creativa con embudos diseñados para convertir." />
+  <meta name="description"
+    content="Sergio Pérez · Arcano: IA aplicada y sistemas comerciales. Reducimos el CAC y la fatiga creativa con embudos diseñados para convertir." />
   <meta name="theme-color" content="#070709" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Sergio Pérez · Arcano — AI Business Solutions" />
-  <meta property="og:description" content="IA aplicada y sistemas comerciales: bajamos el CAC y frenamos la fatiga creativa." />
-  <!-- TODO antes de publicar: añadir og:url y og:image con URL absoluta https:// (imagen < 300KB) -->
+  <meta property="og:description"
+    content="IA aplicada y sistemas comerciales: bajamos el CAC y frenamos la fatiga creativa." />
+  <meta property="og:url" content="https://arcano3ai.github.io/Portfolio/" />
+  <meta property="og:image" content="https://arcano3ai.github.io/Portfolio/sergio.jpg" />
+  <meta name="twitter:image" content="https://arcano3ai.github.io/Portfolio/sergio.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
 
   <script>
     tailwind.config = {
@@ -101,13 +108,16 @@
     ::-webkit-scrollbar {
       width: 6px;
     }
+
     ::-webkit-scrollbar-track {
       background: #070709;
     }
+
     ::-webkit-scrollbar-thumb {
       background: #6b0f1a;
       border-radius: 3px;
     }
+
     ::-webkit-scrollbar-thumb:hover {
       background: #d4af37;
     }
@@ -117,93 +127,561 @@
       transform: translateY(24px);
       transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
     }
+
     .reveal-card.is-visible {
       opacity: 1;
       transform: translateY(0);
     }
+
+    /* ---------- Impact layer ---------- */
+    .shimmer-text {
+      background: linear-gradient(100deg, #f5f0e6 20%, #f3d98b 40%, #d4af37 50%, #f3d98b 60%, #f5f0e6 80%);
+      background-size: 250% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 6s linear infinite;
+    }
+
+    @keyframes shimmer {
+      to {
+        background-position: -250% 0;
+      }
+    }
+
+    .spot-card,
+    section article,
+    section figure {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .spot-card::before,
+    section article::before,
+    section figure::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .3s;
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(212, 175, 55, .13), transparent 60%);
+    }
+
+    .spot-card:hover::before,
+    section article:hover::before,
+    section figure:hover::before {
+      opacity: 1;
+    }
+
+    section article {
+      transition: border-color .3s, box-shadow .35s, translate .35s;
+    }
+
+    section article:hover {
+      translate: 0 -4px;
+      box-shadow: 0 18px 44px rgba(212, 175, 55, .10);
+    }
+
+    .ghost-num {
+      position: absolute;
+      top: -.12em;
+      right: .08em;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      line-height: 1;
+      font-size: clamp(7rem, 18vw, 14rem);
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(212, 175, 55, .13);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .reveal-card .grid>* {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .7s cubic-bezier(.16, 1, .3, 1), transform .7s cubic-bezier(.16, 1, .3, 1);
+    }
+
+    .reveal-card.is-visible .grid>* {
+      opacity: 1;
+      transform: none;
+    }
+
+    .reveal-card.is-visible .grid>*:nth-child(2) {
+      transition-delay: .12s;
+    }
+
+    .reveal-card.is-visible .grid>*:nth-child(3) {
+      transition-delay: .24s;
+    }
+
+    .reveal-card.is-visible .grid>*:nth-child(4) {
+      transition-delay: .36s;
+    }
+
+    .marquee {
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 2.5rem;
+      width: max-content;
+      animation: marq 40s linear infinite;
+    }
+
+    .marquee:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes marq {
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    .ring-fg {
+      stroke-dasharray: 339.29;
+      stroke-dashoffset: 339.29;
+      transition: stroke-dashoffset 2s cubic-bezier(.16, 1, .3, 1) .2s;
+    }
+
+    .is-visible .ring-fg {
+      stroke-dashoffset: 4.4;
+    }
+
+    #scroll-progress {
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+
+    .float-wa {
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+      transition: opacity .4s, transform .4s;
+    }
+
+    .float-wa.is-on {
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+    }
+
+    .float-wa::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      border: 2px solid #d4af37;
+      animation: pulse-ring 2.4s ease-out infinite;
+    }
+
+    @keyframes pulse-ring {
+      from {
+        transform: scale(1);
+        opacity: .6;
+      }
+
+      to {
+        transform: scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    #top-nav nav a {
+      position: relative;
+    }
+
+    #top-nav nav a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -6px;
+      height: 1px;
+      background: #d4af37;
+      transform: scaleX(0);
+      transition: transform .3s;
+    }
+
+    #top-nav nav a.nav-active {
+      color: #f3d98b;
+    }
+
+    #top-nav nav a.nav-active::after,
+    #top-nav nav a:hover::after {
+      transform: scaleX(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .shimmer-text,
+      .marquee-track,
+      .float-wa::after {
+        animation: none;
+      }
+
+      .reveal-card .grid>* {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+
+      .ring-fg {
+        transition: none;
+        stroke-dashoffset: 4.4;
+      }
+    }
+
+    /* ---------- Elegance layer ---------- */
+    .spot-card {
+      box-shadow: inset 0 1px 0 rgba(243, 217, 139, .22), 0 24px 70px rgba(0, 0, 0, .6);
+    }
+
+    .spot-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: .05;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    }
+
+    .lock {
+      position: relative;
+      aspect-ratio: 1376 / 768;
+      border-radius: 1rem;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, .35);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .75), 0 0 50px rgba(212, 175, 55, .08);
+      background: #111;
+    }
+
+    .lock>img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .lock .dim {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: rgba(7, 7, 9, .72);
+      opacity: 0;
+      transition: opacity .6s ease;
+      pointer-events: none;
+    }
+
+    .lock[data-active] .dim {
+      opacity: 1;
+    }
+
+    .lock[data-active="0"] .dim[data-i="0"],
+    .lock[data-active="1"] .dim[data-i="1"],
+    .lock[data-active="2"] .dim[data-i="2"],
+    .lock[data-active="3"] .dim[data-i="3"],
+    .lock[data-active="4"] .dim[data-i="4"] {
+      opacity: 0;
+    }
+
+    .lock .zone {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      outline: none;
+      transition: box-shadow .5s;
+    }
+
+    .lock .zone.is-active,
+    .lock .zone:focus-visible {
+      box-shadow: inset 0 0 0 1px rgba(243, 217, 139, .75), inset 0 0 50px rgba(212, 175, 55, .16);
+    }
+
+    .lock .chip {
+      position: absolute;
+      left: 50%;
+      bottom: .9rem;
+      translate: -50% 10px;
+      opacity: 0;
+      white-space: nowrap;
+      padding: .35rem .8rem;
+      border-radius: 9999px;
+      background: rgba(7, 7, 9, .82);
+      border: 1px solid rgba(212, 175, 55, .5);
+      backdrop-filter: blur(6px);
+      transition: opacity .45s, translate .45s;
+    }
+
+    .lock .zone.is-active .chip,
+    .lock .zone:focus-visible .chip {
+      opacity: 1;
+      translate: -50% 0;
+    }
+
+    .macro-img {
+      height: 7rem;
+      background-color: #222;
+      transition: transform .5s cubic-bezier(.16, 1, .3, 1), border-color .3s, box-shadow .3s;
+    }
+
+    .macro-tile:hover .macro-img {
+      transform: scale(1.06);
+      border-color: rgba(243, 217, 139, .85);
+      box-shadow: 0 16px 40px rgba(212, 175, 55, .18);
+    }
+
+    .tassel {
+      transform-origin: top center;
+      animation: sway 6s ease-in-out infinite;
+      filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .6));
+    }
+
+    @keyframes sway {
+
+      0%,
+      100% {
+        rotate: -2.5deg;
+      }
+
+      50% {
+        rotate: 2.5deg;
+      }
+    }
+
+    #preloader .pre-bar {
+      width: 0;
+      animation: preload 1.1s cubic-bezier(.65, 0, .35, 1) forwards;
+    }
+
+    @keyframes preload {
+      to {
+        width: 100%;
+      }
+    }
+
+    .cursor-dot,
+    .cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 120;
+      display: none;
+      border-radius: 9999px;
+    }
+
+    .cursor-dot {
+      width: 6px;
+      height: 6px;
+      margin: -3px 0 0 -3px;
+      background: #f3d98b;
+    }
+
+    .cursor-ring {
+      width: 38px;
+      height: 38px;
+      margin: -19px 0 0 -19px;
+      border: 1px solid rgba(212, 175, 55, .65);
+      transition: width .3s, height .3s, margin .3s, background .3s, border-color .3s;
+    }
+
+    .cursor-ring.is-hover {
+      width: 64px;
+      height: 64px;
+      margin: -32px 0 0 -32px;
+      background: rgba(212, 175, 55, .08);
+      border-color: rgba(243, 217, 139, .9);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+
+      .cursor-on .cursor-dot,
+      .cursor-on .cursor-ring {
+        display: block;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tassel {
+        animation: none;
+      }
+
+      #preloader .pre-bar {
+        animation-duration: .01s;
+      }
+    }
+
+    /* ---------- Vertical Fullscreen (Reel 02) ---------- */
+    #second-reel-frame:fullscreen,
+    #second-reel-frame:-webkit-full-screen {
+      width: 100vw;
+      height: 100vh;
+      max-width: 100vw;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #second-reel-frame:fullscreen .second-reel-chrome,
+    #second-reel-frame:-webkit-full-screen .second-reel-chrome {
+      display: none;
+    }
+
+    #second-reel-frame:fullscreen #second-reel-screen,
+    #second-reel-frame:-webkit-full-screen #second-reel-screen {
+      width: 100vw;
+      height: 100vh;
+      border-radius: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000;
+    }
+
+    #second-reel-frame:fullscreen #second-reel-video,
+    #second-reel-frame:-webkit-full-screen #second-reel-video,
+    #second-reel-video:fullscreen,
+    #second-reel-video:-webkit-full-screen {
+      aspect-ratio: 9 / 16;
+      height: 100vh;
+      width: auto;
+      max-height: 100vh;
+      max-width: 100vw;
+      object-fit: contain;
+      background: #000;
+      margin: 0 auto;
+    }
   </style>
 </head>
+
 <body class="font-sans antialiased selection:bg-crimson selection:text-champagne">
+
+  <div id="preloader"
+    class="fixed inset-0 z-[100] bg-obsidian flex flex-col items-center justify-center transition-opacity duration-700">
+    <div class="font-cinzel text-3xl sm:text-5xl tracking-[0.5em] pl-[0.5em] shimmer-text">ARCANO</div>
+    <div class="mt-6 h-px w-40 bg-gold/20 overflow-hidden">
+      <div class="pre-bar h-full bg-gold"></div>
+    </div>
+  </div>
+  <script>setTimeout(function () { var p = document.getElementById('preloader'); if (p) { p.style.opacity = '0'; p.style.pointerEvents = 'none'; setTimeout(function () { p.remove(); }, 800); } }, 6000);</script>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
 
   <!-- Partículas doradas ambientales -->
   <canvas id="gold-particles" class="fixed inset-0 pointer-events-none z-10"></canvas>
+  <div id="scroll-progress"
+    class="fixed top-0 left-0 right-0 h-[3px] z-[60] bg-gradient-to-r from-crimson via-gold to-champagne"></div>
+  <a id="float-wa" data-wa-cta="1" href="https://wa.me/528121912778" target="_blank" rel="noopener noreferrer"
+    aria-label="WhatsApp"
+    class="float-wa fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-gradient-to-br from-velvet to-crimson border-2 border-gold text-champagne flex items-center justify-center shadow-[0_0_30px_rgba(212,175,55,0.4)] hover:scale-110 transition-transform">
+    <svg viewBox="0 0 24 24" class="w-6 h-6 fill-current" aria-hidden="true">
+      <path
+        d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 .1 5.3.1 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.4-1.7a11.9 11.9 0 0 0 5.6 1.4c6.6 0 11.9-5.3 11.9-11.900 0-3.200-1.200-6.200-3.400-8.300zM12 21.700c-1.800 0-3.500-.5-5-1.400l-.4-.2-3.800 1 1-3.700-.2-.4a9.800 9.800 0 0 1-1.500-5.200c0-5.400 4.400-9.800 9.900-9.800 2.600 0 5.100 1 6.900 2.900a9.700 9.700 0 0 1 2.900 6.900c0 5.400-4.400 9.900-9.800 9.900zm5.400-7.400c-.3-.1-1.800-.9-2-1-.3-.1-.5-.1-.7.1l-1 1.200c-.2.200-.4.200-.7.100-.3-.1-1.200-.5-2.400-1.500-.9-.8-1.500-1.800-1.700-2.100-.2-.3 0-.5.100-.6l.5-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.200c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.400-.3.300-1 1-1 2.500s1.100 2.900 1.200 3.100c.1.200 2.100 3.200 5.100 4.500.7.3 1.300.5 1.700.6.700.2 1.400.2 1.900.1.600-.1 1.800-.7 2-1.400.3-.7.300-1.300.2-1.400-.1-.1-.3-.2-.6-.3z" />
+    </svg>
+  </a>
 
   <!-- =====================================================================
        CIMA • 1. BARRA SUPERIOR
        ===================================================================== -->
-  <header id="top-nav" class="fixed top-0 left-0 right-0 z-40 h-16 px-4 sm:px-8 flex items-center justify-between bg-obsidian/90 backdrop-blur-md border-b border-gold/25">
+  <header id="top-nav"
+    class="fixed top-0 left-0 right-0 z-40 h-16 px-4 sm:px-8 flex items-center justify-between bg-obsidian/90 backdrop-blur-md border-b border-gold/25">
     <a href="#top-stage" onclick="replayIntro(event)" class="flex items-center gap-3 group">
-      <div class="w-9 h-9 rounded-full overflow-hidden border border-gold/70 bg-velvet flex items-center justify-center shrink-0">
-        <img
-          src="sergio.jpg"
-          alt="Sergio Pérez"
-          class="w-full h-full object-cover object-top"
-          onerror="resolveSergioPhoto(this)"
-        />
+      <div
+        class="w-9 h-9 rounded-full overflow-hidden border border-gold/70 bg-velvet flex items-center justify-center shrink-0">
+        <img src="sergio.jpg" alt="Sergio Pérez" class="w-full h-full object-cover object-top"
+          onerror="resolveSergioPhoto(this)" />
       </div>
       <div>
-        <div class="font-cinzel text-xs sm:text-sm tracking-[0.2em] uppercase text-ivory group-hover:text-champagne transition-colors">
+        <div
+          class="font-cinzel text-xs sm:text-sm tracking-[0.2em] uppercase text-ivory group-hover:text-champagne transition-colors">
           Sergio Pérez <span class="text-gold">· Arcano</span>
         </div>
-        <div data-i18n="navSubtitle" class="text-[10px] text-ivory/60 tracking-wider">AI Business Solutions • Commercial Systems</div>
+        <div data-i18n="navSubtitle" class="text-[10px] text-ivory/60 tracking-wider">AI Business Solutions • Commercial
+          Systems</div>
       </div>
     </a>
 
-    <nav class="hidden lg:flex items-center gap-5 text-[11px] font-cinzel tracking-[0.16em] uppercase text-ivory/80 whitespace-nowrap">
-      <a href="#reel-stage" onclick="jumpToSection(event, 'reel-stage')" data-i18n="nav5" class="hover:text-champagne transition-colors">Main Reel</a>
-      <a href="#sec-anatomy" onclick="jumpToSection(event, 'sec-anatomy')" data-i18n="navAnatomy" class="hover:text-champagne transition-colors">Retention (98.7%)</a>
-      <a href="#sec-arcano" onclick="jumpToSection(event, 'sec-arcano')" data-i18n="nav3" class="hover:text-champagne transition-colors">Funnel &amp; AI Fixes</a>
-      <a href="#sec-cta" onclick="jumpToSection(event, 'sec-cta')" data-i18n="navCta" class="text-gold hover:text-champagne transition-colors">Execution</a>
-      <a href="#sec-direction" onclick="jumpToSection(event, 'sec-direction')" data-i18n="nav1" class="hover:text-champagne transition-colors">Direct Line</a>
+    <nav
+      class="hidden lg:flex items-center gap-5 text-[11px] font-cinzel tracking-[0.16em] uppercase text-ivory/80 whitespace-nowrap">
+      <a href="#reel-stage" onclick="jumpToSection(event, 'reel-stage')" data-i18n="nav5"
+        class="hover:text-champagne transition-colors">Main Reel</a>
+      <a href="#sec-anatomy" onclick="jumpToSection(event, 'sec-anatomy')" data-i18n="navAnatomy"
+        class="hover:text-champagne transition-colors">Retention (98.7%)</a>
+      <a href="#sec-arcano" onclick="jumpToSection(event, 'sec-arcano')" data-i18n="nav3"
+        class="hover:text-champagne transition-colors">Funnel &amp; AI Fixes</a>
+      <a href="#sec-cta" onclick="jumpToSection(event, 'sec-cta')" data-i18n="navCta"
+        class="text-gold hover:text-champagne transition-colors">Execution</a>
+      <a href="#sec-direction" onclick="jumpToSection(event, 'sec-direction')" data-i18n="nav1"
+        class="hover:text-champagne transition-colors">Direct Line</a>
     </nav>
 
     <div class="flex items-center gap-2 sm:gap-2.5 whitespace-nowrap">
       <div class="relative">
-        <button
-          id="datos-toggle-btn"
-          type="button"
-          onclick="toggleDatosPanel(event)"
-          data-i18n="navDatos"
-          class="px-3.5 py-1.5 rounded-full bg-velvet/70 hover:bg-velvet border border-gold/50 text-[11px] font-cinzel tracking-widest uppercase text-champagne transition-all cursor-pointer whitespace-nowrap"
-        >
+        <button id="datos-toggle-btn" type="button" onclick="toggleDatosPanel(event)" data-i18n="navDatos"
+          class="px-3.5 py-1.5 rounded-full bg-velvet/70 hover:bg-velvet border border-gold/50 text-[11px] font-cinzel tracking-widest uppercase text-champagne transition-all cursor-pointer whitespace-nowrap">
           Contact
         </button>
 
-        <div id="datos-panel" class="hidden absolute right-0 mt-3 w-80 rounded-2xl bg-[#0d0a0e]/95 backdrop-blur-xl border border-gold/45 p-5 shadow-[0_24px_60px_rgba(0,0,0,0.95)] z-50 text-left space-y-3 whitespace-normal">
-          <div data-i18n="datosHeader" class="font-cinzel text-xs tracking-[0.2em] uppercase text-gold border-b border-gold/25 pb-2">
+        <div id="datos-panel"
+          class="hidden absolute right-0 mt-3 w-80 rounded-2xl bg-[#0d0a0e]/95 backdrop-blur-xl border border-gold/45 p-5 shadow-[0_24px_60px_rgba(0,0,0,0.95)] z-50 text-left space-y-3 whitespace-normal">
+          <div data-i18n="datosHeader"
+            class="font-cinzel text-xs tracking-[0.2em] uppercase text-gold border-b border-gold/25 pb-2">
             Executive Contact &amp; Links
           </div>
-          <a data-wa-cta="1" href="https://wa.me/528121912778?text=Hello%20Sergio%2C%20I%27m%20%5BName%5D%20from%20%5BCompany%5D.%20I%27m%20interested%20in%20your%20Applied%20AI%20and%20Commercial%20Marketing%20services%20and%20would%20like%20to%20schedule%20a%20brief%20conversation." target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-xl bg-white/5 hover:bg-velvet/55 border border-white/10 text-xs text-ivory transition-colors">
+          <a data-wa-cta="1"
+            href="https://wa.me/528121912778?text=Hello%20Sergio%2C%20I%27m%20%5BName%5D%20from%20%5BCompany%5D.%20I%27m%20interested%20in%20your%20Applied%20AI%20and%20Commercial%20Marketing%20services%20and%20would%20like%20to%20schedule%20a%20brief%20conversation."
+            target="_blank" rel="noopener noreferrer"
+            class="flex items-center justify-between p-2.5 rounded-xl bg-white/5 hover:bg-velvet/55 border border-white/10 text-xs text-ivory transition-colors">
             <span>WhatsApp Direct</span>
             <span class="font-mono text-champagne">+52 8121912778 ↗</span>
           </a>
-          <a href="mailto:soporte@agenteweb.com.mx" class="flex items-center justify-between p-2.5 rounded-xl bg-white/5 hover:bg-velvet/55 border border-white/10 text-xs text-ivory transition-colors">
+          <a href="mailto:soporte@agenteweb.com.mx"
+            class="flex items-center justify-between p-2.5 rounded-xl bg-white/5 hover:bg-velvet/55 border border-white/10 text-xs text-ivory transition-colors">
             <span>Email</span>
             <span class="font-mono text-ivory/85 truncate max-w-[165px]">soporte@agenteweb.com.mx</span>
           </a>
           <div class="grid grid-cols-1 gap-2 pt-1 text-[11px] font-mono">
-            <a href="https://agenteweb.com.mx/#precios" target="_blank" rel="noopener noreferrer" data-i18n="navWebsite" class="p-2 rounded-lg bg-velvet/45 hover:bg-velvet/70 border border-gold/45 text-champagne text-center">Website</a>
-            <a href="https://www.credly.com/users/sergio-perez.308a1066" target="_blank" rel="noopener noreferrer" class="p-2 rounded-lg bg-white/5 hover:bg-velvet/50 border border-gold/30 text-champagne text-center">Credly ↗</a>
+            <a href="https://agenteweb.com.mx/#precios" target="_blank" rel="noopener noreferrer" data-i18n="navWebsite"
+              class="p-2 rounded-lg bg-velvet/45 hover:bg-velvet/70 border border-gold/45 text-champagne text-center">Website</a>
+            <a href="https://www.credly.com/users/sergio-perez.308a1066" target="_blank" rel="noopener noreferrer"
+              class="p-2 rounded-lg bg-white/5 hover:bg-velvet/50 border border-gold/30 text-champagne text-center">Credly
+              ↗</a>
           </div>
         </div>
       </div>
 
-      <a data-wa-cta="1" href="https://wa.me/528121912778?text=Hello%20Sergio%2C%20I%27m%20%5BName%5D%20from%20%5BCompany%5D.%20I%27m%20interested%20in%20your%20Applied%20AI%20and%20Commercial%20Marketing%20services%20and%20would%20like%20to%20schedule%20a%20brief%20conversation." target="_blank" rel="noopener noreferrer" class="hidden md:inline-flex items-center px-3 py-1.5 rounded-full bg-white/5 hover:bg-velvet/50 border border-white/10 text-[10px] font-mono uppercase tracking-wider text-champagne transition-colors whitespace-nowrap">
+      <a data-wa-cta="1"
+        href="https://wa.me/528121912778?text=Hello%20Sergio%2C%20I%27m%20%5BName%5D%20from%20%5BCompany%5D.%20I%27m%20interested%20in%20your%20Applied%20AI%20and%20Commercial%20Marketing%20services%20and%20would%20like%20to%20schedule%20a%20brief%20conversation."
+        target="_blank" rel="noopener noreferrer"
+        class="hidden md:inline-flex items-center px-3 py-1.5 rounded-full bg-white/5 hover:bg-velvet/50 border border-white/10 text-[10px] font-mono uppercase tracking-wider text-champagne transition-colors whitespace-nowrap">
         WhatsApp
       </a>
-      <a href="mailto:soporte@agenteweb.com.mx" class="hidden xl:inline-flex items-center px-3 py-1.5 rounded-full bg-white/5 hover:bg-velvet/50 border border-white/10 text-[10px] font-mono text-ivory/85 transition-colors whitespace-nowrap">
+      <a href="mailto:soporte@agenteweb.com.mx"
+        class="hidden xl:inline-flex items-center px-3 py-1.5 rounded-full bg-white/5 hover:bg-velvet/50 border border-white/10 text-[10px] font-mono text-ivory/85 transition-colors whitespace-nowrap">
         soporte@agenteweb.com.mx
       </a>
-      <a href="https://agenteweb.com.mx/#precios" target="_blank" rel="noopener noreferrer" data-i18n="navWebsite" class="hidden lg:inline-flex items-center px-3 py-1.5 rounded-full bg-velvet/45 hover:bg-velvet/70 border border-gold/40 text-[10px] font-mono uppercase tracking-wider text-gold transition-colors whitespace-nowrap">
+      <a href="https://agenteweb.com.mx/#precios" target="_blank" rel="noopener noreferrer" data-i18n="navWebsite"
+        class="hidden lg:inline-flex items-center px-3 py-1.5 rounded-full bg-velvet/45 hover:bg-velvet/70 border border-gold/40 text-[10px] font-mono uppercase tracking-wider text-gold transition-colors whitespace-nowrap">
         Website
       </a>
 
-      <button
-        id="nav-lang-btn"
-        type="button"
-        onclick="toggleLang()"
-        class="px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/20 text-[10px] font-mono tracking-widest uppercase text-ivory/85 cursor-pointer whitespace-nowrap"
-      >
+      <button id="nav-lang-btn" type="button" onclick="toggleLang()"
+        class="px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/20 text-[10px] font-mono tracking-widest uppercase text-ivory/85 cursor-pointer whitespace-nowrap">
         ESPAÑOL
       </button>
     </div>
@@ -212,47 +690,42 @@
   <!-- =====================================================================
        CIMA • 2. ESCENARIO HERO & VIDEO DE APERTURA (clip2.mp4)
        ===================================================================== -->
-  <section id="top-stage" class="relative w-full min-h-screen pt-28 pb-16 px-4 bg-black overflow-hidden flex items-center justify-center">
+  <section id="top-stage"
+    class="relative w-full min-h-screen pt-28 pb-16 px-4 bg-black overflow-hidden flex items-center justify-center">
     <!-- Fondo desenfocado sincronizado para encuadres horizontales -->
-    <video
-      id="top-video-bg"
+    <video id="top-video-bg"
       class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-25 blur-2xl scale-110"
-      src="clip2.mp4"
-      muted
-      playsinline
-      preload="auto"
-    ></video>
+      src="clip2.mp4" muted playsinline preload="auto"></video>
 
     <!-- Video principal de apertura -->
-    <video
-      id="top-video"
+    <video id="top-video"
       class="relative z-10 w-full max-w-6xl max-h-[82vh] object-contain rounded-2xl shadow-[0_24px_80px_rgba(0,0,0,0.95)]"
-      src="clip2.mp4"
-      playsinline
-      preload="auto"
-    ></video>
+      src="clip2.mp4" playsinline preload="auto"></video>
 
     <!-- Tarjeta Hero superpuesta dentro del propio escenario de altura completa -->
-    <div id="start-overlay" class="absolute inset-0 pt-24 pb-10 px-4 z-30 flex items-center justify-center bg-obsidian/88 backdrop-blur-md transition-opacity duration-500">
-      <div class="max-w-3xl w-full rounded-3xl bg-gradient-to-br from-[#19050a]/95 via-obsidian/95 to-[#120d08]/95 border border-gold/45 p-8 sm:p-12 text-center shadow-[0_28px_80px_rgba(0,0,0,0.95)]">
-        <span data-i18n="heroEyebrow" class="inline-block px-4 py-1.5 rounded-full text-xs font-cinzel uppercase tracking-[0.24em] bg-velvet/70 text-champagne border border-gold/40 mb-5">
+    <div id="start-overlay"
+      class="absolute inset-0 pt-24 pb-10 px-4 z-30 flex items-center justify-center bg-obsidian/88 backdrop-blur-md transition-opacity duration-500">
+      <div
+        class="max-w-3xl w-full rounded-3xl bg-gradient-to-br from-[#19050a]/95 via-obsidian/95 to-[#120d08]/95 border border-gold/45 p-8 sm:p-12 text-center shadow-[0_28px_80px_rgba(0,0,0,0.95)]">
+        <span data-i18n="heroEyebrow"
+          class="inline-block px-4 py-1.5 rounded-full text-xs font-cinzel uppercase tracking-[0.24em] bg-velvet/70 text-champagne border border-gold/40 mb-5">
           Applied AI &amp; Commercial Systems
         </span>
 
-        <h1 data-i18n="heroTitle" class="font-cinzel text-4xl sm:text-6xl text-ivory font-bold tracking-wide leading-tight mb-5">
+        <h1 data-i18n="heroTitle"
+          class="font-cinzel text-4xl sm:text-6xl shimmer-text font-bold tracking-wide leading-tight mb-5">
           Sergio Pérez · Arcano
         </h1>
 
-        <p data-i18n="heroIntro" class="text-lg sm:text-2xl text-ivory/90 font-light leading-snug mb-8 max-w-2xl mx-auto">
-          Your sales funnel is leaking budget in the first 3 seconds. We fix high CAC, ad fatigue, and disconnected AI with conversion-engineered systems.
+        <p data-i18n="heroIntro"
+          class="text-lg sm:text-2xl text-ivory/90 font-light leading-snug mb-8 max-w-2xl mx-auto">
+          Your sales funnel is leaking budget in the first 3 seconds. We fix high CAC, ad fatigue, and disconnected AI
+          with conversion-engineered systems.
         </p>
 
         <div class="flex items-center justify-center">
-          <button
-            type="button"
-            onclick="startExperience()"
-            class="w-full sm:w-auto px-11 py-4 rounded-full bg-gradient-to-r from-velvet via-crimson to-velvet border-2 border-gold text-champagne font-cinzel font-semibold text-sm sm:text-base uppercase tracking-[0.22em] hover:scale-105 hover:border-champagne transition-all shadow-[0_0_30px_rgba(212,175,55,0.35)] cursor-pointer"
-          >
+          <button type="button" onclick="startExperience()"
+            class="w-full sm:w-auto px-11 py-4 rounded-full bg-gradient-to-r from-velvet via-crimson to-velvet border-2 border-gold text-champagne font-cinzel font-semibold text-sm sm:text-base uppercase tracking-[0.22em] hover:scale-105 hover:border-champagne transition-all shadow-[0_0_30px_rgba(212,175,55,0.35)] cursor-pointer">
             ▶ <span data-i18n="startBtn">Start Experience</span>
           </button>
         </div>
@@ -267,67 +740,76 @@
   <!-- =====================================================================
        CUERPO • 3. RECORRIDO ASCENDENTE DE ABAJO HACIA ARRIBA
        ===================================================================== -->
-  <main id="sections-root" class="relative z-20 max-w-6xl mx-auto px-4 sm:px-8 py-24 space-y-24 border-y border-gold/20"></main>
+  <main id="sections-root"
+    class="relative z-20 max-w-6xl mx-auto px-4 sm:px-8 py-24 space-y-24 border-y border-gold/20"></main>
 
   <!-- =====================================================================
        BASE / FONDO • 4. VIDEO INFERIOR (ARCANO MAIN REEL + SELECTOR DE RED SOCIAL)
        ===================================================================== -->
-  <section id="reel-stage" class="relative w-full min-h-screen pt-20 pb-8 px-4 overflow-hidden bg-black select-none flex flex-col items-center justify-center">
+  <section id="reel-stage"
+    class="relative w-full min-h-screen pt-20 pb-8 px-4 overflow-hidden bg-black select-none flex flex-col items-center justify-center">
     <!-- Resplandor ambiental sutil dorado/carmesí detrás del marco -->
-    <div class="pointer-events-none absolute w-[360px] sm:w-[540px] h-[72vh] rounded-full bg-gradient-to-tr from-velvet/35 via-gold/10 to-crimson/30 blur-3xl"></div>
+    <div
+      class="pointer-events-none absolute w-[360px] sm:w-[540px] h-[72vh] rounded-full bg-gradient-to-tr from-velvet/35 via-gold/10 to-crimson/30 blur-3xl">
+    </div>
 
     <!-- Botón directo a Tienda Arcano arriba del video -->
     <div class="relative z-20 mb-4 flex items-center justify-center">
-      <a
-        href="https://arcanosolutions.com/tienda/"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-velvet via-crimson to-velvet border border-gold/70 hover:border-champagne text-champagne font-cinzel text-xs sm:text-sm uppercase tracking-[0.2em] shadow-[0_0_24px_rgba(212,175,55,0.28)] hover:scale-105 transition-all"
-      >
+      <a href="https://arcanosolutions.com/tienda/" target="_blank" rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-velvet via-crimson to-velvet border border-gold/70 hover:border-champagne text-champagne font-cinzel text-xs sm:text-sm uppercase tracking-[0.2em] shadow-[0_0_24px_rgba(212,175,55,0.28)] hover:scale-105 transition-all">
         <span data-i18n="storeBtn">Visit Arcano Store</span>
         <span>↗</span>
       </a>
     </div>
 
     <!-- Contenedor principal: Selector lateral izquierdo + Marco adaptativo centrado -->
-    <div id="reel-stage-carousel" class="relative z-10 w-full max-w-7xl flex flex-col xl:grid xl:grid-cols-[1fr_auto_1fr] items-center justify-center gap-4 xl:gap-6">
+    <div id="reel-stage-carousel"
+      class="relative z-10 w-full max-w-7xl flex flex-col xl:grid xl:grid-cols-[1fr_auto_1fr] items-center justify-center gap-4 xl:gap-6">
       <!-- Panel lateral izquierdo: Badge + Selector de Red Social (no empuja el video hacia arriba) -->
-      <aside class="z-20 w-full xl:w-auto xl:justify-self-end flex flex-col items-center xl:items-stretch justify-center gap-2 shrink-0">
-        <div id="reel-stage-badge" class="px-3.5 py-2 rounded-2xl bg-obsidian/90 backdrop-blur-md border border-gold/35 flex items-center justify-center gap-2 text-[11px] font-mono text-champagne shadow-lg">
+      <aside
+        class="z-20 w-full xl:w-auto xl:justify-self-end flex flex-col items-center xl:items-stretch justify-center gap-2 shrink-0">
+        <div id="reel-stage-badge"
+          class="px-3.5 py-2 rounded-2xl bg-obsidian/90 backdrop-blur-md border border-gold/35 flex items-center justify-center gap-2 text-[11px] font-mono text-champagne shadow-lg">
           <span class="text-gold font-semibold">ARCANO</span>
           <span class="text-white/25">•</span>
           <span id="reel-stage-title" class="font-cinzel tracking-wider text-ivory">MAIN SHOWCASE REEL</span>
         </div>
 
-        <div id="platform-switcher" class="p-1.5 rounded-2xl bg-obsidian/90 backdrop-blur-md border border-gold/35 flex flex-wrap xl:flex-col items-center xl:items-stretch justify-center gap-1.5 shadow-lg">
-          <div data-i18n="adPreviewLabel" class="hidden xl:block px-2.5 pt-1 pb-0.5 text-[9px] font-mono uppercase tracking-[0.2em] text-gold/80">
+        <div id="platform-switcher"
+          class="p-1.5 rounded-2xl bg-obsidian/90 backdrop-blur-md border border-gold/35 flex flex-wrap xl:flex-col items-center xl:items-stretch justify-center gap-1.5 shadow-lg">
+          <div data-i18n="adPreviewLabel"
+            class="hidden xl:block px-2.5 pt-1 pb-0.5 text-[9px] font-mono uppercase tracking-[0.2em] text-gold/80">
             Ad Preview
           </div>
-          <button type="button" data-platform="clean" onclick="setSocialPlatform('clean')" class="platform-pill px-3 py-1.5 rounded-xl text-[11px] font-mono uppercase tracking-wider bg-velvet text-champagne border border-gold/50 transition-all cursor-pointer flex items-center justify-between gap-2">
+          <button type="button" data-platform="clean" onclick="setSocialPlatform('clean')"
+            class="platform-pill px-3 py-1.5 rounded-xl text-[11px] font-mono uppercase tracking-wider bg-velvet text-champagne border border-gold/50 transition-all cursor-pointer flex items-center justify-between gap-2">
             <span>Clean</span>
             <span class="hidden xl:inline text-[9px] opacity-70">RAW</span>
           </button>
-          <button type="button" data-platform="youtube" onclick="setSocialPlatform('youtube')" class="platform-pill px-3 py-1.5 rounded-xl text-[11px] font-mono uppercase tracking-wider text-ivory/75 hover:text-ivory border border-transparent transition-all cursor-pointer flex items-center justify-between gap-2">
-            <span class="flex items-center gap-1.5"><span class="inline-block w-2 h-2 rounded-full bg-red-500"></span> YouTube</span>
+          <button type="button" data-platform="youtube" onclick="setSocialPlatform('youtube')"
+            class="platform-pill px-3 py-1.5 rounded-xl text-[11px] font-mono uppercase tracking-wider text-ivory/75 hover:text-ivory border border-transparent transition-all cursor-pointer flex items-center justify-between gap-2">
+            <span class="flex items-center gap-1.5"><span class="inline-block w-2 h-2 rounded-full bg-red-500"></span>
+              YouTube</span>
             <span class="hidden xl:inline text-[9px] opacity-60">AD</span>
           </button>
-          <button type="button" data-platform="instagram" onclick="setSocialPlatform('instagram')" class="platform-pill px-3 py-1.5 rounded-xl text-[11px] font-mono uppercase tracking-wider text-ivory/75 hover:text-ivory border border-transparent transition-all cursor-pointer flex items-center justify-between gap-2">
-            <span class="flex items-center gap-1.5"><span class="inline-block w-2 h-2 rounded-full bg-pink-500"></span> Instagram</span>
+          <button type="button" data-platform="instagram" onclick="setSocialPlatform('instagram')"
+            class="platform-pill px-3 py-1.5 rounded-xl text-[11px] font-mono uppercase tracking-wider text-ivory/75 hover:text-ivory border border-transparent transition-all cursor-pointer flex items-center justify-between gap-2">
+            <span class="flex items-center gap-1.5"><span class="inline-block w-2 h-2 rounded-full bg-pink-500"></span>
+              Instagram</span>
             <span class="hidden xl:inline text-[9px] opacity-60">AD</span>
           </button>
-          <button type="button" data-platform="facebook" onclick="setSocialPlatform('facebook')" class="platform-pill px-3 py-1.5 rounded-xl text-[11px] font-mono uppercase tracking-wider text-ivory/75 hover:text-ivory border border-transparent transition-all cursor-pointer flex items-center justify-between gap-2">
-            <span class="flex items-center gap-1.5"><span class="inline-block w-2 h-2 rounded-full bg-blue-500"></span> Facebook</span>
+          <button type="button" data-platform="facebook" onclick="setSocialPlatform('facebook')"
+            class="platform-pill px-3 py-1.5 rounded-xl text-[11px] font-mono uppercase tracking-wider text-ivory/75 hover:text-ivory border border-transparent transition-all cursor-pointer flex items-center justify-between gap-2">
+            <span class="flex items-center gap-1.5"><span class="inline-block w-2 h-2 rounded-full bg-blue-500"></span>
+              Facebook</span>
             <span class="hidden xl:inline text-[9px] opacity-60">AD</span>
           </button>
         </div>
       </aside>
 
       <!-- Marco adaptativo sin franjas negras: se ajusta al aspect-ratio exacto del video y muestra UI nativa acorde a cada red social -->
-      <div
-        id="phone-mockup-frame"
-        data-mode="landscape"
-        class="relative z-10 w-fit max-w-[92vw] rounded-[24px] p-[7px] bg-gradient-to-b from-zinc-700 via-zinc-900 to-zinc-800 border border-gold/45 shadow-[0_30px_90px_rgba(0,0,0,0.98),0_0_45px_rgba(212,175,55,0.14)] flex flex-col items-center justify-center"
-      >
+      <div id="phone-mockup-frame" data-mode="landscape"
+        class="relative z-10 w-fit max-w-[92vw] rounded-[24px] p-[7px] bg-gradient-to-b from-zinc-700 via-zinc-900 to-zinc-800 border border-gold/45 shadow-[0_30px_90px_rgba(0,0,0,0.98),0_0_45px_rgba(212,175,55,0.14)] flex flex-col items-center justify-center">
         <!-- Botones laterales metálicos (visibles solo en modo celular vertical) -->
         <div id="phone-btn-1" class="hidden absolute -left-[3px] top-24 w-[3px] h-9 rounded-l bg-zinc-600"></div>
         <div id="phone-btn-2" class="hidden absolute -left-[3px] top-36 w-[3px] h-14 rounded-l bg-zinc-600"></div>
@@ -335,10 +817,13 @@
         <div id="phone-btn-4" class="hidden absolute -right-[3px] top-40 w-[3px] h-20 rounded-r bg-zinc-600"></div>
 
         <!-- Barra superior de red social (Instagram / Facebook / YouTube Ad header) -->
-        <div id="social-top-bar" class="hidden w-full bg-[#111115] border-b border-white/10 px-3.5 py-2 flex items-center justify-between gap-3 text-xs rounded-t-[18px]">
+        <div id="social-top-bar"
+          class="hidden w-full bg-[#111115] border-b border-white/10 px-3.5 py-2 flex items-center justify-between gap-3 text-xs rounded-t-[18px]">
           <div class="flex items-center gap-2.5 min-w-0">
-            <div id="social-avatar-ring" class="p-[1.5px] rounded-full bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 shrink-0">
-              <img src="sergio.jpg" alt="Sergio Pérez" onerror="resolveSergioPhoto(this)" class="w-7 h-7 rounded-full object-cover object-top bg-zinc-900 block" />
+            <div id="social-avatar-ring"
+              class="p-[1.5px] rounded-full bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 shrink-0">
+              <img src="sergio.jpg" alt="Sergio Pérez" onerror="resolveSergioPhoto(this)"
+                class="w-7 h-7 rounded-full object-cover object-top bg-zinc-900 block" />
             </div>
             <div class="leading-tight truncate">
               <div class="font-semibold text-white text-[11px] flex items-center gap-1 truncate">
@@ -349,75 +834,113 @@
             </div>
           </div>
           <div class="flex items-center gap-2 shrink-0">
-            <span id="social-platform-tag" class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-white/10 text-zinc-200">Sponsored</span>
+            <span id="social-platform-tag"
+              class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-white/10 text-zinc-200">Sponsored</span>
             <span class="text-zinc-400 text-xs px-1">•••</span>
           </div>
         </div>
 
         <!-- Pantalla interna (abrazada al tamaño exacto del video, cero espacios negros) -->
-        <div id="phone-screen-inner" class="relative overflow-hidden bg-black flex items-center justify-center transition-all duration-500">
+        <div id="phone-screen-inner"
+          class="relative overflow-hidden bg-black flex items-center justify-center transition-all duration-500">
           <!-- Dynamic Island (visible solo en modo celular vertical y vista Clean) -->
-          <div id="phone-island" class="hidden pointer-events-none absolute top-2.5 left-1/2 -translate-x-1/2 z-20 w-24 h-4 rounded-full bg-black/90 border border-white/10 flex items-center justify-end px-2 shadow-md">
+          <div id="phone-island"
+            class="hidden pointer-events-none absolute top-2.5 left-1/2 -translate-x-1/2 z-20 w-24 h-4 rounded-full bg-black/90 border border-white/10 flex items-center justify-end px-2 shadow-md">
             <span class="w-2 h-2 rounded-full bg-zinc-800 ring-1 ring-indigo-500/40"></span>
           </div>
 
           <!-- Header superior sutil dentro de pantalla vertical para Shorts / Reels -->
-          <div id="social-vertical-top" class="hidden pointer-events-none absolute top-3 inset-x-3.5 z-20 flex items-center justify-between text-white drop-shadow">
+          <div id="social-vertical-top"
+            class="hidden pointer-events-none absolute top-3 inset-x-3.5 z-20 flex items-center justify-between text-white drop-shadow">
             <span id="social-vertical-mode-label" class="text-[11px] font-bold tracking-wide">Reels</span>
-            <span id="social-vertical-sponsored-pill" class="px-2 py-0.5 rounded bg-black/55 backdrop-blur-md border border-white/20 text-[9px] font-semibold tracking-wide text-white/95">Sponsored</span>
+            <span id="social-vertical-sponsored-pill"
+              class="px-2 py-0.5 rounded bg-black/55 backdrop-blur-md border border-white/20 text-[9px] font-semibold tracking-wide text-white/95">Sponsored</span>
           </div>
 
           <!-- Video principal ajustado exactamente a sus dimensiones reales sin bandas negras -->
-          <video
-            id="bottom-video"
-            class="block w-[88vw] max-w-[820px] aspect-video object-contain bg-black"
-            src="reel_completo_web.mp4"
-            controls
-            playsinline
-            preload="metadata"
-          ></video>
+          <video id="bottom-video" class="block w-[88vw] max-w-[820px] aspect-video object-contain bg-black"
+            src="reel_completo_web.mp4" controls playsinline preload="metadata"></video>
 
           <!-- Overlay estilo Reels / Shorts / Facebook Reels Ads (elevado sobre la barra de controles nativa) -->
-          <div id="social-vertical-overlay" class="hidden pointer-events-none absolute inset-x-0 bottom-12 z-20 p-3.5 pt-12 bg-gradient-to-t from-black/95 via-black/55 to-transparent flex items-end justify-between text-white">
+          <div id="social-vertical-overlay"
+            class="hidden pointer-events-none absolute inset-x-0 bottom-12 z-20 p-3.5 pt-12 bg-gradient-to-t from-black/95 via-black/55 to-transparent flex items-end justify-between text-white">
             <div class="space-y-1.5 max-w-[78%]">
               <div class="flex items-center gap-2">
-                <img src="sergio.jpg" alt="Sergio Pérez" onerror="resolveSergioPhoto(this)" class="w-6 h-6 rounded-full object-cover object-top border border-white/60 shrink-0" />
+                <img src="sergio.jpg" alt="Sergio Pérez" onerror="resolveSergioPhoto(this)"
+                  class="w-6 h-6 rounded-full object-cover object-top border border-white/60 shrink-0" />
                 <div class="min-w-0 leading-tight">
                   <div class="text-[11px] font-semibold truncate">Sergio Pérez · Arcano</div>
                   <div id="social-vertical-sponsored-sub" class="text-[9px] text-white/80 font-medium">Sponsored</div>
                 </div>
-                <span id="social-follow-pill" class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-red-600 text-white shrink-0">Subscribe</span>
+                <span id="social-follow-pill"
+                  class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-red-600 text-white shrink-0">Subscribe</span>
               </div>
-              <p id="social-vertical-caption" class="text-[11px] text-white/95 leading-snug line-clamp-2">Engineered 0–3s hook &amp; beat-synced retention creative.</p>
-              <div id="social-vertical-cta-bar" class="w-full px-3 py-1.5 rounded-lg bg-[#1877F2] text-white text-[10px] font-semibold flex items-center justify-between shadow-md">
+              <p id="social-vertical-caption" class="text-[11px] text-white/95 leading-snug line-clamp-2">Engineered
+                0–3s hook &amp; beat-synced retention creative.</p>
+              <div id="social-vertical-cta-bar"
+                class="w-full px-3 py-1.5 rounded-lg bg-[#1877F2] text-white text-[10px] font-semibold flex items-center justify-between shadow-md">
                 <span id="social-vertical-cta-text">Learn More</span>
                 <span>›</span>
               </div>
             </div>
             <div class="flex flex-col items-center gap-2.5 text-xs text-white/95 shrink-0">
-              <div class="flex flex-col items-center"><span id="social-v-icon-1">♥</span><span class="text-[9px] font-mono">98.7%</span></div>
-              <div class="flex flex-col items-center"><span id="social-v-icon-2">💬</span><span class="text-[9px] font-mono">412</span></div>
-              <div class="flex flex-col items-center"><span id="social-v-icon-3">↗</span><span class="text-[9px] font-mono">Share</span></div>
+              <div class="flex flex-col items-center"><span id="social-v-icon-1">♥</span><span
+                  class="text-[9px] font-mono">98.7%</span></div>
+              <div class="flex flex-col items-center"><span id="social-v-icon-2">💬</span><span
+                  class="text-[9px] font-mono">412</span></div>
+              <div class="flex flex-col items-center"><span id="social-v-icon-3">↗</span><span
+                  class="text-[9px] font-mono">Share</span></div>
             </div>
           </div>
 
           <!-- Barra inferior estilo iOS (visible solo en modo celular vertical y vista Clean) -->
-          <div id="phone-home-bar" class="hidden pointer-events-none absolute bottom-1.5 left-1/2 -translate-x-1/2 z-20 w-28 h-1 rounded-full bg-white/45"></div>
+          <div id="phone-home-bar"
+            class="hidden pointer-events-none absolute bottom-1.5 left-1/2 -translate-x-1/2 z-20 w-28 h-1 rounded-full bg-white/45">
+          </div>
         </div>
 
         <!-- Barra inferior de red social (YouTube / Instagram / Facebook Ad CTA & engagement bar) -->
-        <div id="social-bottom-bar" class="hidden w-full bg-[#111115] border-t border-white/10 px-3.5 py-2 text-xs text-zinc-200 rounded-b-[18px]">
+        <div id="social-bottom-bar"
+          class="hidden w-full bg-[#111115] border-t border-white/10 px-3.5 py-2 text-xs text-zinc-200 rounded-b-[18px]">
           <div id="social-bottom-content" class="flex items-center justify-between gap-2"></div>
         </div>
       </div>
     </div>
 
-    <button
-      id="audio-unlock-pill"
-      type="button"
-      onclick="forceBottomAudio()"
-      class="hidden absolute top-20 right-6 z-20 px-4 py-2 rounded-full bg-black/90 backdrop-blur-md border border-gold text-xs font-cinzel tracking-widest uppercase text-champagne shadow-lg hover:bg-velvet transition-all cursor-pointer"
-    >
+    <!-- Segundo Reel Vertical (ARCANO 2) -->
+    <div id="second-reel-block"
+      class="relative z-10 w-full max-w-5xl mt-14 pt-10 border-t border-gold/20 flex flex-col items-center justify-center gap-4">
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <div
+          class="px-3.5 py-2 rounded-2xl bg-obsidian/90 backdrop-blur-md border border-gold/35 flex items-center justify-center gap-2 text-[11px] font-mono text-champagne shadow-lg">
+          <span class="text-gold font-semibold">ARCANO</span>
+          <span class="text-white/25">•</span>
+          <span data-i18n="secondReelTitle" class="font-cinzel tracking-wider text-ivory">VERTICAL REEL 02</span>
+        </div>
+        <button id="second-reel-fs-btn" type="button" onclick="openSecondReelFullscreen()"
+          class="px-3.5 py-2 rounded-2xl bg-velvet/70 hover:bg-velvet border border-gold/50 hover:border-champagne text-[11px] font-mono uppercase tracking-wider text-champagne transition-all cursor-pointer shadow-lg">
+          ⛶ <span data-i18n="verticalFsBtn">Vertical Fullscreen</span>
+        </button>
+      </div>
+
+      <div id="second-reel-frame"
+        class="relative z-10 w-fit max-w-[92vw] rounded-[32px] p-[7px] bg-gradient-to-b from-zinc-700 via-zinc-900 to-zinc-800 border border-gold/45 shadow-[0_30px_90px_rgba(0,0,0,0.98),0_0_45px_rgba(212,175,55,0.14)] flex flex-col items-center justify-center">
+        <div class="second-reel-chrome absolute -left-[3px] top-24 w-[3px] h-9 rounded-l bg-zinc-600"></div>
+        <div class="second-reel-chrome absolute -left-[3px] top-36 w-[3px] h-14 rounded-l bg-zinc-600"></div>
+        <div class="second-reel-chrome absolute -left-[3px] top-52 w-[3px] h-14 rounded-l bg-zinc-600"></div>
+        <div class="second-reel-chrome absolute -right-[3px] top-40 w-[3px] h-20 rounded-r bg-zinc-600"></div>
+
+        <div id="second-reel-screen"
+          class="relative overflow-hidden rounded-[25px] bg-black flex items-center justify-center">
+          <video id="second-reel-video"
+            class="block aspect-[9/16] h-[72vh] max-h-[760px] w-auto max-w-[88vw] bg-black object-contain"
+            src="arcano2_web.mp4" controls playsinline preload="metadata"></video>
+        </div>
+      </div>
+    </div>
+
+    <button id="audio-unlock-pill" type="button" onclick="forceBottomAudio()"
+      class="hidden absolute top-20 right-6 z-20 px-4 py-2 rounded-full bg-black/90 backdrop-blur-md border border-gold text-xs font-cinzel tracking-widest uppercase text-champagne shadow-lg hover:bg-velvet transition-all cursor-pointer">
       🔊 Enable Audio / Activar Sonido
     </button>
   </section>
@@ -431,6 +954,7 @@
       let isDescending = false;
       let descentRafId = null;
       let introPlaying = false;
+      let lockTimer = null;
 
       const COPY = {
         en: {
@@ -453,6 +977,8 @@
           navReplay: 'Replay Intro',
           adPreviewLabel: 'Ad Format',
           storeBtn: 'Visit Arcano Store',
+          secondReelTitle: 'VERTICAL REEL 02',
+          verticalFsBtn: 'Vertical Fullscreen',
           langBtn: 'ESPAÑOL',
           pillar: 'FIX'
         },
@@ -476,6 +1002,8 @@
           navReplay: 'Repetir Apertura',
           adPreviewLabel: 'Formato Pauta',
           storeBtn: 'Visita Tienda Arcano',
+          secondReelTitle: 'REEL VERTICAL 02',
+          verticalFsBtn: 'Pantalla Completa Vertical',
           langBtn: 'ENGLISH',
           pillar: 'SOLUCIÓN'
         }
@@ -613,12 +1141,14 @@
       let currentPlatform = 'clean';
 
       function shell(id, inner) {
-        return `<section id="${id}" class="reveal-card scroll-mt-24 w-full max-w-5xl mx-auto rounded-3xl border border-gold/25 bg-gradient-to-br from-[#19050a]/85 via-obsidian to-[#120d08]/85 px-6 py-12 sm:px-12 sm:py-16 text-center shadow-[0_24px_70px_rgba(0,0,0,0.6)]">${inner}</section>`;
+        const ghost = { 'sec-stack': '05', 'sec-direction': '04', 'sec-cta': '03', 'sec-arcano': '02', 'sec-anatomy': '01' }[id] || '';
+        return `<section id="${id}" class="reveal-card scroll-mt-24 w-full max-w-5xl mx-auto rounded-3xl border border-gold/25 bg-gradient-to-br from-[#19050a]/85 via-obsidian to-[#120d08]/85 px-6 py-12 sm:px-12 sm:py-16 text-center shadow-[0_24px_70px_rgba(0,0,0,0.6)] spot-card"><span class="ghost-num" aria-hidden="true">${ghost}</span><div class="relative">${inner}</div></section>`;
       }
       function head(kicker, title, body) {
         return `<div class="flex flex-col items-center text-center mx-auto max-w-3xl">
           <span class="inline-block mb-5 px-4 py-1.5 rounded-full text-[11px] font-cinzel uppercase tracking-[0.22em] bg-velvet/70 text-champagne border border-gold/40">${kicker}</span>
           <h2 class="font-cinzel text-3xl sm:text-5xl font-semibold text-ivory leading-tight text-balance">${title}</h2>
+          <div class="mt-6 flex items-center gap-3" aria-hidden="true"><span class="h-px w-16 bg-gradient-to-r from-transparent to-gold/70"></span><span class="text-gold text-[9px]">◆</span><span class="h-px w-16 bg-gradient-to-l from-transparent to-gold/70"></span></div>
           ${body ? `<p class="mt-5 text-base sm:text-lg text-ivory/80 font-light leading-relaxed">${body}</p>` : ''}
         </div>`;
       }
@@ -636,8 +1166,8 @@
               <div class="w-11 h-11 rounded-full border border-gold/50 bg-velvet/60 flex items-center justify-center text-gold text-lg" aria-hidden="true">${l.icon}</div>
               <h3 class="mt-4 font-cinzel text-xl text-ivory">${l.name}</h3>
               <ul class="mt-4 flex flex-wrap items-center justify-center gap-2">${l.tech.map(function (t) {
-                return `<li class="px-3 py-1 rounded-full bg-obsidian/70 border border-gold/30 text-[11px] font-mono text-champagne">${t}</li>`;
-              }).join('')}</ul>
+              return `<li class="px-3 py-1 rounded-full bg-obsidian/70 border border-gold/30 text-[11px] font-mono text-champagne">${t}</li>`;
+            }).join('')}</ul>
               <p class="mt-4 text-sm sm:text-base text-ivory/75 leading-relaxed"><span class="block font-mono text-[10px] uppercase tracking-[0.22em] text-gold mb-1">${st.layerLabel}</span>${l.fn}</p>
             </article>`;
           }).join('')}</div>`);
@@ -661,46 +1191,89 @@
             </article>`;
           }).join('')}</div>`);
 
-        // 02 · Embudo y soluciones
+        // 02 · Embudo y soluciones + Visual Lock interactivo
+        const LOCK_PANELS = [[0, 290], [290, 285], [575, 245], [820, 273], [1093, 283]];
+        const LOCK_MACRO = [[228, 12, 120, 136], [242, 507, 108, 141], [519, 522, 126, 126], [1045, 507, 102, 141]];
+        const LOCK_TXT = {
+          en: { panels: ['Front', '3/4', 'Profile', 'Back 3/4', 'Back'], macroTitle: 'Macro Details', macro: ['Hair & beads', 'Portrait', 'Accessory', 'Collar & fabric'] },
+          es: { panels: ['Frente', '3/4', 'Perfil', 'Espalda 3/4', 'Espalda'], macroTitle: 'Detalles Macro', macro: ['Cabello y cuentas', 'Retrato', 'Accesorio', 'Cuello y tela'] }
+        }[lang];
+        const lockZones = LOCK_PANELS.map(function (p, i) {
+          return `<div class="dim" data-i="${i}" style="left:${(p[0] / 1376 * 100).toFixed(3)}%;width:${(p[1] / 1376 * 100).toFixed(3)}%"></div>`;
+        }).join('') + LOCK_PANELS.map(function (p, i) {
+          return `<button type="button" class="zone" data-i="${i}" aria-label="${LOCK_TXT.panels[i]}" style="left:${(p[0] / 1376 * 100).toFixed(3)}%;width:${(p[1] / 1376 * 100).toFixed(3)}%"><span class="chip font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-champagne">0${i + 1} · ${LOCK_TXT.panels[i]}</span></button>`;
+        }).join('');
+        const lockMacro = LOCK_MACRO.map(function (m, i) {
+          const x = m[0] + 3, y = m[1] + 3, w = m[2] - 6, h = m[3] - 6;
+          return `<figure class="macro-tile m-0 flex flex-col items-center gap-2">
+            <div class="macro-img rounded-lg border border-gold/40 shadow-[0_10px_30px_rgba(0,0,0,0.6)]" style="aspect-ratio:${w}/${h};background-image:url(arcano.jpg);background-repeat:no-repeat;background-size:${(1376 / w * 100).toFixed(2)}% auto;background-position:${(x / (1376 - w) * 100).toFixed(2)}% ${(y / (768 - h) * 100).toFixed(2)}%"></div>
+            <figcaption class="text-[10px] font-mono uppercase tracking-[0.18em] text-ivory/60">${LOCK_TXT.macro[i]}</figcaption>
+          </figure>`;
+        }).join('');
+
         const fixes = shell('sec-arcano',
+          `<img src="assets/borla-real.png" alt="" aria-hidden="true" class="tassel hidden md:block absolute -top-12 sm:-top-16 right-3 lg:right-10 h-32 lg:h-40 w-auto pointer-events-none select-none" />` +
           head(s.fixes.kicker, s.fixes.title) +
-          `<div class="mt-12 grid gap-8 lg:grid-cols-2 items-stretch text-center">
-            <div class="flex flex-col gap-5">${s.fixes.items.map(function (it) {
-              return `<article class="rounded-2xl border border-gold/25 bg-white/[0.03] p-6 sm:p-7 flex flex-col items-center gap-4">
-                <h3 class="font-cinzel text-lg text-champagne">${it.h}</h3>
-                <div class="w-full rounded-xl bg-crimson/20 border border-crimson/50 p-4">
-                  <div class="font-mono text-[10px] uppercase tracking-[0.22em] text-red-300/90 mb-1.5">${s.fixes.pain}</div>
-                  <p class="text-sm sm:text-base text-ivory/85 leading-relaxed">${it.pain}</p>
-                </div>
-                <div class="w-full rounded-xl bg-gold/10 border border-gold/40 p-4">
-                  <div class="font-mono text-[10px] uppercase tracking-[0.22em] text-gold mb-1.5">${s.fixes.fix}</div>
-                  <p class="text-sm sm:text-base text-ivory/90 leading-relaxed">${it.fix}</p>
-                </div>
-              </article>`;
-            }).join('')}</div>
-            <figure class="flex flex-col items-center justify-center gap-4 rounded-2xl border border-gold/25 bg-white/[0.03] p-5 sm:p-6">
-              <div class="flex items-center justify-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em]"><span class="text-champagne">${s.fixes.lockTag}</span><span class="text-white/25">•</span><span class="text-gold font-semibold">${s.fixes.lockName}</span></div>
-              <img src="arcano.jpg" alt="${s.fixes.alt}" loading="lazy" decoding="async" onerror="resolveArcanoPhoto(this)" class="w-full rounded-xl border border-gold/30 shadow-[0_20px_60px_rgba(0,0,0,0.8)]" />
-              <figcaption class="space-y-1 text-sm text-ivory/70 font-mono">
-                <div>${s.fixes.angles}</div>
-                <div class="text-champagne">${s.fixes.hook}</div>
-                <div>${s.fixes.pacing}</div>
-              </figcaption>
-            </figure>
+          `<div class="mt-12 grid gap-5 md:grid-cols-2 items-stretch text-center">${s.fixes.items.map(function (it) {
+            return `<article class="rounded-2xl border border-gold/25 bg-white/[0.03] p-6 sm:p-7 flex flex-col items-center gap-4">
+              <h3 class="font-cinzel text-lg text-champagne">${it.h}</h3>
+              <div class="w-full rounded-xl bg-crimson/20 border border-crimson/50 p-4">
+                <div class="font-mono text-[10px] uppercase tracking-[0.22em] text-red-300/90 mb-1.5">${s.fixes.pain}</div>
+                <p class="text-sm sm:text-base text-ivory/85 leading-relaxed">${it.pain}</p>
+              </div>
+              <div class="w-full rounded-xl bg-gold/10 border border-gold/40 p-4">
+                <div class="font-mono text-[10px] uppercase tracking-[0.22em] text-gold mb-1.5">${s.fixes.fix}</div>
+                <p class="text-sm sm:text-base text-ivory/90 leading-relaxed">${it.fix}</p>
+              </div>
+            </article>`;
+          }).join('')}</div>
+          <div class="mt-14 flex flex-col items-center gap-5">
+            <div class="flex items-center justify-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em]"><span class="text-champagne">${s.fixes.lockTag}</span><span class="text-white/25">•</span><span class="text-gold font-semibold">${s.fixes.lockName}</span></div>
+            <div class="lock w-full" role="group" aria-label="${s.fixes.alt}">
+              <img src="arcano.jpg" alt="${s.fixes.alt}" loading="lazy" decoding="async" onerror="resolveArcanoPhoto(this)" />
+              ${lockZones}
+            </div>
+            <div class="space-y-1 text-sm text-ivory/70 font-mono">
+              <div class="text-champagne">${s.fixes.hook}</div>
+              <div>${s.fixes.pacing}</div>
+            </div>
+            <div class="mt-4 w-full">
+              <div class="mb-5 flex items-center justify-center gap-3"><span class="h-px w-12 bg-gradient-to-r from-transparent to-gold/60"></span><span class="font-cinzel text-xs tracking-[0.3em] uppercase text-gold">${LOCK_TXT.macroTitle}</span><span class="h-px w-12 bg-gradient-to-l from-transparent to-gold/60"></span></div>
+              <div class="flex flex-wrap items-end justify-center gap-4 sm:gap-6 [&_.macro-img]:h-28 sm:[&_.macro-img]:h-40">${lockMacro}</div>
+            </div>
           </div>`);
 
         // 01 · Prueba verificada
         const proof = shell('sec-anatomy',
           head(s.proof.kicker, s.proof.title, s.proof.body) +
-          `<div class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4">${s.proof.stats.map(function (st) {
+          `<div class="mx-auto mt-12 flex flex-col items-center">
+            <div class="relative w-52 h-52 sm:w-60 sm:h-60">
+              <svg viewBox="0 0 120 120" class="w-full h-full -rotate-90" aria-hidden="true">
+                <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(212,175,55,.15)" stroke-width="6"/>
+                <circle class="ring-fg" cx="60" cy="60" r="54" fill="none" stroke="url(#ringGrad)" stroke-width="6" stroke-linecap="round"/>
+                <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d4af37"/><stop offset="1" stop-color="#f3d98b"/></linearGradient></defs>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <div data-count="${s.proof.stats[0].v}" class="font-cinzel text-4xl sm:text-5xl font-bold text-champagne tabular-nums">${s.proof.stats[0].v}</div>
+                <div class="mt-1 px-4 text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-ivory/70">${s.proof.stats[0].l}</div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">${s.proof.stats.slice(1).map(function (st) {
             return `<div class="flex flex-col items-center justify-center rounded-2xl border border-gold/30 bg-gradient-to-b from-velvet/40 to-transparent px-3 py-7">
-              <div class="font-cinzel text-3xl sm:text-5xl font-bold text-champagne tabular-nums">${st.v}</div>
+              <div data-count="${st.v}" class="font-cinzel text-3xl sm:text-5xl font-bold text-champagne tabular-nums">${st.v}</div>
               <div class="mt-2 text-[11px] sm:text-xs font-mono uppercase tracking-wider text-ivory/70">${st.l}</div>
             </div>`;
           }).join('')}</div>`);
 
-        $('sections-root').innerHTML = stack + direction + model + fixes + proof;
+        const techAll = st.layers.reduce(function (a, l) { return a.concat(l.tech); }, []);
+        const chips = techAll.map(function (t) { return `<span class="whitespace-nowrap font-cinzel text-sm tracking-[0.25em] uppercase text-gold/80">${t} <span class="text-white/20 ml-10">◆</span></span>`; }).join('');
+        const marquee = `<div class="marquee w-full max-w-5xl mx-auto py-2" aria-hidden="true"><div class="marquee-track">${chips}${chips}</div></div>`;
+
+        $('sections-root').innerHTML = marquee + stack + direction + model + fixes + proof;
         observeReveal();
+        initCountUp();
+        initLock();
       }
 
       let revealObserver = null;
@@ -789,85 +1362,192 @@
         window.addEventListener(ev, function () { if (isDescending) cancelDescent(); }, { passive: true });
       });
 
+      // ---------- Flujo en dos tiempos: Hero → Reel inferior ----------
+      const VERTICAL_SWITCH_SEC = 44.0;      // desde aquí el marco pasa a celular 9:16
+      const MAIN_REEL_TRIM_END_SEC = 10.5;   // se corta este tramo final del archivo
+      const topVideo = $('top-video');
+      const topBg = $('top-video-bg');
+      const bottomVideo = $('bottom-video');
+
       function playBottom() {
-        const v = $('bottom-video');
-        v.muted = false;
-        const pr = v.play();
+        bottomVideo.muted = false;
+        const pr = bottomVideo.play();
         if (pr && pr.catch) {
           pr.catch(function () {
-            v.muted = true;
-            v.play().catch(function () {});
+            // Autoplay con audio bloqueado: seguir en mudo y ofrecer el botón de sonido
+            bottomVideo.muted = true;
+            bottomVideo.play().catch(function () { });
             $('audio-unlock-pill').classList.remove('hidden');
           });
         }
       }
 
       window.forceBottomAudio = function () {
-        const v = $('bottom-video');
-        v.muted = false;
-        v.play().catch(function () {});
+        bottomVideo.muted = false;
+        bottomVideo.play().catch(function () { });
         $('audio-unlock-pill').classList.add('hidden');
       };
+
+      // Dentro del gesto del usuario: "desbloquea" el video inferior para que su play() posterior no sea bloqueado
+      function unlockBottomAudio() {
+        bottomVideo.muted = false;
+        const pr = bottomVideo.play();
+        if (pr && pr.then) {
+          pr.then(function () { bottomVideo.pause(); bottomVideo.currentTime = 0; }).catch(function () { });
+        }
+      }
 
       function finishIntro() {
         if (!introPlaying) return;
         introPlaying = false;
-        descendTo('reel-stage', 2600, playBottom);
+        cancelDescent();
+        bottomVideo.currentTime = 0;
+        setReelVertical(false);
+        $('reel-stage').scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+        playBottom();
       }
 
       window.startExperience = function () {
         const overlay = $('start-overlay');
-        const v = $('top-video');
-        const bg = $('top-video-bg');
         overlay.style.opacity = '0';
         setTimeout(function () { overlay.classList.add('hidden'); }, 500);
         introPlaying = true;
-        $('bottom-video').pause();
-        v.currentTime = 0;
-        v.muted = false;
-        v.onended = finishIntro;
-        const pr = v.play();
+
+        // Regla crítica: sin loop, o 'ended' nunca se dispara
+        topVideo.loop = false;
+        topBg.loop = false;
+        topVideo.currentTime = 0;
+        topVideo.muted = false;
+        topVideo.onended = finishIntro;
+
+        unlockBottomAudio();
+
+        const pr = topVideo.play();
         if (pr && pr.catch) {
           pr.catch(function () {
-            v.muted = true;
-            v.play().catch(finishIntro);
+            topVideo.muted = true;
+            topVideo.play().catch(finishIntro);
           });
         }
-        bg.currentTime = 0;
-        bg.play().catch(function () {});
+        topBg.currentTime = 0;
+        topBg.play().catch(function () { });
       };
 
       window.replayIntro = function (e) {
         if (e) e.preventDefault();
         cancelDescent();
         introPlaying = false;
-        $('top-video').pause();
-        $('top-video-bg').pause();
-        $('bottom-video').pause();
+        topVideo.pause();
+        topBg.pause();
+        bottomVideo.pause();
+        if (secondReelVideo) secondReelVideo.pause();
         const overlay = $('start-overlay');
         overlay.classList.remove('hidden');
         requestAnimationFrame(function () { overlay.style.opacity = '1'; });
         window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
       };
 
-      // Pausar el video de apertura si el usuario se va a otra sección manualmente
-      $('top-video').addEventListener('error', function () { finishIntro(); });
+      topVideo.addEventListener('error', function () { finishIntro(); });
 
+      // ---------- Marco del reel: horizontal 16:9 ↔ vertical 9:16 según el tiempo ----------
       function applyVideoMode() {
-        const v = $('bottom-video');
         const frame = $('phone-mockup-frame');
-        const vertical = v.videoHeight > v.videoWidth;
-        frame.dataset.mode = vertical ? 'portrait' : 'landscape';
-        v.className = vertical
-          ? 'block h-[72vh] max-h-[760px] w-auto max-w-[92vw] bg-black object-contain'
+        const vertical = frame.dataset.mode === 'portrait';
+        bottomVideo.className = vertical
+          ? 'block aspect-[9/16] h-[72vh] max-h-[760px] w-auto max-w-[92vw] bg-black object-cover'
           : 'block w-[88vw] max-w-[820px] aspect-video object-contain bg-black';
+        const phoneChrome = vertical && currentPlatform === 'clean';
         ['phone-btn-1', 'phone-btn-2', 'phone-btn-3', 'phone-btn-4'].forEach(function (id) {
-          $(id).classList.toggle('hidden', !(vertical && currentPlatform === 'clean'));
+          $(id).classList.toggle('hidden', !phoneChrome);
         });
-        $('phone-island').classList.toggle('hidden', !(vertical && currentPlatform === 'clean'));
-        $('phone-home-bar').classList.toggle('hidden', !(vertical && currentPlatform === 'clean'));
+        $('phone-island').classList.toggle('hidden', !phoneChrome);
+        $('phone-home-bar').classList.toggle('hidden', !phoneChrome);
       }
-      $('bottom-video').addEventListener('loadedmetadata', function () { applyVideoMode(); });
+
+      function setReelVertical(vertical) {
+        const frame = $('phone-mockup-frame');
+        const next = vertical ? 'portrait' : 'landscape';
+        if (frame.dataset.mode === next) return;
+        frame.dataset.mode = next;
+        setSocialPlatform(currentPlatform); // reaplica barras de la red social y llama a applyVideoMode()
+      }
+
+      bottomVideo.addEventListener('loadedmetadata', function () { applyVideoMode(); });
+
+      bottomVideo.addEventListener('timeupdate', function () {
+        const t = bottomVideo.currentTime;
+        setReelVertical(t >= VERTICAL_SWITCH_SEC);
+        if (isFinite(bottomVideo.duration) && t >= bottomVideo.duration - MAIN_REEL_TRIM_END_SEC && !bottomVideo.paused) {
+          bottomVideo.pause(); // corte final anticipado
+        }
+      });
+
+      // ---------- Segundo Reel Vertical (ARCANO 2) + Pantalla Completa Vertical ----------
+      const secondReelFrame = $('second-reel-frame');
+      const secondReelVideo = $('second-reel-video');
+
+      function lockPortraitOrientation() {
+        try {
+          if (screen.orientation && typeof screen.orientation.lock === 'function') {
+            screen.orientation.lock('portrait').catch(function () {});
+          }
+        } catch (e) {}
+      }
+
+      function unlockOrientation() {
+        try {
+          if (screen.orientation && typeof screen.orientation.unlock === 'function') {
+            screen.orientation.unlock();
+          }
+        } catch (e) {}
+      }
+
+      function handleSecondReelFullscreenChange() {
+        const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+        if (fsEl === secondReelFrame || fsEl === secondReelVideo) {
+          lockPortraitOrientation();
+        } else {
+          unlockOrientation();
+        }
+      }
+      document.addEventListener('fullscreenchange', handleSecondReelFullscreenChange);
+      document.addEventListener('webkitfullscreenchange', handleSecondReelFullscreenChange);
+
+      window.openSecondReelFullscreen = function () {
+        if (!secondReelFrame || !secondReelVideo) return;
+        const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+        if (fsEl === secondReelFrame || fsEl === secondReelVideo) {
+          if (document.exitFullscreen) document.exitFullscreen().catch(function () {});
+          else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+          return;
+        }
+        const canFsFrame = typeof secondReelFrame.requestFullscreen === 'function' || typeof secondReelFrame.webkitRequestFullscreen === 'function';
+        if (!canFsFrame && typeof secondReelVideo.webkitEnterFullscreen === 'function') {
+          secondReelVideo.webkitEnterFullscreen();
+          return;
+        }
+        if (typeof secondReelFrame.requestFullscreen === 'function') {
+          secondReelFrame.requestFullscreen().then(lockPortraitOrientation).catch(function () {
+            if (typeof secondReelVideo.requestFullscreen === 'function') {
+              secondReelVideo.requestFullscreen().then(lockPortraitOrientation).catch(function () {});
+            }
+          });
+        } else if (typeof secondReelFrame.webkitRequestFullscreen === 'function') {
+          secondReelFrame.webkitRequestFullscreen();
+          lockPortraitOrientation();
+        } else if (typeof secondReelVideo.webkitEnterFullscreen === 'function') {
+          secondReelVideo.webkitEnterFullscreen();
+        }
+      };
+
+      if (secondReelVideo) {
+        secondReelVideo.addEventListener('play', function () {
+          if (!bottomVideo.paused) bottomVideo.pause();
+        });
+        bottomVideo.addEventListener('play', function () {
+          if (!secondReelVideo.paused) secondReelVideo.pause();
+        });
+      }
 
       window.setSocialPlatform = function (key) {
         currentPlatform = PLATFORMS[key] ? key : 'clean';
@@ -946,8 +1626,163 @@
       }
 
       applyLang();
+      // ---------- Impact layer: contadores, progreso, scrollspy, spotlight ----------
+      function initCountUp() {
+        const els = document.querySelectorAll('[data-count]');
+        const run = function (el) {
+          const final = el.getAttribute('data-count');
+          if (prefersReduced) { el.textContent = final; return; }
+          let target, fmt;
+          const tm = final.match(/^(\d+):(\d+)$/);
+          if (tm) {
+            target = parseInt(tm[1], 10) * 60 + parseInt(tm[2], 10);
+            fmt = function (v) { const s = Math.round(v); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+          } else {
+            const nm = final.match(/[\d,]+(\.\d+)?/);
+            if (!nm) { el.textContent = final; return; }
+            const dec = nm[1] ? nm[1].length - 1 : 0;
+            const pre = final.slice(0, nm.index);
+            const suf = final.slice(nm.index + nm[0].length);
+            const comma = nm[0].indexOf(',') > -1;
+            target = parseFloat(nm[0].replace(/,/g, ''));
+            fmt = function (v) {
+              const t = comma
+                ? Number(v.toFixed(dec)).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec })
+                : v.toFixed(dec);
+              return pre + t + suf;
+            };
+          }
+          const t0 = performance.now();
+          const dur = 1600;
+          (function tick(now) {
+            const p = Math.min((now - t0) / dur, 1);
+            el.textContent = fmt(target * (1 - Math.pow(1 - p, 3)));
+            if (p < 1) requestAnimationFrame(tick); else el.textContent = final;
+          })(t0);
+        };
+        if (!('IntersectionObserver' in window)) return;
+        const io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); run(e.target); } });
+        }, { threshold: 0.6 });
+        els.forEach(function (el) { io.observe(el); });
+      }
+
+      (function initScrollFx() {
+        const bar = $('scroll-progress');
+        const wa = $('float-wa');
+        const ids = ['sec-stack', 'sec-direction', 'sec-cta', 'sec-arcano', 'sec-anatomy', 'reel-stage'];
+        let ticking = false;
+        function update() {
+          ticking = false;
+          const h = document.documentElement.scrollHeight - window.innerHeight;
+          bar.style.transform = 'scaleX(' + (h > 0 ? window.scrollY / h : 0) + ')';
+          wa.classList.toggle('is-on', window.scrollY > window.innerHeight * 0.8);
+          let cur = '';
+          ids.forEach(function (id) {
+            const el = $(id);
+            if (el && el.getBoundingClientRect().top < window.innerHeight * 0.4) cur = id;
+          });
+          document.querySelectorAll('#top-nav nav a').forEach(function (a) {
+            a.classList.toggle('nav-active', a.getAttribute('href') === '#' + cur);
+          });
+        }
+        window.addEventListener('scroll', function () {
+          if (!ticking) { ticking = true; requestAnimationFrame(update); }
+        }, { passive: true });
+        update();
+
+        document.addEventListener('pointermove', function (e) {
+          const c = e.target.closest && e.target.closest('.spot-card, section article, section figure');
+          if (!c) return;
+          const r = c.getBoundingClientRect();
+          c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        }, { passive: true });
+      })();
+
+      // ---------- Visual Lock interactivo (hover / toque / ciclo automático) ----------
+      function initLock() {
+        clearInterval(lockTimer);
+        const box = document.querySelector('.lock');
+        if (!box) return;
+        const zones = Array.prototype.slice.call(box.querySelectorAll('.zone'));
+        let idx = -1;
+        let held = false;
+        function set(i) {
+          idx = i;
+          if (i < 0) box.removeAttribute('data-active'); else box.setAttribute('data-active', String(i));
+          zones.forEach(function (z, k) { z.classList.toggle('is-active', k === i); });
+        }
+        zones.forEach(function (z, k) {
+          z.addEventListener('pointerenter', function () { held = true; set(k); });
+          z.addEventListener('click', function () { held = true; set(k); });
+          z.addEventListener('focus', function () { held = true; set(k); });
+        });
+        box.addEventListener('pointerleave', function () { held = false; set(-1); });
+        if (!prefersReduced) {
+          lockTimer = setInterval(function () {
+            if (held || !document.body.contains(box)) return;
+            const r = box.getBoundingClientRect();
+            if (r.bottom < 0 || r.top > window.innerHeight) return; // solo si está visible
+            set((idx + 1) % zones.length);
+          }, 2600);
+        }
+      }
+
+      // ---------- Preloader de marca ----------
+      (function initPreloader() {
+        const p = $('preloader');
+        if (!p) return;
+        const t0 = performance.now();
+        let done = false;
+        function hide() {
+          if (done) return;
+          done = true;
+          p.style.opacity = '0';
+          p.style.pointerEvents = 'none';
+          setTimeout(function () { if (p.parentNode) p.parentNode.removeChild(p); }, 800);
+        }
+        function onLoad() { setTimeout(hide, Math.max(0, 1100 - (performance.now() - t0))); }
+        if (document.readyState === 'complete') onLoad(); else window.addEventListener('load', onLoad);
+        setTimeout(hide, 4000);
+      })();
+
+      // ---------- Cursor dorado + botones magnéticos (solo mouse) ----------
+      (function initCursor() {
+        if (prefersReduced || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+        document.documentElement.classList.add('cursor-on');
+        const dot = document.querySelector('.cursor-dot');
+        const ring = document.querySelector('.cursor-ring');
+        let mx = -100, my = -100, rx = -100, ry = -100;
+        window.addEventListener('pointermove', function (e) {
+          mx = e.clientX; my = e.clientY;
+          dot.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
+          const hot = e.target.closest && e.target.closest('a, button, .zone, [onclick], summary');
+          ring.classList.toggle('is-hover', !!hot);
+        }, { passive: true });
+        (function loop() {
+          rx += (mx - rx) * 0.18;
+          ry += (my - ry) * 0.18;
+          ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px)';
+          requestAnimationFrame(loop);
+        })();
+
+        const MAG = 'a[data-wa-cta], #start-overlay button, #datos-toggle-btn';
+        document.addEventListener('pointermove', function (e) {
+          document.querySelectorAll('.is-mag').forEach(function (el) {
+            if (el !== e.target.closest(MAG)) { el.style.translate = ''; el.classList.remove('is-mag'); }
+          });
+          const el = e.target.closest && e.target.closest(MAG);
+          if (!el) return;
+          const r = el.getBoundingClientRect();
+          el.classList.add('is-mag');
+          el.style.translate = ((e.clientX - (r.left + r.width / 2)) * 0.2) + 'px ' + ((e.clientY - (r.top + r.height / 2)) * 0.28) + 'px';
+        }, { passive: true });
+      })();
+
       initParticles();
     })();
   </script>
 </body>
+
 </html>
