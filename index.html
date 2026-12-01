@@ -1364,7 +1364,6 @@
 
       // ---------- Flujo en dos tiempos: Hero → Reel inferior ----------
       const VERTICAL_SWITCH_SEC = 44.0;      // desde aquí el marco pasa a celular 9:16
-      const MAIN_REEL_TRIM_END_SEC = 10.5;   // se corta este tramo final del archivo
       const topVideo = $('top-video');
       const topBg = $('top-video-bg');
       const bottomVideo = $('bottom-video');
@@ -1475,11 +1474,7 @@
       bottomVideo.addEventListener('loadedmetadata', function () { applyVideoMode(); });
 
       bottomVideo.addEventListener('timeupdate', function () {
-        const t = bottomVideo.currentTime;
-        setReelVertical(t >= VERTICAL_SWITCH_SEC);
-        if (isFinite(bottomVideo.duration) && t >= bottomVideo.duration - MAIN_REEL_TRIM_END_SEC && !bottomVideo.paused) {
-          bottomVideo.pause(); // corte final anticipado
-        }
+        setReelVertical(bottomVideo.currentTime >= VERTICAL_SWITCH_SEC);
       });
 
       // ---------- Segundo Reel Vertical (ARCANO 2) + Pantalla Completa Vertical ----------
