@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARCANO · Galería Inmersiva de Rutas</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond, Manrope & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=JetBrains+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#07070a',
+            charcoal: '#100f14',
+            burgundy: '#4c0d1b',
+            burgundyRich: '#721428',
+            gold: '#d6b36a',
+            champagne: '#f0d79c',
+            ivory: '#f4efe6',
+            stone: '#9c9488',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Manrope"', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & ROCK-SOLID BASE
+       ========================================================================= */
+    :root {
+      --obsidian: #07070a;
+      --charcoal: #100f14;
+      --burgundy: #4c0d1b;
+      --burgundy-rich: #721428;
+      --gold: #d6b36a;
+      --champagne: #f0d79c;
+      --ivory: #f4efe6;
+      --stone: #9c9488;
+      --hairline: rgba(214, 179, 106, 0.2);
+      --hairline-strong: rgba(214, 179, 106, 0.48);
+      --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--obsidian);
+      color: var(--ivory);
+      font-family: 'Manrope', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background-color: var(--burgundy-rich);
+      color: var(--champagne);
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--obsidian);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(214, 179, 106, 0.25);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(214, 179, 106, 0.5);
+    }
+
+    /* Calm studio vignette backdrop (static, zero flicker) */
+    .studio-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 72% 58% at 50% 35%, rgba(76, 13, 27, 0.24) 0%, rgba(16, 15, 20, 0.45) 48%, #07070a 100%);
+    }
+
+    /* Architectural outer framing hairline */
+    .studio-frame {
+      position: fixed;
+      inset: 0.75rem;
+      z-index: 2;
+      pointer-events: none;
+      border: 1px solid rgba(214, 179, 106, 0.08);
+      border-radius: 1rem;
+    }
+
+    /* =========================================================================
+       2. EDITORIAL CURTAIN SIGNATURE EFFECT (PORTALS, CARDS & BUTTONS)
+       ========================================================================= */
+    .curtain-surface {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      transition: border-color 0.5s var(--ease-editorial), box-shadow 0.5s var(--ease-editorial);
+    }
+
+    .curtain-surface::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(
+        160deg,
+        rgba(114, 20, 40, 0.92) 0%,
+        rgba(76, 13, 27, 0.95) 55%,
+        rgba(46, 7, 16, 0.96) 100%
+      );
+      transform: scaleY(0);
+      transform-origin: center center;
+      transition: transform 0.65s var(--ease-editorial);
+      pointer-events: none;
+    }
+
+    .curtain-surface:hover::before,
+    .curtain-surface:focus-visible::before,
+    .curtain-surface.is-selected::before {
+      transform: scaleY(1);
+    }
+
+    .curtain-surface:hover,
+    .curtain-surface:focus-visible,
+    .curtain-surface.is-selected {
+      border-color: var(--hairline-strong);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75), 0 0 28px rgba(214, 179, 106, 0.12);
+    }
+
+    /* Editorial typographic slot-roll: Upright Ivory -> Italic Champagne Gold */
+    .curtain-title-shift {
+      transition: color 0.45s var(--ease-editorial), transform 0.55s var(--ease-editorial);
+    }
+
+    .curtain-surface:hover .curtain-title-shift,
+    .curtain-surface:focus-visible .curtain-title-shift,
+    .curtain-surface.is-selected .curtain-title-shift {
+      color: var(--champagne);
+      font-style: italic;
+      transform: translateX(4px);
+    }
+
+    /* Architectural viewfinder corners */
+    .vf-corner {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      pointer-events: none;
+      opacity: 0.48;
+      transition: opacity 0.45s ease;
+    }
+    .curtain-surface:hover .vf-corner,
+    .vf-host:hover .vf-corner {
+      opacity: 1;
+    }
+    .vf-tl { top: 14px; left: 14px; border-top: 1px solid var(--gold); border-left: 1px solid var(--gold); }
+    .vf-tr { top: 14px; right: 14px; border-top: 1px solid var(--gold); border-right: 1px solid var(--gold); }
+    .vf-bl { bottom: 14px; left: 14px; border-bottom: 1px solid var(--gold); border-left: 1px solid var(--gold); }
+    .vf-br { bottom: 14px; right: 14px; border-bottom: 1px solid var(--gold); border-right: 1px solid var(--gold); }
+
+    /* =========================================================================
+       3. CALM ASTROLABE ROTATION (THRESHOLD)
+       ========================================================================= */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinSlowReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    .astrolabe-cw {
+      transform-origin: 260px 260px;
+      animation: spinSlow 72s linear infinite;
+    }
+    .astrolabe-ccw {
+      transform-origin: 260px 260px;
+      animation: spinSlowReverse 96s linear infinite;
+    }
+
+    /* =========================================================================
+       4. ROOM STAGE TRANSITION STATES (GPU-ACCELERATED, ZERO SCROLL HIJACK)
+       ========================================================================= */
+    #room-stage {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      width: 100%;
+      padding-top: 5.5rem;
+      padding-bottom: 3.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: center center;
+      will-change: transform, opacity;
+      transition: transform 0.48s var(--ease-editorial), opacity 0.42s ease;
+    }
+
+    #room-stage.exit-forward {
+      transform: scale(1.12);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #room-stage.exit-reverse {
+      transform: scale(0.90);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #room-stage.enter-from-depth {
+      transform: scale(0.92);
+      opacity: 0;
+      transition: none;
+    }
+
+    #room-stage.enter-from-front {
+      transform: scale(1.08);
+      opacity: 0;
+      transition: none;
+    }
+
+    /* =========================================================================
+       5. CINEMATIC Z-AXIS PORTAL CORRIDOR OVERLAY (~1050ms)
+       ========================================================================= */
+    #travel-corridor {
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      perspective: 1000px;
+      perspective-origin: 50% 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(ellipse 65% 55% at 50% 50%, rgba(114, 20, 40, 0.34) 0%, rgba(16, 15, 20, 0.72) 52%, rgba(7, 7, 10, 0.94) 100%);
+      transition: opacity 0.3s ease, visibility 0.3s;
+    }
+
+    #travel-corridor.is-active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .portal-scene {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .portal-frame {
+      position: absolute;
+      width: min(76vw, 760px);
+      height: min(64vh, 480px);
+      border: 1px solid rgba(214, 179, 106, 0.52);
+      border-radius: 1rem;
+      box-shadow: 0 0 36px rgba(214, 179, 106, 0.12), inset 0 0 24px rgba(114, 20, 40, 0.22);
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+
+    .portal-frame::after {
+      content: '';
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(240, 215, 156, 0.14);
+      border-radius: 0.65rem;
+    }
+
+    /* =========================================================================
+       6. GLASS HUD & CONSTELLATION MAP MODAL
+       ========================================================================= */
+    .hud-glass {
+      background: rgba(12, 11, 15, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--hairline);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65);
+    }
+
+    .map-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(6, 6, 9, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s var(--ease-editorial), visibility 0.4s;
+    }
+
+    .map-modal.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .map-card {
+      transform: translateY(14px) scale(0.98);
+      transition: transform 0.5s var(--ease-editorial);
+    }
+
+    .map-modal.is-open .map-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .map-node-btn {
+      cursor: pointer;
+      transition: transform 0.3s var(--ease-editorial);
+    }
+    .map-node-btn:hover circle.node-ring {
+      stroke: #f0d79c;
+      stroke-width: 2;
+    }
+
+    /* Subtle luxury toast (zero alert/confirm) */
+    .studio-toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translate(-50%, 14px);
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.45s var(--ease-editorial);
+    }
+    .studio-toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Ambient Studio Backdrop & Hairline Frame -->
+  <div class="studio-bg" aria-hidden="true"></div>
+  <div class="studio-frame" aria-hidden="true"></div>
+
+  <!-- Hidden file input for local character preview inside Visual Lock -->
+  <input id="local-char-input" type="file" accept="image/*" class="hidden" />
+
+  <!-- Toast notification -->
+  <div id="studio-toast" class="studio-toast hud-glass rounded-full px-5 py-2.5 font-mono text-[11px] tracking-[0.16em] uppercase text-champagne whitespace-nowrap">
+    Imagen cargada en Visual Lock
+  </div>
+
+  <!-- =========================================================================
+       MINIMALIST TOP HUD BAR
+       ========================================================================= -->
+  <header class="fixed top-0 left-0 right-0 z-40 px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 bg-obsidian/80 backdrop-blur-md border-b border-gold/15">
+    <!-- Left: ARCANO Logo + Back Button + Breadcrumb Trail -->
+    <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+      <button
+        id="btn-logo-home"
+        type="button"
+        class="flex items-center gap-2 group cursor-pointer shrink-0 py-1.5"
+        aria-label="Volver al Umbral"
+      >
+        <span class="w-7 h-7 rounded-full border border-gold/50 bg-burgundy/50 flex items-center justify-center font-serif text-sm text-champagne group-hover:border-champagne transition-colors">
+          A
+        </span>
+        <span class="font-serif text-base sm:text-lg tracking-[0.26em] font-medium text-ivory group-hover:text-champagne transition-colors">
+          ARCANO
+        </span>
+      </button>
+
+      <!-- Back in History Stack -->
+      <button
+        id="btn-history-back"
+        type="button"
+        disabled
+        class="px-2.5 py-1.5 rounded-full border border-gold/20 bg-charcoal/70 text-[11px] font-mono text-stone hover:text-champagne hover:border-gold/50 disabled:opacity-30 disabled:pointer-events-none transition-all cursor-pointer shrink-0"
+        title="Regresar a la sala anterior"
+      >
+        ← <span class="hidden sm:inline" data-i18n="backLabel">Atrás</span>
+      </button>
+
+      <!-- Subtle Breadcrumb Trail -->
+      <div class="hidden md:flex items-center gap-2 text-[11px] font-mono tracking-[0.14em] text-stone truncate pl-1">
+        <span class="text-gold/40">/</span>
+        <span id="hud-breadcrumb-code" class="text-gold">00</span>
+        <span id="hud-breadcrumb-name" class="text-ivory/85 uppercase truncate">EL UMBRAL</span>
+      </div>
+    </div>
+
+    <!-- Right: Visited Counter, Mapa de Rutas, ES / EN Toggle -->
+    <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+      <!-- Visited Room Counter -->
+      <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-charcoal/80 border border-gold/20 font-mono text-[10px] tracking-[0.16em] text-stone">
+        <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+        <span id="hud-visited-count" class="text-champagne">1 / 7</span>
+      </div>
+
+      <!-- Mapa de Rutas Trigger -->
+      <button
+        id="btn-open-map"
+        type="button"
+        class="curtain-surface px-3.5 sm:px-4 py-1.5 rounded-full bg-charcoal/90 border border-gold/40 text-[10px] sm:text-[11px] font-mono tracking-[0.16em] uppercase text-champagne cursor-pointer flex items-center gap-1.5"
+      >
+        <span class="text-gold">◈</span>
+        <span data-i18n="mapBtn">Mapa de Rutas</span>
+      </button>
+
+      <!-- ES / EN Live Language Toggle -->
+      <div class="inline-flex items-center p-0.5 rounded-full bg-charcoal/90 border border-gold/25" role="group" aria-label="Idioma">
+        <button id="btn-lang-es" type="button" data-lang="es" class="px-2.5 py-1 rounded-full font-mono text-[10px] tracking-[0.14em] uppercase bg-gold text-obsidian font-medium cursor-pointer transition-all">
+          ES
+        </button>
+        <button id="btn-lang-en" type="button" data-lang="en" class="px-2.5 py-1 rounded-full font-mono text-[10px] tracking-[0.14em] uppercase text-stone hover:text-ivory cursor-pointer transition-all">
+          EN
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       CINEMATIC Z-AXIS PORTAL CORRIDOR OVERLAY (~1050ms)
+       ========================================================================= -->
+  <div id="travel-corridor" aria-hidden="true">
+    <div class="portal-scene">
+      <div class="portal-frame" data-portal-idx="0"></div>
+      <div class="portal-frame" data-portal-idx="1"></div>
+      <div class="portal-frame" data-portal-idx="2"></div>
+      <div class="portal-frame" data-portal-idx="3"></div>
+
+      <!-- Centered Live Destination Telemetry -->
+      <div class="relative z-10 text-center px-6 py-4 rounded-2xl bg-obsidian/75 backdrop-blur-md border border-gold/30 shadow-2xl">
+        <div id="corridor-kicker" class="font-mono text-[10px] tracking-[0.32em] uppercase text-gold">
+          VIAJANDO EN EJE Z
+        </div>
+        <div id="corridor-dest" class="font-serif italic text-2xl sm:text-3xl text-champagne mt-1">
+          ENCRUCIJADA I · Z-1200
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MAIN ROCK-SOLID ROOM STAGE (NATIVELY SCROLLABLE WHEN NEEDED)
+       ========================================================================= -->
+  <main id="room-stage" aria-live="polite">
+    <!-- Active node content is rendered cleanly here -->
+  </main>
+
+  <!-- =========================================================================
+       MAPA DE RUTAS (INTERACTIVE CONSTELLATION MODAL)
+       ========================================================================= -->
+  <div id="map-modal" class="map-modal" role="dialog" aria-modal="true" aria-labelledby="map-modal-title">
+    <div class="map-card w-full max-w-3xl rounded-3xl bg-charcoal/95 border border-gold/40 shadow-[0_36px_110px_rgba(0,0,0,0.95)] overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-6 py-5 border-b border-gold/20 flex items-center justify-between gap-4">
+        <div>
+          <div data-i18n="mapEyebrow" class="font-mono text-[10px] tracking-[0.28em] uppercase text-gold">
+            CONSTELACIÓN DE RUTAS · ARCANO
+          </div>
+          <h2 id="map-modal-title" data-i18n="mapTitle" class="font-serif text-2xl sm:text-3xl text-ivory font-normal">
+            Mapa de la Galería Inmersiva
+          </h2>
+        </div>
+        <button
+          id="btn-close-map"
+          type="button"
+          class="w-9 h-9 rounded-full border border-gold/30 text-stone hover:text-ivory hover:border-gold flex items-center justify-center text-sm cursor-pointer transition-colors"
+          aria-label="Cerrar Mapa"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Interactive SVG Node Graph -->
+      <div class="p-5 sm:p-8 bg-obsidian/75">
+        <svg id="constellation-svg" viewBox="0 0 720 340" class="w-full h-auto max-h-[54vh] select-none" fill="none">
+          <!-- Branching Primary Connections -->
+          <g stroke="#d6b36a" stroke-opacity="0.28" stroke-width="1.4">
+            <!-- Umbral -> Encrucijada -->
+            <line x1="76" y1="170" x2="196" y2="170" />
+            <!-- Encrucijada -> Ala Visual (A1) & Ala Telemetría (B1) -->
+            <path d="M 196 170 C 260 170, 275 88, 345 88" />
+            <path d="M 196 170 C 260 170, 275 252, 345 252" />
+            <!-- Ala Visual -> Sala IA (A2) -->
+            <line x1="345" y1="88" x2="495" y2="88" />
+            <!-- Ala Telemetría -> Sala Embudo (B2) -->
+            <line x1="345" y1="252" x2="495" y2="252" />
+            <!-- Sala IA & Sala Embudo -> Santuario -->
+            <path d="M 495 88 C 565 88, 580 170, 644 170" />
+            <path d="M 495 252 C 565 252, 580 170, 644 170" />
+          </g>
+
+          <!-- Cross-Over Dashed Routes between Wing A & Wing B -->
+          <g stroke="#d6b36a" stroke-opacity="0.2" stroke-width="1.1" stroke-dasharray="4 5">
+            <line x1="345" y1="108" x2="345" y2="232" />
+            <line x1="495" y1="108" x2="365" y2="236" />
+            <line x1="495" y1="232" x2="365" y2="104" />
+          </g>
+
+          <!-- Clickable Node Targets (Populated & Styled Dynamically by JS) -->
+          <g id="constellation-nodes"></g>
+        </svg>
+
+        <!-- Legend & Hint -->
+        <div class="mt-5 pt-4 border-t border-gold/15 flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono text-stone">
+          <div class="flex flex-wrap items-center gap-4">
+            <span class="inline-flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-burgundyRich border border-champagne"></span>
+              <span data-i18n="mapLegendCurrent">Ubicación actual</span>
+            </span>
+            <span class="inline-flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-gold"></span>
+              <span data-i18n="mapLegendVisited">Sala visitada</span>
+            </span>
+            <span class="inline-flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full border border-stone"></span>
+              <span data-i18n="mapLegendUnvisited">Por explorar</span>
+            </span>
+          </div>
+          <span data-i18n="mapClickHint" class="text-gold/85">Toca cualquier nodo para viajar directo</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       BRANCHING GALLERY ENGINE & Z-AXIS TRANSITION CONTROLLER
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      // -----------------------------------------------------------------------
+      // 1. STATE & CONSTANTS
+      // -----------------------------------------------------------------------
+      const STATE = {
+        lang: 'es',
+        currentNodeId: 'umbral',
+        history: [],
+        visited: new Set(['umbral']),
+        isTransitioning: false,
+        activeAngleIdx: 0,
+        activeFunnelIdx: 0,
+        localAnglePhotos: {}, // Stores user-uploaded preview URLs per angle index
+      };
+
+      // Architectural Node Topology (Depth used to determine forward vs reverse Z travel)
+      const NODE_META = {
+        umbral:         { code: '00', zCoord: 'Z-0000', depth: 0, x: 76,  y: 170 },
+        encrucijada:    { code: '01', zCoord: 'Z-1200', depth: 1, x: 196, y: 170 },
+        ala_visual:     { code: 'A1', zCoord: 'Z-2400', depth: 2, x: 345, y: 88  },
+        sala_ia:        { code: 'A2', zCoord: 'Z-3600', depth: 3, x: 495, y: 88  },
+        ala_telemetria: { code: 'B1', zCoord: 'Z-2400', depth: 2, x: 345, y: 252 },
+        sala_embudo:    { code: 'B2', zCoord: 'Z-3600', depth: 3, x: 495, y: 252 },
+        santuario:      { code: '05', zCoord: 'Z-4800', depth: 4, x: 644, y: 170 },
+      };
+
+      const NODE_ORDER = [
+        'umbral',
+        'encrucijada',
+        'ala_visual',
+        'sala_ia',
+        'ala_telemetria',
+        'sala_embudo',
+        'santuario',
+      ];
+
+      // -----------------------------------------------------------------------
+      // 2. COMPLETE BILINGUAL CONTENT DICTIONARY (ES DEFAULT / EN)
+      // -----------------------------------------------------------------------
+      const COPY = {
+        es: {
+          backLabel: 'Atrás',
+          mapBtn: 'Mapa de Rutas',
+          mapEyebrow: 'CONSTELACIÓN DE RUTAS · ARCANO',
+          mapTitle: 'Mapa de la Galería Inmersiva',
+          mapLegendCurrent: 'Ubicación actual',
+          mapLegendVisited: 'Sala visitada',
+          mapLegendUnvisited: 'Por explorar',
+          mapClickHint: 'Toca cualquier nodo para viajar directo',
+          travelForward: 'VIAJANDO HACIA',
+          travelReverse: 'RETROCEDIENDO HACIA',
+          chooseNext: 'ELIGE TU SIGUIENTE TRAMO',
+          toastPhotoLoaded: 'Imagen local aplicada al ángulo activo',
+          toastPhotoCleared: 'Marco editorial restaurado',
+
+          nodeNames: {
+            umbral: 'El Umbral',
+            encrucijada: 'Encrucijada I',
+            ala_visual: 'Ala Visual',
+            sala_ia: 'Sala Producción IA',
+            ala_telemetria: 'Ala Telemetría',
+            sala_embudo: 'Embudo & FinOps',
+            santuario: 'El Santuario',
+          },
+
+          // NODE 00 · UMBRAL
+          umbralKicker: '00 · EL UMBRAL · GALERÍA INMERSIVA',
+          umbralTagline: 'Arquitectura Visual, IA & Sistemas de Adquisición',
+          umbralDesc: 'Un recorrido editorial en el que viajas en profundidad y eliges tu propia ruta entre dirección de personaje, telemetría verificada y arquitectura de conversión.',
+          umbralCta: 'Iniciar Recorrido',
+          umbralHint: '7 salas conectadas · Navegación estable en escritorio y táctil',
+
+          // NODE 01 · ENCRUCIJADA I
+          encKicker: '01 · ENCRUCIJADA I',
+          encTitle: 'Elige tu primer ala de exploración',
+          encSub: 'Cada portal abre un ala completa de la arquitectura Arcano. Podrás cruzar entre rutas o consultar el mapa en cualquier momento.',
+          routeATag: 'RUTA A · ALA VISUAL',
+          routeATitle: 'Dirección Visual & Personaje',
+          routeADesc: 'Identidad consistente, matriz de 5 ángulos y pipeline cinematográfico con IA diseñado para eliminar ruido visual en pauta.',
+          routeACta: 'Entrar al Ala Visual',
+          routeBTag: 'RUTA B · ALA TELEMETRÍA',
+          routeBTitle: 'Telemetría & Escala Real',
+          routeBDesc: 'Resultados auditables en campañas activas, retención de gancho en 0–3 segundos y arquitectura de conversión sin fugas.',
+          routeBCta: 'Entrar al Ala Telemetría',
+
+          // NODE A1 · ALA VISUAL
+          a1Kicker: 'A1 · ALA VISUAL · VISUAL LOCK',
+          a1Title: 'Matriz de 5 Ángulos & Identidad Bloqueada',
+          a1Desc: 'Los anuncios genéricos con IA pierden credibilidad cuando el rostro, la luz o el vestuario cambian entre cortes. El sistema Visual Lock de Arcano fija los rasgos en 5 ángulos de estudio para iterar pautas A/B con rigor cinematográfico.',
+          uploadLocalBtn: 'Probar Imagen Local',
+          clearLocalBtn: 'Restaurar Marco',
+          angles: [
+            { code: '01', name: '01 Front', angle: '0°', lens: '50mm f/1.8', note: 'Simetría frontal y contacto visual directo para retener el scroll en los primeros 3 segundos.' },
+            { code: '02', name: '02 3/4', angle: '45°', lens: '85mm f/1.4', note: 'Volumen escultórico con luz cálida champaña y textura de terciopelo burdeos.' },
+            { code: '03', name: '03 Profile', angle: '90°', lens: '85mm f/2.0', note: 'Silueta lateral exacta para cortes dinámicos sincronizados al pulso musical.' },
+            { code: '04', name: '04 Back', angle: '180°', lens: '50mm f/2.0', note: 'Referencia trasera de caída de trenzas y corte sastre para tomas de seguimiento.' },
+            { code: '05', name: '05 Macro', angle: 'CLOSE', lens: '100mm Macro', note: 'Control fino de piel, cuentas doradas y accesorios en planos cerrados de alta definición.' },
+          ],
+          a1Next1Tag: 'PROFUNDIZAR · SALA A2',
+          a1Next1Title: 'Pipeline Audiovisual IA',
+          a1Next1Sub: 'Gemini/Vertex AI, Veo, Suno y empaquetado FFmpeg.',
+          a1Next2Tag: 'CRUZAR A RUTA B',
+          a1Next2Title: 'Telemetría & Escala Real',
+          a1Next2Sub: 'Explora los números auditados detrás de las piezas.',
+
+          // NODE A2 · SALA DE PRODUCCIÓN IA
+          a2Kicker: 'A2 · SALA DE PRODUCCIÓN IA',
+          a2Title: 'Pipeline Audiovisual de Extremo a Extremo',
+          a2Desc: 'Cuatro capas técnicas integradas para producir activos publicitarios de alto contraste en una fracción del tiempo de un rodaje tradicional.',
+          pipelineSteps: [
+            { num: '01', tech: 'GEMINI · VERTEX AI', title: 'Concepto & Guión', desc: 'Estructuración de ganchos de 0–3 segundos, variaciones de mensaje comercial y guionización por bloques de retención.' },
+            { num: '02', tech: 'VISUAL LOCK 5×', title: 'Matriz de 5 Ángulos', desc: 'Bloqueo de rasgos faciales, vestuario burdeos e iluminación de estudio para mantener continuidad absoluta entre escenas.' },
+            { num: '03', tech: 'GOOGLE VEO · SUNO', title: 'Video & Audio Sincronizado', desc: 'Generación de tomas cinematográficas y diseño sonoro propio alineado al ritmo exacto de edición.' },
+            { num: '04', tech: 'FFMPEG · WEB NATIVO', title: 'Empaquetado & Simulador', desc: 'Compresión de alto bitrate ligero, cortes exactos 16:9 / 9:16 y validación en simuladores nativos de YouTube, Reels y Facebook.' },
+          ],
+          a2Next1Tag: 'CRUZAR A RUTA B',
+          a2Next1Title: 'Telemetría & Escala Real',
+          a2Next1Sub: 'Revisa retención 98.7% y vistas Demand Gen.',
+          a2Next2Tag: 'CONVERGENCIA · 05',
+          a2Next2Title: 'Viajar al Santuario',
+          a2Next2Sub: 'Resumen de tu recorrido y acceso directo a Tienda Arcano.',
+
+          // NODE B1 · ALA DE TELEMETRÍA
+          b1Kicker: 'B1 · ALA DE TELEMETRÍA',
+          b1Title: 'Evidencia Real Antes de Escalar Presupuesto',
+          b1Desc: 'Sin retención en los primeros 3 segundos, cualquier inversión en Meta o YouTube se evapora. Estas métricas reflejan operación real en producción.',
+          metrics: [
+            { val: '98.7%', tag: 'GANCHO 0–3s', title: 'Retención en gancho', desc: 'Audiencia retenida tras el impacto inicial frente al deslizamiento automático.' },
+            { val: '287K+', tag: 'GOOGLE ADS', title: 'Vistas Demand Gen', desc: 'Distribución real en campaña activa de video optimizada contra fatiga creativa.' },
+            { val: '2,500h+', tag: 'WATCH TIME', title: 'Horas de reproducción', desc: 'Atención efectiva acumulada antes de dirigir tráfico al punto de conversión.' },
+            { val: '0%', tag: 'GOOGLE TAG', title: 'Fugas en embudo', desc: 'Trazabilidad completa desde el clic en anuncio hasta Tienda Arcano y WhatsApp.' },
+          ],
+          b1Next1Tag: 'PROFUNDIZAR · SALA B2',
+          b1Next1Title: 'Embudo & Cloud FinOps',
+          b1Next1Sub: 'Arquitectura técnica de pauta, Google Tag y GCP scale-to-zero.',
+          b1Next2Tag: 'CRUZAR A RUTA A',
+          b1Next2Title: 'Dirección Visual & Personaje',
+          b1Next2Sub: 'Inspecciona la matriz de 5 ángulos de Arcano.',
+
+          // NODE B2 · ARQUITECTURA & EMBUDO
+          b2Kicker: 'B2 · ARQUITECTURA & EMBUDO',
+          b2Title: 'De la Pauta al Cierre sobre Infraestructura Ligera',
+          b2Desc: 'Selecciona cada etapa del embudo para inspeccionar su capa técnica y cómo opera con costos mínimos bajo Google Cloud y FinOps.',
+          funnelTapHint: 'Toca cada nodo para ver su capa técnica',
+          funnelNodes: [
+            {
+              num: '01',
+              title: 'Creativo IA',
+              short: 'Gancho 0–3s',
+              stack: 'Gemini API · Veo · FFmpeg · Visual Lock',
+              headline: 'Producción modular lista para pruebas A/B limpias',
+              detail: 'Cada variación aísla una sola variable (gancho, encuadre 16:9/9:16 o llamado a la acción) sin perder identidad de marca, frenando la fatiga creativa antes de que suba el CAC.',
+            },
+            {
+              num: '02',
+              title: 'Google / Meta Ads',
+              short: 'Demand Gen & Reels',
+              stack: 'Google Ads Demand Gen · Meta Ads · Segmentación A/B',
+              headline: 'Distribución controlada por datos de retención',
+              detail: 'Las piezas con mayor retención en 0–3s reciben presupuesto progresivo en YouTube Demand Gen y Meta Reels, descartando decisiones subjetivas.',
+            },
+            {
+              num: '03',
+              title: 'Google Tag',
+              short: 'Telemetría Real',
+              stack: 'Google Tag · BigQuery · Eventos de Conversión',
+              headline: 'Medición exacta de cada evento en producción',
+              detail: 'Rastreo verificado en arcanosolutions.com para vincular cada creativo con clics calificados, sesiones reales y conversiones sin puntos ciegos.',
+            },
+            {
+              num: '04',
+              title: 'Tienda / WhatsApp',
+              short: 'Cierre + FinOps',
+              stack: 'GCP Cloud Run · Firebase Hosting · FinOps Scale-to-Zero',
+              headline: 'Conversión sin fricción y costos cercanos a cero',
+              detail: 'El tráfico cualificado aterriza directo en Tienda Arcano o conversación precalificada en WhatsApp Business, respaldado por infraestructura serverless que escala solo cuando hay demanda.',
+            },
+          ],
+          b2Next1Tag: 'CRUZAR A RUTA A',
+          b2Next1Title: 'Ala Visual & Personaje',
+          b2Next1Sub: 'Explora la matriz de 5 ángulos y prueba tus imágenes.',
+          b2Next2Tag: 'CONVERGENCIA · 05',
+          b2Next2Title: 'Viajar al Santuario',
+          b2Next2Sub: 'Cierre del recorrido y acceso directo a Tienda Arcano.',
+
+          // NODE 05 · EL SANTUARIO
+          sKicker: '05 · EL SANTUARIO · CONVERGENCIA',
+          sTitle: 'Recorrido Completado. Arquitectura Lista para Escalar.',
+          sSub: 'Creatividad cinematográfica con IA, telemetría verificada y embudos de conversión unidos en un mismo sistema operativo.',
+          sProgressLabel: 'Salas Exploradas',
+          sPrimaryCta: 'Visita Tienda Arcano',
+          sBackCrossroads: 'Volver a Encrucijada I',
+          sRestart: 'Reiniciar Recorrido',
+        },
+
+        en: {
+          backLabel: 'Back',
+          mapBtn: 'Route Map',
+          mapEyebrow: 'ROUTE CONSTELLATION · ARCANO',
+          mapTitle: 'Immersive Gallery Map',
+          mapLegendCurrent: 'Current location',
+          mapLegendVisited: 'Visited room',
+          mapLegendUnvisited: 'Unexplored',
+          mapClickHint: 'Tap any node to travel directly',
+          travelForward: 'TRAVELING TO',
+          travelReverse: 'RETURNING TO',
+          chooseNext: 'CHOOSE YOUR NEXT PATH',
+          toastPhotoLoaded: 'Local image applied to active angle',
+          toastPhotoCleared: 'Editorial frame restored',
+
+          nodeNames: {
+            umbral: 'The Threshold',
+            encrucijada: 'Crossroads I',
+            ala_visual: 'Visual Wing',
+            sala_ia: 'AI Production Room',
+            ala_telemetria: 'Telemetry Wing',
+            sala_embudo: 'Funnel & FinOps',
+            santuario: 'The Sanctuary',
+          },
+
+          // NODE 00 · UMBRAL
+          umbralKicker: '00 · THE THRESHOLD · IMMERSIVE GALLERY',
+          umbralTagline: 'Visual Architecture, AI & Acquisition Systems',
+          umbralDesc: 'An editorial journey where you glide through depth and choose your own path across character direction, verified telemetry, and conversion architecture.',
+          umbralCta: 'Start Journey',
+          umbralHint: '7 connected rooms · Rock-solid on desktop and touchscreens',
+
+          // NODE 01 · ENCRUCIJADA I
+          encKicker: '01 · CROSSROADS I',
+          encTitle: 'Choose your first exhibition wing',
+          encSub: 'Each portal opens a dedicated wing of the Arcano architecture. You can cross over between wings or open the route map at any time.',
+          routeATag: 'PATH A · VISUAL WING',
+          routeATitle: 'Visual Direction & Character',
+          routeADesc: 'Locked visual identity, 5-angle studio matrix, and a cinematic AI pipeline engineered to eliminate visual noise in paid media.',
+          routeACta: 'Enter Visual Wing',
+          routeBTag: 'PATH B · TELEMETRY WING',
+          routeBTitle: 'Telemetry & Real Scale',
+          routeBDesc: 'Auditable paid media results, 0–3 second hook retention, and leak-free conversion architecture.',
+          routeBCta: 'Enter Telemetry Wing',
+
+          // NODE A1 · ALA VISUAL
+          a1Kicker: 'A1 · VISUAL WING · VISUAL LOCK',
+          a1Title: '5-Angle Matrix & Locked Identity',
+          a1Desc: 'Generic AI ads lose buyer trust the moment faces, lighting, or wardrobe shift between cuts. Arcano’s Visual Lock fixes identity across 5 studio angles for clean, cinema-grade A/B testing.',
+          uploadLocalBtn: 'Test Local Image',
+          clearLocalBtn: 'Restore Frame',
+          angles: [
+            { code: '01', name: '01 Front', angle: '0°', lens: '50mm f/1.8', note: 'Frontal symmetry and direct eye-line hook engineered to stop the scroll in the first 3 seconds.' },
+            { code: '02', name: '02 3/4', angle: '45°', lens: '85mm f/1.4', note: 'Sculptural depth with warm champagne key light and burgundy velvet texture.' },
+            { code: '03', name: '03 Profile', angle: '90°', lens: '85mm f/2.0', note: 'Exact lateral silhouette calibrated for beat-synced editorial cuts.' },
+            { code: '04', name: '04 Back', angle: '180°', lens: '50mm f/2.0', note: 'Rear reference for braided hair flow and tailored burgundy silhouette on tracking shots.' },
+            { code: '05', name: '05 Macro', angle: 'CLOSE', lens: '100mm Macro', note: 'Fine control over skin texture, metallic gold beads, and accessories in tight close-ups.' },
+          ],
+          a1Next1Tag: 'GO DEEPER · ROOM A2',
+          a1Next1Title: 'AI Audiovisual Pipeline',
+          a1Next1Sub: 'Gemini/Vertex AI, Veo, Suno & FFmpeg packaging.',
+          a1Next2Tag: 'CROSS TO PATH B',
+          a1Next2Title: 'Telemetry & Real Scale',
+          a1Next2Sub: 'Inspect the audited performance numbers behind the work.',
+
+          // NODE A2 · SALA DE PRODUCCIÓN IA
+          a2Kicker: 'A2 · AI PRODUCTION ROOM',
+          a2Title: 'End-to-End Audiovisual Pipeline',
+          a2Desc: 'Four integrated technical layers engineered to produce high-contrast ad creatives in a fraction of traditional production timelines.',
+          pipelineSteps: [
+            { num: '01', tech: 'GEMINI · VERTEX AI', title: 'Concept & Scripting', desc: '0–3s hook architecture, commercial copy variants, and retention-driven pacing blueprints.' },
+            { num: '02', tech: 'VISUAL LOCK 5×', title: '5-Angle Matrix', desc: 'Locked facial traits, burgundy wardrobe, and studio lighting for zero drift across cuts.' },
+            { num: '03', tech: 'GOOGLE VEO · SUNO', title: 'Synced Video & Audio', desc: 'Cinematic shot generation paired with bespoke beat-synced audio design.' },
+            { num: '04', tech: 'FFMPEG · NATIVE WEB', title: 'Packaging & Simulator', desc: 'Lightweight high-bitrate encoding, exact 16:9 / 9:16 switches, and native ad format validation.' },
+          ],
+          a2Next1Tag: 'CROSS TO PATH B',
+          a2Next1Title: 'Telemetry & Real Scale',
+          a2Next1Sub: 'Review 98.7% hook retention and Demand Gen reach.',
+          a2Next2Tag: 'CONVERGENCE · 05',
+          a2Next2Title: 'Travel to The Sanctuary',
+          a2Next2Sub: 'Journey summary and direct access to Arcano Store.',
+
+          // NODE B1 · ALA DE TELEMETRÍA
+          b1Kicker: 'B1 · TELEMETRY WING',
+          b1Title: 'Verified Proof Before Scaling Spend',
+          b1Desc: 'Without attention in the first 3 seconds, paid media spend evaporates on Meta or YouTube. These numbers reflect live production performance.',
+          metrics: [
+            { val: '98.7%', tag: '0–3s HOOK', title: 'Hook retention rate', desc: 'Audience retained past the opening scroll-stop frame.' },
+            { val: '287K+', tag: 'GOOGLE ADS', title: 'Demand Gen views', desc: 'Real video reach in an active campaign engineered against ad fatigue.' },
+            { val: '2,500h+', tag: 'WATCH TIME', title: 'Watch hours', desc: 'Qualified audience attention earned before the conversion click.' },
+            { val: '0%', tag: 'GOOGLE TAG', title: 'Funnel leaks', desc: 'Full traceability from ad click straight to Arcano Store and WhatsApp.' },
+          ],
+          b1Next1Tag: 'GO DEEPER · ROOM B2',
+          b1Next1Title: 'Funnel & Cloud FinOps',
+          b1Next1Sub: 'Technical architecture across Ads, Google Tag & GCP scale-to-zero.',
+          b1Next2Tag: 'CROSS TO PATH A',
+          b1Next2Title: 'Visual Direction & Character',
+          b1Next2Sub: 'Inspect Arcano’s 5-angle Visual Lock matrix.',
+
+          // NODE B2 · ARQUITECTURA & EMBUDO
+          b2Kicker: 'B2 · ARCHITECTURE & FUNNEL',
+          b2Title: 'From Paid Media to Closing on Lean Cloud',
+          b2Desc: 'Select each funnel stage to inspect its technical stack and how it runs with minimal overhead on Google Cloud FinOps.',
+          funnelTapHint: 'Tap each node to inspect its technical layer',
+          funnelNodes: [
+            {
+              num: '01',
+              title: 'AI Creative',
+              short: '0–3s Hook',
+              stack: 'Gemini API · Veo · FFmpeg · Visual Lock',
+              headline: 'Modular production built for clean A/B testing',
+              detail: 'Each creative isolates a single variable (hook, 16:9/9:16 framing, or CTA) without losing brand identity, stopping ad fatigue before CAC rises.',
+            },
+            {
+              num: '02',
+              title: 'Google / Meta Ads',
+              short: 'Demand Gen & Reels',
+              stack: 'Google Ads Demand Gen · Meta Ads · A/B Allocation',
+              headline: 'Distribution governed by retention telemetry',
+              detail: 'Creatives with verified 0–3s hold receive progressive spend across YouTube Demand Gen and Meta Reels, replacing subjective guesswork.',
+            },
+            {
+              num: '03',
+              title: 'Google Tag',
+              short: 'Live Telemetry',
+              stack: 'Google Tag · BigQuery · Conversion Events',
+              headline: 'Exact event measurement in production',
+              detail: 'Verified tracking across arcanosolutions.com linking every creative directly to qualified clicks, sessions, and conversions.',
+            },
+            {
+              num: '04',
+              title: 'Store / WhatsApp',
+              short: 'Closing + FinOps',
+              stack: 'GCP Cloud Run · Firebase Hosting · FinOps Scale-to-Zero',
+              headline: 'Frictionless closing with near-zero cloud waste',
+              detail: 'Qualified traffic lands straight on Arcano Store or pre-qualified WhatsApp Business chats, backed by serverless infrastructure that scales only on real demand.',
+            },
+          ],
+          b2Next1Tag: 'CROSS TO PATH A',
+          b2Next1Title: 'Visual Wing & Character',
+          b2Next1Sub: 'Explore the 5-angle matrix and preview local images.',
+          b2Next2Tag: 'CONVERGENCE · 05',
+          b2Next2Title: 'Travel to The Sanctuary',
+          b2Next2Sub: 'Journey recap and direct link to Arcano Store.',
+
+          // NODE 05 · EL SANTUARIO
+          sKicker: '05 · THE SANCTUARY · CONVERGENCE',
+          sTitle: 'Journey Complete. Architecture Ready to Scale.',
+          sSub: 'Cinematic AI direction, audited telemetry, and conversion funnels unified into a single commercial operating system.',
+          sProgressLabel: 'Rooms Explored',
+          sPrimaryCta: 'Visit Arcano Store',
+          sBackCrossroads: 'Return to Crossroads I',
+          sRestart: 'Restart Journey',
+        },
+      };
+
+      // -----------------------------------------------------------------------
+      // 3. DOM REFERENCES & UTILITIES
+      // -----------------------------------------------------------------------
+      const roomStage = document.getElementById('room-stage');
+      const travelCorridor = document.getElementById('travel-corridor');
+      const corridorKicker = document.getElementById('corridor-kicker');
+      const corridorDest = document.getElementById('corridor-dest');
+      const portalFrames = Array.from(document.querySelectorAll('.portal-frame'));
+
+      const hudBreadcrumbCode = document.getElementById('hud-breadcrumb-code');
+      const hudBreadcrumbName = document.getElementById('hud-breadcrumb-name');
+      const hudVisitedCount = document.getElementById('hud-visited-count');
+      const btnHistoryBack = document.getElementById('btn-history-back');
+      const mapModal = document.getElementById('map-modal');
+      const constellationNodes = document.getElementById('constellation-nodes');
+      const localCharInput = document.getElementById('local-char-input');
+
+      function showToast(msg) {
+        const toast = document.getElementById('studio-toast');
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add('is-visible');
+        clearTimeout(toast._timer);
+        toast._timer = setTimeout(() => toast.classList.remove('is-visible'), 2600);
+      }
+
+      // -----------------------------------------------------------------------
+      // 4. EDITORIAL ANGLE SVG GENERATOR (FOR VISUAL LOCK ROOM A1)
+      // -----------------------------------------------------------------------
+      function getAngleSvg(idx) {
+        const svgs = [
+          // 01 Front
+          `<svg viewBox="0 0 260 300" class="w-52 h-60 opacity-80" fill="none" aria-hidden="true">
+            <circle cx="130" cy="118" r="72" stroke="#d6b36a" stroke-opacity="0.32" stroke-width="0.9"/>
+            <circle cx="130" cy="118" r="98" stroke="#d6b36a" stroke-opacity="0.14" stroke-dasharray="3 6"/>
+            <line x1="130" y1="18" x2="130" y2="282" stroke="#d6b36a" stroke-opacity="0.24" stroke-width="0.75"/>
+            <line x1="28" y1="118" x2="232" y2="118" stroke="#d6b36a" stroke-opacity="0.24" stroke-width="0.75"/>
+            <ellipse cx="130" cy="118" rx="36" ry="48" stroke="#f0d79c" stroke-opacity="0.68" stroke-width="1.1"/>
+            <path d="M58 274 C66 206 194 206 202 274" stroke="#f0d79c" stroke-opacity="0.48" stroke-width="1"/>
+          </svg>`,
+          // 02 3/4
+          `<svg viewBox="0 0 260 300" class="w-52 h-60 opacity-80" fill="none" aria-hidden="true">
+            <ellipse cx="130" cy="136" rx="92" ry="50" stroke="#d6b36a" stroke-opacity="0.3" transform="rotate(-24 130 136)"/>
+            <ellipse cx="130" cy="136" rx="92" ry="50" stroke="#721428" stroke-opacity="0.9" stroke-width="1.2" transform="rotate(24 130 136)"/>
+            <polygon points="130,56 176,136 130,216 84,136" stroke="#f0d79c" stroke-opacity="0.68" stroke-width="1.1"/>
+            <circle cx="130" cy="136" r="5" fill="#f0d79c"/>
+          </svg>`,
+          // 03 Profile
+          `<svg viewBox="0 0 260 300" class="w-52 h-60 opacity-80" fill="none" aria-hidden="true">
+            <circle cx="130" cy="136" r="82" stroke="#d6b36a" stroke-opacity="0.24"/>
+            <path d="M130 54 A82 82 0 0 1 130 218" stroke="#f0d79c" stroke-opacity="0.75" stroke-width="1.25"/>
+            <line x1="130" y1="24" x2="130" y2="256" stroke="#d6b36a" stroke-opacity="0.32" stroke-dasharray="3 5"/>
+            <circle cx="164" cy="124" r="22" stroke="#d6b36a" stroke-opacity="0.55"/>
+          </svg>`,
+          // 04 Back
+          `<svg viewBox="0 0 260 300" class="w-52 h-60 opacity-80" fill="none" aria-hidden="true">
+            <rect x="56" y="48" width="148" height="184" rx="74" stroke="#d6b36a" stroke-opacity="0.34"/>
+            <rect x="78" y="72" width="104" height="136" rx="52" stroke="#f0d79c" stroke-opacity="0.58"/>
+            <line x1="40" y1="140" x2="220" y2="140" stroke="#d6b36a" stroke-opacity="0.22"/>
+            <line x1="130" y1="30" x2="130" y2="262" stroke="#d6b36a" stroke-opacity="0.22"/>
+          </svg>`,
+          // 05 Macro
+          `<svg viewBox="0 0 260 300" class="w-52 h-60 opacity-80" fill="none" aria-hidden="true">
+            <circle cx="130" cy="144" r="94" stroke="#d6b36a" stroke-opacity="0.2"/>
+            <circle cx="130" cy="144" r="64" stroke="#d6b36a" stroke-opacity="0.45" stroke-dasharray="4 4"/>
+            <circle cx="130" cy="144" r="32" stroke="#f0d79c" stroke-opacity="0.82" stroke-width="1.2"/>
+            <circle cx="130" cy="144" r="5" fill="#d6b36a"/>
+          </svg>`,
+        ];
+        return svgs[idx] || svgs[0];
+      }
+
+      // -----------------------------------------------------------------------
+      // 5. ROOM RENDERERS (7 DISTINCT ARCHITECTURAL SALAS)
+      // -----------------------------------------------------------------------
+      function renderChoiceBar(leftOpt, rightOpt) {
+        const c = COPY[STATE.lang];
+        return `
+          <div class="mt-10 pt-8 border-t border-gold/20 space-y-4">
+            <div class="font-mono text-[10px] tracking-[0.28em] uppercase text-gold text-center sm:text-left">
+              ${c.chooseNext}
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <button
+                type="button"
+                data-travel="${leftOpt.target}"
+                class="curtain-surface text-left rounded-2xl bg-charcoal/90 border border-gold/30 p-5 sm:p-6 flex items-center justify-between gap-4 cursor-pointer"
+              >
+                <div class="space-y-1">
+                  <div class="font-mono text-[10px] tracking-[0.22em] uppercase text-gold">${leftOpt.tag}</div>
+                  <div class="curtain-title-shift font-serif text-2xl sm:text-[1.75rem] text-ivory leading-tight">${leftOpt.title}</div>
+                  <div class="text-xs sm:text-sm text-stone font-light">${leftOpt.sub}</div>
+                </div>
+                <span class="font-mono text-lg text-champagne shrink-0">→</span>
+              </button>
+
+              <button
+                type="button"
+                data-travel="${rightOpt.target}"
+                class="curtain-surface text-left rounded-2xl bg-charcoal/90 border border-gold/30 p-5 sm:p-6 flex items-center justify-between gap-4 cursor-pointer"
+              >
+                <div class="space-y-1">
+                  <div class="font-mono text-[10px] tracking-[0.22em] uppercase text-gold">${rightOpt.tag}</div>
+                  <div class="curtain-title-shift font-serif text-2xl sm:text-[1.75rem] text-ivory leading-tight">${rightOpt.title}</div>
+                  <div class="text-xs sm:text-sm text-stone font-light">${rightOpt.sub}</div>
+                </div>
+                <span class="font-mono text-lg text-champagne shrink-0">→</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      function buildNodeHTML(nodeId) {
+        const c = COPY[STATE.lang];
+
+        // --- NODE 00 · EL UMBRAL ---
+        if (nodeId === 'umbral') {
+          return `
+            <section class="w-full max-w-4xl mx-auto px-5 sm:px-8 text-center relative flex flex-col items-center justify-center py-6">
+              <!-- Calm, slow architectural astrolabe SVG -->
+              <div class="pointer-events-none absolute inset-0 flex items-center justify-center -z-10 opacity-55">
+                <svg viewBox="0 0 520 520" class="w-[340px] sm:w-[500px] h-[340px] sm:h-[500px]" fill="none" aria-hidden="true">
+                  <g class="astrolabe-cw">
+                    <circle cx="260" cy="260" r="236" stroke="#d6b36a" stroke-opacity="0.18" stroke-width="0.8"/>
+                    <circle cx="260" cy="260" r="196" stroke="#d6b36a" stroke-opacity="0.26" stroke-width="0.8" stroke-dasharray="3 8"/>
+                    <line x1="260" y1="18" x2="260" y2="502" stroke="#d6b36a" stroke-opacity="0.12" stroke-width="0.7"/>
+                    <line x1="18" y1="260" x2="502" y2="260" stroke="#d6b36a" stroke-opacity="0.12" stroke-width="0.7"/>
+                  </g>
+                  <g class="astrolabe-ccw">
+                    <ellipse cx="260" cy="260" rx="224" ry="86" stroke="#d6b36a" stroke-opacity="0.22" stroke-width="0.8" transform="rotate(-24 260 260)"/>
+                    <ellipse cx="260" cy="260" rx="224" ry="86" stroke="#721428" stroke-opacity="0.65" stroke-width="1" transform="rotate(28 260 260)"/>
+                    <circle cx="260" cy="260" r="136" stroke="#f0d79c" stroke-opacity="0.22" stroke-width="0.8"/>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="vf-host relative w-full rounded-3xl bg-charcoal/70 backdrop-blur-md border border-gold/25 px-6 py-12 sm:px-14 sm:py-16 shadow-[0_32px_90px_rgba(0,0,0,0.8)] space-y-6">
+                <span class="vf-corner vf-tl"></span><span class="vf-corner vf-tr"></span>
+                <span class="vf-corner vf-bl"></span><span class="vf-corner vf-br"></span>
+
+                <div class="font-mono text-[10px] sm:text-[11px] tracking-[0.32em] uppercase text-gold">
+                  ${c.umbralKicker}
+                </div>
+
+                <h1 class="font-serif font-light text-6xl sm:text-8xl lg:text-[7.2rem] leading-[0.88] tracking-[0.22em] pl-[0.22em] text-ivory">
+                  ARCANO
+                </h1>
+
+                <div class="w-36 h-px mx-auto bg-gradient-to-r from-transparent via-gold to-transparent"></div>
+
+                <p class="font-serif italic text-xl sm:text-3xl text-champagne">
+                  ${c.umbralTagline}
+                </p>
+
+                <p class="text-sm sm:text-base text-stone max-w-xl mx-auto font-light leading-relaxed">
+                  ${c.umbralDesc}
+                </p>
+
+                <div class="pt-4 flex flex-col items-center gap-4">
+                  <button
+                    type="button"
+                    data-travel="encrucijada"
+                    class="curtain-surface px-10 py-4 rounded-full bg-burgundy/45 border border-gold/65 font-mono text-xs sm:text-sm tracking-[0.24em] uppercase text-champagne cursor-pointer shadow-[0_0_32px_rgba(214,179,106,0.16)]"
+                  >
+                    <span class="curtain-title-shift inline-flex items-center gap-3">
+                      <span>${c.umbralCta}</span>
+                      <span>→</span>
+                    </span>
+                  </button>
+                  <span class="font-mono text-[10px] tracking-[0.18em] text-stone/80">
+                    ${c.umbralHint}
+                  </span>
+                </div>
+              </div>
+            </section>
+          `;
+        }
+
+        // --- NODE 01 · ENCRUCIJADA I ---
+        if (nodeId === 'encrucijada') {
+          return `
+            <section class="w-full max-w-5xl mx-auto px-5 sm:px-8 space-y-8">
+              <div class="text-center space-y-3 max-w-2xl mx-auto">
+                <div class="font-mono text-[10px] sm:text-[11px] tracking-[0.32em] uppercase text-gold">
+                  ${c.encKicker}
+                </div>
+                <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-ivory leading-tight">
+                  ${c.encTitle}
+                </h2>
+                <p class="text-sm sm:text-base text-stone font-light leading-relaxed">
+                  ${c.encSub}
+                </p>
+              </div>
+
+              <!-- 2 Monumental Vertical Editorial Portal Doors -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Portal A -->
+                <button
+                  type="button"
+                  data-travel="ala_visual"
+                  class="curtain-surface group text-left rounded-3xl bg-charcoal/85 border border-gold/30 p-7 sm:p-10 min-h-[340px] sm:min-h-[400px] flex flex-col justify-between cursor-pointer"
+                >
+                  <span class="vf-corner vf-tl"></span><span class="vf-corner vf-tr"></span>
+                  <span class="vf-corner vf-bl"></span><span class="vf-corner vf-br"></span>
+
+                  <div class="flex items-center justify-between font-mono text-[10px] tracking-[0.26em] uppercase text-gold">
+                    <span>${c.routeATag}</span>
+                    <span>A1</span>
+                  </div>
+
+                  <div class="my-8 space-y-4">
+                    <div class="font-serif italic text-5xl sm:text-6xl text-gold/25 group-hover:text-champagne/40 transition-colors leading-none">A</div>
+                    <h3 class="curtain-title-shift font-serif text-3xl sm:text-4xl text-ivory leading-tight">
+                      ${c.routeATitle}
+                    </h3>
+                    <p class="text-sm sm:text-base text-ivory/75 font-light leading-relaxed">
+                      ${c.routeADesc}
+                    </p>
+                  </div>
+
+                  <div class="pt-5 border-t border-gold/20 flex items-center justify-between font-mono text-xs tracking-[0.2em] uppercase text-champagne">
+                    <span>${c.routeACta}</span>
+                    <span class="text-base">→</span>
+                  </div>
+                </button>
+
+                <!-- Portal B -->
+                <button
+                  type="button"
+                  data-travel="ala_telemetria"
+                  class="curtain-surface group text-left rounded-3xl bg-charcoal/85 border border-gold/30 p-7 sm:p-10 min-h-[340px] sm:min-h-[400px] flex flex-col justify-between cursor-pointer"
+                >
+                  <span class="vf-corner vf-tl"></span><span class="vf-corner vf-tr"></span>
+                  <span class="vf-corner vf-bl"></span><span class="vf-corner vf-br"></span>
+
+                  <div class="flex items-center justify-between font-mono text-[10px] tracking-[0.26em] uppercase text-gold">
+                    <span>${c.routeBTag}</span>
+                    <span>B1</span>
+                  </div>
+
+                  <div class="my-8 space-y-4">
+                    <div class="font-serif italic text-5xl sm:text-6xl text-gold/25 group-hover:text-champagne/40 transition-colors leading-none">B</div>
+                    <h3 class="curtain-title-shift font-serif text-3xl sm:text-4xl text-ivory leading-tight">
+                      ${c.routeBTitle}
+                    </h3>
+                    <p class="text-sm sm:text-base text-ivory/75 font-light leading-relaxed">
+                      ${c.routeBDesc}
+                    </p>
+                  </div>
+
+                  <div class="pt-5 border-t border-gold/20 flex items-center justify-between font-mono text-xs tracking-[0.2em] uppercase text-champagne">
+                    <span>${c.routeBCta}</span>
+                    <span class="text-base">→</span>
+                  </div>
+                </button>
+              </div>
+            </section>
+          `;
+        }
+
+        // --- NODE A1 · ALA VISUAL (CROSSROADS II-A) ---
+        if (nodeId === 'ala_visual') {
+          const activeAngle = c.angles[STATE.activeAngleIdx] || c.angles[0];
+          const photoUrl = STATE.localAnglePhotos[STATE.activeAngleIdx] || '';
+
+          return `
+            <section class="w-full max-w-6xl mx-auto px-5 sm:px-8">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                <!-- Left Column: Intro + 5-Angle Selector -->
+                <div class="lg:col-span-6 space-y-6">
+                  <div class="space-y-3">
+                    <div class="font-mono text-[10px] sm:text-[11px] tracking-[0.3em] uppercase text-gold">
+                      ${c.a1Kicker}
+                    </div>
+                    <h2 class="font-serif text-4xl sm:text-5xl text-ivory font-normal leading-tight">
+                      ${c.a1Title}
+                    </h2>
+                    <p class="text-sm sm:text-base text-stone font-light leading-relaxed">
+                      ${c.a1Desc}
+                    </p>
+                  </div>
+
+                  <!-- 5-Angle Editorial Matrix Selector -->
+                  <div class="space-y-2 border-t border-gold/20 pt-5">
+                    ${c.angles
+                      .map(
+                        (ang, idx) => `
+                        <button
+                          type="button"
+                          data-select-angle="${idx}"
+                          class="curtain-surface ${STATE.activeAngleIdx === idx ? 'is-selected' : ''} w-full rounded-xl bg-charcoal/85 border border-gold/20 px-4 py-3 flex items-center justify-between gap-3 text-left cursor-pointer"
+                        >
+                          <div class="flex items-center gap-3.5">
+                            <span class="font-mono text-[11px] tracking-[0.18em] text-gold">${ang.code}</span>
+                            <span class="curtain-title-shift font-serif text-xl sm:text-2xl text-ivory">${ang.name}</span>
+                          </div>
+                          <div class="flex items-center gap-3 font-mono text-[10px] tracking-[0.16em] text-stone">
+                            <span>${ang.angle}</span>
+                            <span class="hidden sm:inline text-gold/70">${ang.lens}</span>
+                          </div>
+                        </button>
+                      `
+                      )
+                      .join('')}
+                  </div>
+                </div>
+
+                <!-- Right Column: High-Craft Editorial Frame + Local Image Tester -->
+                <div class="lg:col-span-6">
+                  <div class="vf-host relative rounded-3xl bg-charcoal/90 border border-gold/35 p-5 sm:p-7 shadow-[0_30px_80px_rgba(0,0,0,0.85)] space-y-5">
+                    <span class="vf-corner vf-tl"></span><span class="vf-corner vf-tr"></span>
+                    <span class="vf-corner vf-bl"></span><span class="vf-corner vf-br"></span>
+
+                    <div class="flex items-center justify-between font-mono text-[10px] tracking-[0.22em] uppercase text-gold border-b border-gold/20 pb-3">
+                      <span>VISUAL LOCK · ${activeAngle.name}</span>
+                      <span>${activeAngle.lens}</span>
+                    </div>
+
+                    <!-- Preview Canvas -->
+                    <div class="relative rounded-2xl overflow-hidden bg-obsidian border border-gold/20 aspect-[4/3] sm:aspect-[16/11] flex items-center justify-center">
+                      ${
+                        photoUrl
+                          ? `<img src="${photoUrl}" alt="${activeAngle.name}" class="w-full h-full object-contain bg-obsidian block" />`
+                          : `<div class="flex flex-col items-center justify-center text-center p-4">
+                               ${getAngleSvg(STATE.activeAngleIdx)}
+                             </div>`
+                      }
+                      <div class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-obsidian/85 border border-gold/30 font-mono text-[10px] tracking-[0.18em] text-champagne">
+                        ${activeAngle.code} · ${activeAngle.angle}
+                      </div>
+                    </div>
+
+                    <p class="text-xs sm:text-sm text-ivory/80 font-light leading-relaxed min-h-[42px]">
+                      ${activeAngle.note}
+                    </p>
+
+                    <!-- Local Image Preview Controls -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-gold/15">
+                      <button
+                        type="button"
+                        id="btn-upload-local-angle"
+                        class="curtain-surface px-4 py-2 rounded-full bg-burgundy/40 border border-gold/45 font-mono text-[10px] tracking-[0.18em] uppercase text-champagne cursor-pointer flex items-center gap-2"
+                      >
+                        <span>⇪</span>
+                        <span>${c.uploadLocalBtn}</span>
+                      </button>
+
+                      ${
+                        photoUrl
+                          ? `<button type="button" id="btn-clear-local-angle" class="px-3.5 py-2 rounded-full border border-gold/25 font-mono text-[10px] tracking-[0.16em] uppercase text-stone hover:text-ivory cursor-pointer transition-colors">${c.clearLocalBtn}</button>`
+                          : `<span class="font-mono text-[10px] text-stone/70">JPG / PNG / WEBP</span>`
+                      }
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              ${renderChoiceBar(
+                { target: 'sala_ia', tag: c.a1Next1Tag, title: c.a1Next1Title, sub: c.a1Next1Sub },
+                { target: 'ala_telemetria', tag: c.a1Next2Tag, title: c.a1Next2Title, sub: c.a1Next2Sub }
+              )}
+            </section>
+          `;
+        }
+
+        // --- NODE A2 · SALA DE PRODUCCIÓN IA ---
+        if (nodeId === 'sala_ia') {
+          return `
+            <section class="w-full max-w-6xl mx-auto px-5 sm:px-8">
+              <div class="space-y-3 max-w-2xl mb-8">
+                <div class="font-mono text-[10px] sm:text-[11px] tracking-[0.3em] uppercase text-gold">
+                  ${c.a2Kicker}
+                </div>
+                <h2 class="font-serif text-4xl sm:text-5xl text-ivory font-normal leading-tight">
+                  ${c.a2Title}
+                </h2>
+                <p class="text-sm sm:text-base text-stone font-light leading-relaxed">
+                  ${c.a2Desc}
+                </p>
+              </div>
+
+              <!-- 4-Step Architectural Showcase -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                ${c.pipelineSteps
+                  .map(
+                    (step) => `
+                    <article class="curtain-surface rounded-2xl bg-charcoal/90 border border-gold/25 p-6 flex flex-col justify-between min-h-[250px] space-y-5">
+                      <div class="flex items-center justify-between font-mono text-[10px] tracking-[0.2em] text-gold">
+                        <span>${step.num}</span>
+                        <span class="text-gold/75">${step.tech}</span>
+                      </div>
+                      <div class="space-y-2.5">
+                        <h3 class="curtain-title-shift font-serif text-2xl sm:text-[1.65rem] text-ivory leading-snug">
+                          ${step.title}
+                        </h3>
+                        <p class="text-xs sm:text-sm text-ivory/75 font-light leading-relaxed">
+                          ${step.desc}
+                        </p>
+                      </div>
+                      <div class="h-px w-full bg-gradient-to-r from-gold/40 via-gold/15 to-transparent"></div>
+                    </article>
+                  `
+                  )
+                  .join('')}
+              </div>
+
+              ${renderChoiceBar(
+                { target: 'ala_telemetria', tag: c.a2Next1Tag, title: c.a2Next1Title, sub: c.a2Next1Sub },
+                { target: 'santuario', tag: c.a2Next2Tag, title: c.a2Next2Title, sub: c.a2Next2Sub }
+              )}
+            </section>
+          `;
+        }
+
+        // --- NODE B1 · ALA DE TELEMETRÍA (CROSSROADS II-B) ---
+        if (nodeId === 'ala_telemetria') {
+          return `
+            <section class="w-full max-w-6xl mx-auto px-5 sm:px-8">
+              <div class="space-y-3 max-w-2xl mb-8">
+                <div class="font-mono text-[10px] sm:text-[11px] tracking-[0.3em] uppercase text-gold">
+                  ${c.b1Kicker}
+                </div>
+                <h2 class="font-serif text-4xl sm:text-5xl text-ivory font-normal leading-tight">
+                  ${c.b1Title}
+                </h2>
+                <p class="text-sm sm:text-base text-stone font-light leading-relaxed">
+                  ${c.b1Desc}
+                </p>
+              </div>
+
+              <!-- Monumental Verified Metrics Grid -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                ${c.metrics
+                  .map(
+                    (m) => `
+                    <article class="curtain-surface rounded-2xl bg-charcoal/90 border border-gold/25 p-6 sm:p-7 flex flex-col justify-between min-h-[240px] space-y-4">
+                      <span class="font-mono text-[10px] tracking-[0.24em] uppercase text-gold">
+                        ${m.tag}
+                      </span>
+                      <div class="font-serif italic text-5xl sm:text-6xl text-champagne leading-none">
+                        ${m.val}
+                      </div>
+                      <div class="space-y-1.5 border-t border-gold/15 pt-4">
+                        <h3 class="curtain-title-shift font-serif text-xl sm:text-2xl text-ivory">
+                          ${m.title}
+                        </h3>
+                        <p class="text-xs text-ivory/75 font-light leading-relaxed">
+                          ${m.desc}
+                        </p>
+                      </div>
+                    </article>
+                  `
+                  )
+                  .join('')}
+              </div>
+
+              ${renderChoiceBar(
+                { target: 'sala_embudo', tag: c.b1Next1Tag, title: c.b1Next1Title, sub: c.b1Next1Sub },
+                { target: 'ala_visual', tag: c.b1Next2Tag, title: c.b1Next2Title, sub: c.b1Next2Sub }
+              )}
+            </section>
+          `;
+        }
+
+        // --- NODE B2 · ARQUITECTURA & EMBUDO ---
+        if (nodeId === 'sala_embudo') {
+          const activeF = c.funnelNodes[STATE.activeFunnelIdx] || c.funnelNodes[0];
+
+          return `
+            <section class="w-full max-w-6xl mx-auto px-5 sm:px-8">
+              <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div class="space-y-3 max-w-2xl">
+                  <div class="font-mono text-[10px] sm:text-[11px] tracking-[0.3em] uppercase text-gold">
+                    ${c.b2Kicker}
+                  </div>
+                  <h2 class="font-serif text-4xl sm:text-5xl text-ivory font-normal leading-tight">
+                    ${c.b2Title}
+                  </h2>
+                  <p class="text-sm sm:text-base text-stone font-light leading-relaxed">
+                    ${c.b2Desc}
+                  </p>
+                </div>
+                <span class="font-mono text-[10px] tracking-[0.18em] uppercase text-gold/85 shrink-0">
+                  ${c.funnelTapHint}
+                </span>
+              </div>
+
+              <!-- Interactive 4-Node Conversion Funnel -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                ${c.funnelNodes
+                  .map(
+                    (fn, idx) => `
+                    <button
+                      type="button"
+                      data-select-funnel="${idx}"
+                      class="curtain-surface ${STATE.activeFunnelIdx === idx ? 'is-selected' : ''} text-left rounded-2xl bg-charcoal/90 border border-gold/25 p-5 flex flex-col justify-between min-h-[136px] cursor-pointer"
+                    >
+                      <div class="flex items-center justify-between font-mono text-[10px] tracking-[0.22em] text-gold">
+                        <span>${fn.num}</span>
+                        <span>${idx < 3 ? '→' : '✓'}</span>
+                      </div>
+                      <div class="pt-3">
+                        <div class="curtain-title-shift font-serif text-2xl text-ivory leading-tight">${fn.title}</div>
+                        <div class="font-mono text-[10px] tracking-[0.14em] uppercase text-stone mt-1">${fn.short}</div>
+                      </div>
+                    </button>
+                  `
+                  )
+                  .join('')}
+              </div>
+
+              <!-- Technical Layer Inspector Panel -->
+              <div class="vf-host relative rounded-3xl bg-charcoal/90 border border-gold/35 p-6 sm:p-9 shadow-[0_24px_70px_rgba(0,0,0,0.8)]">
+                <span class="vf-corner vf-tl"></span><span class="vf-corner vf-tr"></span>
+                <span class="vf-corner vf-bl"></span><span class="vf-corner vf-br"></span>
+
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-gold/20 pb-4 mb-5">
+                  <div class="font-mono text-[11px] tracking-[0.22em] uppercase text-champagne">
+                    ${activeF.num} · ${activeF.title}
+                  </div>
+                  <div class="px-3.5 py-1 rounded-full bg-burgundy/50 border border-gold/40 font-mono text-[10px] tracking-[0.16em] text-gold w-fit">
+                    ${activeF.stack}
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                  <h3 class="lg:col-span-5 font-serif italic text-2xl sm:text-3xl text-ivory leading-snug">
+                    ${activeF.headline}
+                  </h3>
+                  <p class="lg:col-span-7 text-sm sm:text-base text-ivory/80 font-light leading-relaxed">
+                    ${activeF.detail}
+                  </p>
+                </div>
+              </div>
+
+              ${renderChoiceBar(
+                { target: 'ala_visual', tag: c.b2Next1Tag, title: c.b2Next1Title, sub: c.b2Next1Sub },
+                { target: 'santuario', tag: c.b2Next2Tag, title: c.b2Next2Title, sub: c.b2Next2Sub }
+              )}
+            </section>
+          `;
+        }
+
+        // --- NODE 05 · EL SANTUARIO (FINALE / CONVERGENCE) ---
+        if (nodeId === 'santuario') {
+          const visitedCount = STATE.visited.size;
+
+          return `
+            <section class="w-full max-w-4xl mx-auto px-5 sm:px-8 text-center">
+              <div class="vf-host relative rounded-3xl bg-gradient-to-b from-charcoal/95 via-charcoal/90 to-burgundy/35 border border-gold/40 px-6 py-10 sm:px-14 sm:py-14 shadow-[0_36px_100px_rgba(0,0,0,0.9)] space-y-8">
+                <span class="vf-corner vf-tl"></span><span class="vf-corner vf-tr"></span>
+                <span class="vf-corner vf-bl"></span><span class="vf-corner vf-br"></span>
+
+                <div class="space-y-4">
+                  <div class="font-mono text-[10px] sm:text-[11px] tracking-[0.32em] uppercase text-gold">
+                    ${c.sKicker}
+                  </div>
+                  <h2 class="font-serif text-4xl sm:text-6xl text-ivory font-normal leading-tight">
+                    ${c.sTitle}
+                  </h2>
+                  <p class="text-sm sm:text-base text-ivory/75 max-w-xl mx-auto font-light leading-relaxed">
+                    ${c.sSub}
+                  </p>
+                </div>
+
+                <!-- Journey Exploration Recap -->
+                <div class="rounded-2xl bg-obsidian/70 border border-gold/20 p-5 sm:p-6 space-y-4">
+                  <div class="flex items-center justify-center gap-3 font-mono text-xs tracking-[0.2em] uppercase">
+                    <span class="text-champagne text-base font-medium">${visitedCount} / 7</span>
+                    <span class="text-stone">${c.sProgressLabel}</span>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-center gap-2">
+                    ${NODE_ORDER.map((id) => {
+                      const isVis = STATE.visited.has(id);
+                      return `
+                        <button
+                          type="button"
+                          data-travel="${id}"
+                          class="px-3 py-1.5 rounded-full font-mono text-[10px] tracking-[0.14em] uppercase border transition-all cursor-pointer ${
+                            isVis
+                              ? 'bg-burgundy/55 border-gold/50 text-champagne'
+                              : 'bg-charcoal/60 border-gold/15 text-stone hover:text-ivory hover:border-gold/35'
+                          }"
+                        >
+                          ${NODE_META[id].code} · ${c.nodeNames[id]}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+
+                <!-- Primary & Secondary Actions -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+                  <a
+                    href="https://arcanosolutions.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="curtain-surface w-full sm:w-auto px-9 py-4 rounded-full bg-burgundy/65 border border-gold/75 font-mono text-xs tracking-[0.22em] uppercase text-champagne shadow-[0_0_32px_rgba(214,179,106,0.22)] inline-flex items-center justify-center gap-2.5"
+                  >
+                    <span class="curtain-title-shift">${c.sPrimaryCta}</span>
+                    <span>↗</span>
+                  </a>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-2 border-t border-gold/15">
+                  <button
+                    type="button"
+                    data-travel="encrucijada"
+                    class="px-5 py-2.5 rounded-full border border-gold/25 hover:border-gold/55 bg-obsidian/60 font-mono text-[10px] tracking-[0.18em] uppercase text-ivory/85 hover:text-champagne cursor-pointer transition-all"
+                  >
+                    ◈ ${c.sBackCrossroads}
+                  </button>
+                  <button
+                    type="button"
+                    id="btn-restart-journey"
+                    class="px-5 py-2.5 rounded-full border border-gold/25 hover:border-gold/55 bg-obsidian/60 font-mono text-[10px] tracking-[0.18em] uppercase text-stone hover:text-ivory cursor-pointer transition-all"
+                  >
+                    ↺ ${c.sRestart}
+                  </button>
+                </div>
+              </div>
+            </section>
+          `;
+        }
+
+        return '';
+      }
+
+      // -----------------------------------------------------------------------
+      // 6. BIND IN-ROOM INTERACTIVE EVENTS
+      // -----------------------------------------------------------------------
+      function bindRoomEvents() {
+        // Branch travel buttons
+        roomStage.querySelectorAll('[data-travel]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const target = btn.getAttribute('data-travel');
+            if (target) travelTo(target);
+          });
+        });
+
+        // Visual Lock 5-Angle Selector (Node A1)
+        roomStage.querySelectorAll('[data-select-angle]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            STATE.activeAngleIdx = parseInt(btn.getAttribute('data-select-angle'), 10) || 0;
+            renderCurrentRoom();
+          });
+        });
+
+        // Local Image Upload inside Visual Lock (Node A1)
+        const uploadBtn = document.getElementById('btn-upload-local-angle');
+        if (uploadBtn) {
+          uploadBtn.addEventListener('click', () => localCharInput.click());
+        }
+        const clearBtn = document.getElementById('btn-clear-local-angle');
+        if (clearBtn) {
+          clearBtn.addEventListener('click', () => {
+            const oldUrl = STATE.localAnglePhotos[STATE.activeAngleIdx];
+            if (oldUrl) URL.revokeObjectURL(oldUrl);
+            delete STATE.localAnglePhotos[STATE.activeAngleIdx];
+            renderCurrentRoom();
+            showToast(COPY[STATE.lang].toastPhotoCleared);
+          });
+        }
+
+        // Funnel 4-Node Inspector (Node B2)
+        roomStage.querySelectorAll('[data-select-funnel]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            STATE.activeFunnelIdx = parseInt(btn.getAttribute('data-select-funnel'), 10) || 0;
+            renderCurrentRoom();
+          });
+        });
+
+        // Restart Journey (Node 05)
+        const restartBtn = document.getElementById('btn-restart-journey');
+        if (restartBtn) {
+          restartBtn.addEventListener('click', () => {
+            STATE.history = [];
+            STATE.visited = new Set(['umbral']);
+            travelTo('umbral', { pushHistory: false, forceDirection: 'reverse' });
+          });
+        }
+      }
+
+      function renderCurrentRoom() {
+        roomStage.innerHTML = buildNodeHTML(STATE.currentNodeId);
+        bindRoomEvents();
+        updateHUD();
+        renderConstellationMap();
+      }
+
+      // -----------------------------------------------------------------------
+      // 7. CINEMATIC Z-AXIS PORTAL TRANSITION ENGINE (~1050ms)
+      // -----------------------------------------------------------------------
+      function animatePortalFrames(direction) {
+        const isReverse = direction === 'reverse';
+
+        portalFrames.forEach((frame, idx) => {
+          // Cancel any previous Web Animation cleanly
+          if (frame._anim) frame._anim.cancel();
+
+          const delay = idx * 105;
+          const keyframes = isReverse
+            ? [
+                { transform: 'translate3d(0, 0, 360px)', opacity: 0 },
+                { transform: 'translate3d(0, 0, 60px)', opacity: 0.72, offset: 0.25 },
+                { transform: 'translate3d(0, 0, -450px)', opacity: 0.48, offset: 0.65 },
+                { transform: 'translate3d(0, 0, -900px)', opacity: 0 },
+              ]
+            : [
+                { transform: 'translate3d(0, 0, -900px)', opacity: 0 },
+                { transform: 'translate3d(0, 0, -420px)', opacity: 0.45, offset: 0.3 },
+                { transform: 'translate3d(0, 0, 80px)', opacity: 0.8, offset: 0.72 },
+                { transform: 'translate3d(0, 0, 420px)', opacity: 0 },
+              ];
+
+          frame._anim = frame.animate(keyframes, {
+            duration: 680,
+            delay,
+            easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+            fill: 'forwards',
+          });
+        });
+      }
+
+      function travelTo(targetId, options = {}) {
+        if (STATE.isTransitioning || !NODE_META[targetId]) return;
+        if (targetId === STATE.currentNodeId) {
+          closeMap();
+          return;
+        }
+
+        closeMap();
+        STATE.isTransitioning = true;
+
+        const fromMeta = NODE_META[STATE.currentNodeId];
+        const toMeta = NODE_META[targetId];
+        const pushHistory = options.pushHistory !== false;
+
+        // Determine Z-axis direction automatically unless overridden
+        const direction =
+          options.forceDirection ||
+          (toMeta.depth < fromMeta.depth ? 'reverse' : 'forward');
+
+        if (pushHistory) {
+          STATE.history.push(STATE.currentNodeId);
+        }
+
+        // Update destination telemetry label on corridor overlay
+        const c = COPY[STATE.lang];
+        corridorKicker.textContent = direction === 'reverse' ? c.travelReverse : c.travelForward;
+        corridorDest.textContent = `${c.nodeNames[targetId].toUpperCase()} · ${toMeta.zCoord}`;
+
+        // Step 1: Exit current room smoothly (0ms)
+        roomStage.classList.remove('enter-from-depth', 'enter-from-front');
+        roomStage.classList.add(direction === 'reverse' ? 'exit-reverse' : 'exit-forward');
+
+        // Step 2: Launch 3D architectural portal frames (120ms)
+        setTimeout(() => {
+          travelCorridor.classList.add('is-active');
+          animatePortalFrames(direction);
+        }, 120);
+
+        // Step 3: Swap room content at midpoint while veiled by portal corridor (540ms)
+        setTimeout(() => {
+          STATE.currentNodeId = targetId;
+          STATE.visited.add(targetId);
+
+          // Reset scroll position to top cleanly before revealing new room
+          window.scrollTo({ top: 0, behavior: 'instant' });
+
+          roomStage.classList.remove('exit-forward', 'exit-reverse');
+          roomStage.classList.add(direction === 'reverse' ? 'enter-from-front' : 'enter-from-depth');
+
+          renderCurrentRoom();
+
+          // Force layout reflow so entry transition starts cleanly
+          void roomStage.offsetWidth;
+
+          // Step 4: Fade corridor out & glide destination room into firm lock (620ms -> 1050ms)
+          setTimeout(() => {
+            travelCorridor.classList.remove('is-active');
+            roomStage.classList.remove('enter-from-depth', 'enter-from-front');
+          }, 80);
+        }, 540);
+
+        // Step 5: Unlock interaction at ~1050ms
+        setTimeout(() => {
+          STATE.isTransitioning = false;
+        }, 1050);
+      }
+
+      // -----------------------------------------------------------------------
+      // 8. HUD & INTERACTIVE CONSTELLATION MAP
+      // -----------------------------------------------------------------------
+      function updateHUD() {
+        const c = COPY[STATE.lang];
+        const meta = NODE_META[STATE.currentNodeId];
+
+        if (hudBreadcrumbCode) hudBreadcrumbCode.textContent = meta.code;
+        if (hudBreadcrumbName) hudBreadcrumbName.textContent = c.nodeNames[STATE.currentNodeId];
+        if (hudVisitedCount) hudVisitedCount.textContent = `${STATE.visited.size} / 7`;
+        if (btnHistoryBack) btnHistoryBack.disabled = STATE.history.length === 0;
+      }
+
+      function renderConstellationMap() {
+        if (!constellationNodes) return;
+        const c = COPY[STATE.lang];
+        const svgNS = 'http://www.w3.org/2000/svg';
+        constellationNodes.innerHTML = '';
+
+        NODE_ORDER.forEach((id) => {
+          const meta = NODE_META[id];
+          const isCurrent = id === STATE.currentNodeId;
+          const isVisited = STATE.visited.has(id);
+
+          const g = document.createElementNS(svgNS, 'g');
+          g.setAttribute('class', 'map-node-btn');
+          g.setAttribute('transform', `translate(${meta.x}, ${meta.y})`);
+          g.addEventListener('click', () => travelTo(id));
+
+          // Burgundy halo around active node
+          if (isCurrent) {
+            const halo = document.createElementNS(svgNS, 'circle');
+            halo.setAttribute('r', '26');
+            halo.setAttribute('fill', '#721428');
+            halo.setAttribute('fill-opacity', '0.45');
+            halo.setAttribute('stroke', '#f0d79c');
+            halo.setAttribute('stroke-opacity', '0.55');
+            halo.setAttribute('stroke-width', '1');
+            g.appendChild(halo);
+          }
+
+          // Node circle
+          const circle = document.createElementNS(svgNS, 'circle');
+          circle.setAttribute('class', 'node-ring');
+          circle.setAttribute('r', isCurrent ? '16' : '13');
+          circle.setAttribute('fill', isCurrent ? '#721428' : isVisited ? '#1e1714' : '#0b0a0e');
+          circle.setAttribute('stroke', isCurrent ? '#f0d79c' : isVisited ? '#d6b36a' : '#6c665f');
+          circle.setAttribute('stroke-width', isCurrent ? '1.8' : '1.3');
+          g.appendChild(circle);
+
+          // Code inside circle
+          const codeTxt = document.createElementNS(svgNS, 'text');
+          codeTxt.setAttribute('text-anchor', 'middle');
+          codeTxt.setAttribute('dy', '0.35em');
+          codeTxt.setAttribute('fill', isCurrent || isVisited ? '#f0d79c' : '#9c9488');
+          codeTxt.setAttribute('font-family', 'JetBrains Mono, monospace');
+          codeTxt.setAttribute('font-size', '9.5');
+          codeTxt.textContent = meta.code;
+          g.appendChild(codeTxt);
+
+          // Room Name label below/above node
+          const labelTxt = document.createElementNS(svgNS, 'text');
+          labelTxt.setAttribute('text-anchor', 'middle');
+          labelTxt.setAttribute('y', meta.y < 120 ? '-24' : '32');
+          labelTxt.setAttribute('fill', isCurrent ? '#f4efe6' : isVisited ? '#d6b36a' : '#8b8378');
+          labelTxt.setAttribute('font-family', 'Manrope, sans-serif');
+          labelTxt.setAttribute('font-size', '11');
+          labelTxt.setAttribute('font-weight', isCurrent ? '600' : '400');
+          labelTxt.textContent = c.nodeNames[id];
+          g.appendChild(labelTxt);
+
+          constellationNodes.appendChild(g);
+        });
+      }
+
+      function openMap() {
+        renderConstellationMap();
+        mapModal.classList.add('is-open');
+      }
+
+      function closeMap() {
+        mapModal.classList.remove('is-open');
+      }
+
+      // -----------------------------------------------------------------------
+      // 9. LANGUAGE SWITCHER & GLOBAL EVENT LISTENERS
+      // -----------------------------------------------------------------------
+      function applyLanguage(lang) {
+        STATE.lang = lang;
+        const c = COPY[lang];
+        document.documentElement.lang = lang;
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (c[key] !== undefined) el.textContent = c[key];
+        });
+
+        const btnEs = document.getElementById('btn-lang-es');
+        const btnEn = document.getElementById('btn-lang-en');
+        if (lang === 'es') {
+          btnEs.className = 'px-2.5 py-1 rounded-full font-mono text-[10px] tracking-[0.14em] uppercase bg-gold text-obsidian font-medium cursor-pointer transition-all';
+          btnEn.className = 'px-2.5 py-1 rounded-full font-mono text-[10px] tracking-[0.14em] uppercase text-stone hover:text-ivory cursor-pointer transition-all';
+        } else {
+          btnEn.className = 'px-2.5 py-1 rounded-full font-mono text-[10px] tracking-[0.14em] uppercase bg-gold text-obsidian font-medium cursor-pointer transition-all';
+          btnEs.className = 'px-2.5 py-1 rounded-full font-mono text-[10px] tracking-[0.14em] uppercase text-stone hover:text-ivory cursor-pointer transition-all';
+        }
+
+        renderCurrentRoom();
+      }
+
+      // Local character image file handler
+      localCharInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file || !file.type.startsWith('image/')) return;
+        const oldUrl = STATE.localAnglePhotos[STATE.activeAngleIdx];
+        if (oldUrl) URL.revokeObjectURL(oldUrl);
+        STATE.localAnglePhotos[STATE.activeAngleIdx] = URL.createObjectURL(file);
+        localCharInput.value = '';
+        renderCurrentRoom();
+        showToast(COPY[STATE.lang].toastPhotoLoaded);
+      });
+
+      // Top HUD events
+      document.getElementById('btn-logo-home').addEventListener('click', () => {
+        if (STATE.currentNodeId !== 'umbral') {
+          travelTo('umbral', { forceDirection: 'reverse' });
+        }
+      });
+
+      btnHistoryBack.addEventListener('click', () => {
+        if (STATE.history.length === 0 || STATE.isTransitioning) return;
+        const prevId = STATE.history.pop();
+        travelTo(prevId, { pushHistory: false, forceDirection: 'reverse' });
+      });
+
+      document.getElementById('btn-open-map').addEventListener('click', openMap);
+      document.getElementById('btn-close-map').addEventListener('click', closeMap);
+      mapModal.addEventListener('click', (e) => {
+        if (e.target === mapModal) closeMap();
+      });
+
+      document.querySelectorAll('[data-lang]').forEach((btn) => {
+        btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+      });
+
+      // Keyboard shortcuts (Escape closes map, Alt+ArrowLeft goes back)
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && mapModal.classList.contains('is-open')) {
+          closeMap();
+        } else if (e.altKey && e.key === 'ArrowLeft' && STATE.history.length > 0) {
+          e.preventDefault();
+          const prevId = STATE.history.pop();
+          travelTo(prevId, { pushHistory: false, forceDirection: 'reverse' });
+        }
+      });
+
+      // -----------------------------------------------------------------------
+      // 10. INITIALIZE
+      // -----------------------------------------------------------------------
+      applyLanguage('es');
+    })();
+  </script>
+</body>
+</html>

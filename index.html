@@ -566,6 +566,146 @@
       background: #000;
       margin: 0 auto;
     }
+
+    /* ---------- Interactive Lab ---------- */
+    .reveal-card.is-visible .grid > *:nth-child(5) {
+      transition-delay: .48s;
+    }
+
+    .lab-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .lab-preview {
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, rgba(107, 15, 26, 0.36), rgba(7, 7, 9, 0.96) 76%);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+    }
+
+    .lab-preview svg {
+      transition: transform .65s cubic-bezier(.16, 1, .3, 1);
+    }
+
+    .lab-card:hover .lab-preview svg {
+      transform: scale(1.04);
+    }
+
+    .lab-orbit {
+      transform-origin: center;
+      animation: labOrbit 18s linear infinite;
+    }
+
+    @keyframes labOrbit {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .lab-pulse {
+      animation: labPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes labPulse {
+      0%, 100% {
+        opacity: .55;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.3);
+      }
+    }
+
+    .lab-cta {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(110deg, #4a0813 0%, #6b0f1a 50%, #4a0813 100%);
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.14), inset 0 1px 0 rgba(243, 217, 139, 0.28);
+      animation: labBorderGlow 4s ease-in-out infinite;
+      transition: transform .3s cubic-bezier(.16, 1, .3, 1), border-color .3s, box-shadow .35s, background .35s;
+    }
+
+    @keyframes labBorderGlow {
+      0%, 100% {
+        border-color: rgba(212, 175, 55, 0.55);
+        box-shadow: 0 0 16px rgba(212, 175, 55, 0.12), inset 0 1px 0 rgba(243, 217, 139, 0.22);
+      }
+      50% {
+        border-color: rgba(243, 217, 139, 0.85);
+        box-shadow: 0 0 24px rgba(212, 175, 55, 0.26), inset 0 1px 0 rgba(243, 217, 139, 0.42);
+      }
+    }
+
+    .lab-cta::after {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      background: linear-gradient(115deg, transparent 22%, rgba(243, 217, 139, 0.28) 50%, transparent 78%);
+      transform: translateX(-140%);
+      animation: labSheen 4.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes labSheen {
+      0%, 55% {
+        transform: translateX(-140%);
+      }
+      100% {
+        transform: translateX(140%);
+      }
+    }
+
+    .lab-cta:hover,
+    .lab-cta:focus-visible {
+      transform: translateY(-1px);
+      border-color: rgba(243, 217, 139, 0.95);
+      box-shadow: 0 0 28px rgba(212, 175, 55, 0.38), inset 0 1px 0 rgba(243, 217, 139, 0.55);
+      outline: none;
+    }
+
+    .lab-cta:hover::after,
+    .lab-cta:focus-visible::after {
+      background: linear-gradient(115deg, transparent 18%, rgba(243, 217, 139, 0.45) 50%, transparent 82%);
+      animation: labSheenHover .85s cubic-bezier(.16, 1, .3, 1) forwards;
+    }
+
+    @keyframes labSheenHover {
+      from {
+        transform: translateX(-120%);
+      }
+      to {
+        transform: translateX(120%);
+      }
+    }
+
+    .lab-cta-arrow {
+      display: inline-block;
+      transition: transform .3s cubic-bezier(.16, 1, .3, 1);
+    }
+
+    .lab-cta:hover .lab-cta-arrow,
+    .lab-cta:focus-visible .lab-cta-arrow {
+      transform: translate(2px, -2px);
+    }
+
+    .lab-cta-disabled {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+      color: rgba(245, 240, 230, 0.45);
+      cursor: not-allowed;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .lab-orbit,
+      .lab-pulse,
+      .lab-cta,
+      .lab-cta::after {
+        animation: none;
+      }
+    }
   </style>
 </head>
 
@@ -1139,6 +1279,127 @@
       const WA = 'https://wa.me/528121912778?text=';
       const EMAIL = 'soporte@agenteweb.com.mx';
 
+      const LAB_COPY = {
+        es: {
+          eyebrow: 'CREATIVE DEVELOPMENT · INTERACTIVE LAB',
+          title: 'Experiencias Interactivas',
+          subtitle: 'Demos en vivo construidas con profundidad en eje Z, SVG interactivo, Canvas y Web Audio.',
+          microNotice: 'Interactivo · Mejor experiencia en desktop con sonido',
+          liveBadge: 'Demo en vivo',
+          soonBadge: 'Próximamente',
+          ctaLive: 'Explorar experiencia',
+          ctaSoon: 'Próximamente'
+        },
+        en: {
+          eyebrow: 'CREATIVE DEVELOPMENT · INTERACTIVE LAB',
+          title: 'Interactive Experiences',
+          subtitle: 'Live demos built with Z-axis depth, interactive SVG, Canvas, and Web Audio.',
+          microNotice: 'Interactive · Best experienced on desktop with sound',
+          liveBadge: 'Live Demo',
+          soonBadge: 'Coming Soon',
+          ctaLive: 'Explore Experience',
+          ctaSoon: 'Coming Soon'
+        }
+      };
+
+      const INTERACTIVE_LAB = [
+        {
+          id: 'fourth-wall',
+          num: '01',
+          status: 'live',
+          url: 'lab/the-fourth-wall.html',
+          preview: 'fourth-wall',
+          previewImg: '',
+          es: {
+            category: 'Lookbook Espacial · Web Audio',
+            title: 'The Fourth Wall: Deconstrucción Espacial',
+            desc: 'Inspección interactiva en eje Z sobre fotografía real con máscaras SVG calibradas y lupa macro. Incluye iluminación reactiva al cursor, polvo dorado en Canvas y sonido espacial en vivo.'
+          },
+          en: {
+            category: 'Spatial Lookbook · Web Audio',
+            title: 'The Fourth Wall: Spatial Deconstruction',
+            desc: 'Interactive Z-axis inspection over real photography with calibrated SVG masks and macro loupe. Features cursor-reactive lighting, Canvas gold dust, and live spatial audio.'
+          },
+          stack: ['CSS 3D (Z-Axis)', 'Interactive SVG', 'Canvas 2D', 'Web Audio API', 'Tailwind CSS']
+        },
+        {
+          id: 'parallax-3d',
+          num: '02',
+          status: 'live',
+          url: 'lab/editorial-parallax-3d.html',
+          preview: 'parallax-3d',
+          previewImg: '',
+          es: {
+            category: 'Scrollytelling 3D · Lente de Contraste',
+            title: 'Motor Editorial Parallax 3D',
+            desc: 'Recorrido en tres escenas con cortina editorial, lente de contraste con clip-path y bandas arquitectónicas. Combina campo estelar en eje Z sobre Canvas 2D y capas CSS 3D sin librerías externas.'
+          },
+          en: {
+            category: '3D Scrollytelling · Contrast Lens',
+            title: '3D Editorial Parallax Engine',
+            desc: 'Three-scene showcase with editorial curtain, clip-path contrast lens, and architectural ribbons. Combines a Z-axis Canvas 2D starfield with pure CSS 3D layers and zero external libraries.'
+          },
+          stack: ['Canvas 2D', 'CSS 3D / Z-Axis', 'Clip-Path Lens', 'rAF Loop', 'Vanilla JS']
+        },
+        {
+          id: 'portal-z',
+          num: '03',
+          status: 'live',
+          url: 'lab/portal-3d-flythrough.html',
+          preview: 'portal-z',
+          previewImg: '',
+          es: {
+            category: 'Motor Fly-Through Z · Calibración Live',
+            title: 'Portal 3D Fly-Through en Eje Z',
+            desc: 'Vuelo interactivo a través de un portal de partículas hacia 4 estaciones narrativas en profundidad Z. Integra curvas de desaceleración al scroll y panel de calibración con exportación.'
+          },
+          en: {
+            category: 'Z-Axis Fly-Through · Live Studio',
+            title: 'Z-Axis 3D Fly-Through Portal',
+            desc: 'Interactive flight through a particle portal into 4 narrative stations across Z-depth. Integrates dwell-curve scrolling and a live real-time calibration panel with export.'
+          },
+          stack: ['Canvas Particles', 'CSS preserve-3d', 'Pointer Events', 'rAF Engine', 'Vanilla JS']
+        },
+        {
+          id: 'galeria-rutas',
+          num: '04',
+          status: 'live',
+          url: 'lab/galeria-rutas.html',
+          preview: 'galeria-rutas',
+          previewImg: '',
+          es: {
+            category: 'Navegación No Lineal · Mapa SVG',
+            title: 'Galería Inmersiva de Rutas y Constelación',
+            desc: 'Experiencia interactiva de salas conectadas con transiciones de portal 3D, historial y breadcrumbs. Incluye mapa de constelación navegable en SVG y vista interactiva de 5 ángulos.'
+          },
+          en: {
+            category: 'Non-Linear Gallery · SVG Map',
+            title: 'Immersive Route Gallery & Constellation',
+            desc: 'Interactive multi-room journey with 3D portal transitions, history stack, and breadcrumbs. Includes a navigable SVG constellation map and interactive 5-angle preview.'
+          },
+          stack: ['Interactive SVG', 'CSS 3D Portals', 'State Routing', 'Tailwind CSS', 'ES/EN']
+        },
+        {
+          id: 'editorial-parallax',
+          num: '05',
+          status: 'live',
+          url: 'lab/editorial-parallax.html',
+          preview: 'editorial-parallax',
+          previewImg: '',
+          es: {
+            category: 'Parallax Multicapa · Editorial',
+            title: 'Arquitectura Editorial Parallax',
+            desc: 'Composición editorial en capas a distintas velocidades (0.2x / 0.5x) sobre monolitos obsidiana y burdeos. Sincronizada con requestAnimationFrame, tipografía monumental y navegación bilingüe.'
+          },
+          en: {
+            category: 'Multi-Layer Parallax · Editorial',
+            title: 'Editorial Parallax Architecture',
+            desc: 'Multi-speed editorial depth composition (0.2x / 0.5x) over obsidian and burgundy monoliths. Driven by requestAnimationFrame, monumental serif typography, and bilingual jumps.'
+          },
+          stack: ['CSS translate3d', 'rAF Scroll', 'SVG Hairlines', 'Tailwind CSS', 'ES/EN']
+        }
+      ];
+
       const PLATFORMS = {
         clean: { vertical: '', sub: '', tag: '', cta: '', ctaColor: '', follow: '', followColor: '' },
         youtube: { vertical: 'Shorts', sub: 'Sponsored', tag: 'Ad · YouTube', cta: 'Learn More', ctaColor: '#cc0000', follow: 'Subscribe', followColor: '#dc2626', verified: true },
@@ -1150,7 +1411,7 @@
       let currentPlatform = 'clean';
 
       function shell(id, inner) {
-        const ghost = { 'sec-stack': '05', 'sec-direction': '04', 'sec-cta': '03', 'sec-arcano': '02', 'sec-anatomy': '01' }[id] || '';
+        const ghost = { 'sec-lab': 'LAB', 'sec-stack': '05', 'sec-direction': '04', 'sec-cta': '03', 'sec-arcano': '02', 'sec-anatomy': '01' }[id] || '';
         return `<section id="${id}" class="reveal-card scroll-mt-24 w-full max-w-5xl mx-auto rounded-3xl border border-gold/25 bg-gradient-to-br from-[#19050a]/85 via-obsidian to-[#120d08]/85 px-6 py-12 sm:px-12 sm:py-16 text-center shadow-[0_24px_70px_rgba(0,0,0,0.6)] spot-card"><span class="ghost-num" aria-hidden="true">${ghost}</span><div class="relative">${inner}</div></section>`;
       }
       function head(kicker, title, body) {
@@ -1160,6 +1421,118 @@
           <div class="mt-6 flex items-center gap-3" aria-hidden="true"><span class="h-px w-16 bg-gradient-to-r from-transparent to-gold/70"></span><span class="text-gold text-[9px]">◆</span><span class="h-px w-16 bg-gradient-to-l from-transparent to-gold/70"></span></div>
           ${body ? `<p class="mt-5 text-base sm:text-lg text-ivory/80 font-light leading-relaxed">${body}</p>` : ''}
         </div>`;
+      }
+
+      function labPreviewSvg(key) {
+        const svgs = {
+          'fourth-wall': `<svg viewBox="0 0 320 200" class="w-full h-full" aria-hidden="true">
+            <rect width="320" height="200" fill="none"/>
+            <g stroke="#d4af37" stroke-opacity=".28" fill="none">
+              <rect x="44" y="24" width="232" height="152" rx="8"/>
+              <rect x="74" y="42" width="172" height="116" rx="6" stroke-opacity=".5"/>
+              <path d="M160 48 C134 48 122 68 122 92 L114 148 L206 148 L198 92 C198 68 186 48 160 48 Z" fill="rgba(107,15,26,.45)" stroke="#f3d98b" stroke-opacity=".75" stroke-width="1.2"/>
+            </g>
+            <circle cx="196" cy="86" r="24" fill="rgba(212,175,55,.08)" stroke="#f3d98b" stroke-width="1.3"/>
+            <circle cx="196" cy="86" r="16" fill="none" stroke="#d4af37" stroke-dasharray="3 3" stroke-opacity=".8"/>
+            <path d="M214 104 L232 122" stroke="#f3d98b" stroke-width="2" stroke-linecap="round"/>
+            <g fill="#f3d98b" opacity=".75"><circle cx="96" cy="64" r="1.4"/><circle cx="242" cy="54" r="1.8"/><circle cx="110" cy="140" r="1.2"/><circle cx="236" cy="144" r="1.5"/></g>
+          </svg>`,
+          'parallax-3d': `<svg viewBox="0 0 320 200" class="w-full h-full" aria-hidden="true">
+            <g fill="none" stroke="#d4af37">
+              <rect x="34" y="34" width="180" height="132" rx="8" stroke-opacity=".25" fill="rgba(74,8,19,.28)"/>
+              <rect x="70" y="26" width="180" height="132" rx="8" stroke-opacity=".45" fill="rgba(107,15,26,.22)"/>
+              <rect x="106" y="42" width="180" height="132" rx="8" stroke-opacity=".75" fill="rgba(7,7,9,.72)"/>
+            </g>
+            <circle cx="160" cy="100" r="46" fill="rgba(212,175,55,.09)" stroke="#f3d98b" stroke-width="1.4"/>
+            <circle cx="160" cy="100" r="34" fill="none" stroke="#d4af37" stroke-opacity=".5" stroke-dasharray="4 4"/>
+            <line x1="56" y1="100" x2="264" y2="100" stroke="#f3d98b" stroke-opacity=".35" stroke-width="1"/>
+          </svg>`,
+          'portal-z': `<svg viewBox="0 0 320 200" class="w-full h-full" aria-hidden="true">
+            <g fill="none" stroke="#d4af37" transform="translate(160 100)">
+              <circle r="76" stroke-opacity=".22" stroke-dasharray="6 5" class="lab-orbit"/>
+              <circle r="56" stroke-opacity=".45"/>
+              <circle r="38" stroke-opacity=".72" stroke="#f3d98b" stroke-dasharray="3 4"/>
+              <circle r="18" fill="rgba(107,15,26,.55)" stroke="#f3d98b" stroke-width="1.4"/>
+              <circle r="4" fill="#f3d98b"/>
+              <line x1="-88" y1="0" x2="-24" y2="0" stroke-opacity=".35"/>
+              <line x1="24" y1="0" x2="88" y2="0" stroke-opacity=".35"/>
+            </g>
+          </svg>`,
+          'galeria-rutas': `<svg viewBox="0 0 320 200" class="w-full h-full" aria-hidden="true">
+            <g stroke="#d4af37" stroke-opacity=".48" stroke-width="1.2" fill="none">
+              <path d="M58 134 L118 66 L186 118 L256 58"/>
+              <path d="M118 66 L192 52 L256 138" stroke-dasharray="3 3" stroke-opacity=".38"/>
+            </g>
+            <g>
+              <circle cx="58" cy="134" r="7" fill="#4a0813" stroke="#d4af37"/>
+              <circle cx="118" cy="66" r="9" fill="#6b0f1a" stroke="#f3d98b" stroke-width="1.4"/>
+              <circle cx="186" cy="118" r="7" fill="#4a0813" stroke="#d4af37"/>
+              <circle cx="192" cy="52" r="5.5" fill="#070709" stroke="#d4af37"/>
+              <circle cx="256" cy="58" r="8" fill="#6b0f1a" stroke="#f3d98b"/>
+              <circle cx="256" cy="138" r="5.5" fill="#070709" stroke="#d4af37"/>
+            </g>
+          </svg>`,
+          'editorial-parallax': `<svg viewBox="0 0 320 200" class="w-full h-full" aria-hidden="true">
+            <rect x="46" y="34" width="68" height="132" rx="4" fill="rgba(74,8,19,.55)" stroke="#d4af37" stroke-opacity=".4"/>
+            <rect x="126" y="22" width="68" height="156" rx="4" fill="rgba(107,15,26,.45)" stroke="#f3d98b" stroke-opacity=".75"/>
+            <rect x="206" y="46" width="68" height="108" rx="4" fill="rgba(7,7,9,.75)" stroke="#d4af37" stroke-opacity=".4"/>
+            <g stroke="#f3d98b" stroke-opacity=".65" stroke-width="1">
+              <line x1="140" y1="68" x2="180" y2="68"/>
+              <line x1="140" y1="80" x2="172" y2="80" stroke-opacity=".4"/>
+              <line x1="140" y1="128" x2="180" y2="128" stroke-opacity=".4"/>
+            </g>
+          </svg>`
+        };
+        return svgs[key] || svgs['portal-z'];
+      }
+
+      function renderLab() {
+        const lc = LAB_COPY[lang];
+        const cards = INTERACTIVE_LAB.map(function (item, idx) {
+          const copy = item[lang];
+          const isLive = item.status === 'live';
+          const spanClass = idx < 2
+            ? 'lg:col-span-3'
+            : (idx === 4 ? 'md:col-span-2 lg:col-span-2' : 'lg:col-span-2');
+          const thumb = item.previewImg
+            ? `<img src="${item.previewImg}" alt="${copy.title}" loading="lazy" decoding="async" class="w-full h-full object-cover" />`
+            : labPreviewSvg(item.preview);
+          const statusBadge = isLive
+            ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-obsidian/85 backdrop-blur-md border border-gold/45 text-[10px] font-mono uppercase tracking-wider text-champagne"><span class="w-1.5 h-1.5 rounded-full bg-gold lab-pulse"></span>${lc.liveBadge}</span>`
+            : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-obsidian/85 backdrop-blur-md border border-white/15 text-[10px] font-mono uppercase tracking-wider text-ivory/55">${lc.soonBadge}</span>`;
+          const cta = isLive
+            ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="lab-cta w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-champagne font-cinzel text-xs uppercase tracking-[0.18em]"><span>${lc.ctaLive}</span><span class="lab-cta-arrow" aria-hidden="true">↗</span></a>`
+            : `<span aria-disabled="true" class="lab-cta-disabled w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full font-cinzel text-xs uppercase tracking-[0.18em]">${lc.ctaSoon}</span>`;
+
+          return `<article class="${spanClass} lab-card group flex flex-col rounded-2xl border border-gold/25 bg-white/[0.03] hover:border-gold/60 transition-all overflow-hidden">
+            <div class="lab-preview aspect-[16/10] w-full">
+              ${thumb}
+              <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
+                <span class="px-2.5 py-1 rounded-full bg-obsidian/80 border border-gold/30 text-[10px] font-mono tracking-[0.2em] text-gold">${item.num}</span>
+                ${statusBadge}
+              </div>
+            </div>
+            <div class="flex flex-col flex-1 p-6">
+              <div class="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">${copy.category}</div>
+              <h3 class="mt-2 font-cinzel text-xl text-ivory leading-snug group-hover:text-champagne transition-colors">${copy.title}</h3>
+              <p class="mt-2.5 text-sm text-ivory/75 font-light leading-relaxed line-clamp-2">${copy.desc}</p>
+              <ul class="mt-4 flex flex-wrap gap-1.5">${item.stack.map(function (tech) {
+                return `<li class="px-2.5 py-0.5 rounded-full bg-obsidian/70 border border-gold/30 text-[10px] font-mono text-champagne">${tech}</li>`;
+              }).join('')}</ul>
+              <div class="mt-auto pt-5">${cta}</div>
+            </div>
+          </article>`;
+        }).join('');
+
+        return shell('sec-lab',
+          head(lc.eyebrow, lc.title, lc.subtitle) +
+          `<div class="mt-4 flex justify-center">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.03] border border-gold/25 text-[11px] font-mono text-ivory/70">
+              <span aria-hidden="true">🔊</span>
+              <span>${lc.microNotice}</span>
+            </span>
+          </div>
+          <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6 text-left">${cards}</div>`);
       }
 
       function renderSections() {
@@ -1279,7 +1652,8 @@
         const chips = techAll.map(function (t) { return `<span class="whitespace-nowrap font-cinzel text-sm tracking-[0.25em] uppercase text-gold/80">${t} <span class="text-white/20 ml-10">◆</span></span>`; }).join('');
         const marquee = `<div class="marquee w-full max-w-5xl mx-auto py-2" aria-hidden="true"><div class="marquee-track">${chips}${chips}</div></div>`;
 
-        $('sections-root').innerHTML = marquee + stack + direction + model + fixes + proof;
+        const lab = renderLab();
+        $('sections-root').innerHTML = marquee + lab + stack + direction + model + fixes + proof;
         observeReveal();
         initCountUp();
         initLock();

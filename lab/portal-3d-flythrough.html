@@ -1,0 +1,3003 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plantilla Base · Portal 3D Fly-Through Z</title>
+  <link id="site-favicon" rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><circle cx=%2232%22 cy=%2232%22 r=%2228%22 fill=%22%23020203%22 stroke=%22%23d6b370%22 stroke-width=%224%22/></svg>" />
+  <meta id="meta-desc" name="description" content="Experiencia interactiva inmersiva en profundidad Z." />
+  <meta id="meta-og-title" property="og:title" content="Plantilla Base · Portal 3D" />
+  <meta id="meta-og-desc" property="og:description" content="Experiencia interactiva inmersiva en profundidad Z." />
+  <meta id="meta-og-image" property="og:image" content="" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&family=Space+Grotesk:wght@300;400;500&family=Syne:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       1. VARIABLES DE TEMA Y SISTEMA UTILITARIO ESTÁTICO (CERO DEPENDENCIA CDN)
+       ========================================================================= */
+    :root {
+      --font-display: 'Cormorant Garamond';
+      --font-body: 'Inter';
+      --bg-void: #020203;
+      --bg-stage: #070607;
+      --text-main: #f2ede4;
+      --text-muted: #8a8279;
+
+      --accent-primary: #d6b370;
+      --accent-primary-rgb: 214, 179, 112;
+      --accent-highlight: #ecd4a4;
+      --accent-highlight-rgb: 236, 212, 164;
+      --accent-deep: #5e1120;
+      --accent-deep-rgb: 94, 17, 32;
+
+      --hairline: rgba(var(--accent-primary-rgb), 0.22);
+      --hairline-strong: rgba(var(--accent-primary-rgb), 0.52);
+      --glass-bg: rgba(11, 9, 10, 0.84);
+      --card-opacity: 0.62;
+      --card-blur: 10px;
+      --foveal-vignette: 0.45;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: var(--font-body), -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+
+    /* Utilidades estáticas precompiladas para carga instantánea sin Tailwind CDN */
+    .hidden { display: none !important; }
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .flex { display: flex; }
+    .grid { display: grid; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-baseline { align-items: baseline; }
+    .items-end { align-items: flex-end; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .text-center { text-align: center; }
+    .relative { position: relative; }
+    .fixed { position: fixed; }
+    .z-10 { z-index: 10; }
+    .z-30 { z-index: 30; }
+    .z-40 { z-index: 40; }
+    .pointer-events-none { pointer-events: none; }
+    .pointer-events-auto { pointer-events: auto; }
+    .cursor-pointer { cursor: pointer; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-y-auto { overflow-y: auto; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .outline-none { outline: none; }
+    .object-cover { object-fit: cover; }
+
+    .w-full { width: 100%; }
+    .w-36 { width: 9rem; }
+    .h-px { height: 1px; }
+    .h-44 { height: 11rem; }
+    .max-w-md { max-width: 28rem; }
+    .max-h-\[62vh\] { max-height: 62vh; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+
+    .top-4 { top: 1rem; }
+    .left-4 { left: 1rem; }
+    .right-4 { right: 1rem; }
+    .top-1\/2 { top: 50%; }
+    .-translate-y-1\/2 { transform: translateY(-50%); }
+
+    .p-1 { padding: 0.25rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pt-4 { padding-top: 1rem; }
+    .pr-1 { padding-right: 0.25rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-1\.5 { margin-bottom: 0.375rem; }
+
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-3\.5 { gap: 0.875rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-5 { gap: 1.25rem; }
+
+    .space-y-1 > * + * { margin-top: 0.25rem; }
+    .space-y-1\.5 > * + * { margin-top: 0.375rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-2\.5 > * + * { margin-top: 0.625rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .space-y-5 > * + * { margin-top: 1.25rem; }
+    .space-y-6 > * + * { margin-top: 1.5rem; }
+
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+    .rounded { border-radius: 0.25rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-full { border-radius: 9999px; }
+    .border { border-width: 1px; border-style: solid; }
+    .border-t { border-top-width: 1px; border-top-style: solid; }
+    .border-b { border-bottom-width: 1px; border-bottom-style: solid; }
+
+    .bg-black\/50 { background-color: rgba(0, 0, 0, 0.5); }
+    .bg-black\/70 { background-color: rgba(0, 0, 0, 0.7); }
+    .text-white { color: #ffffff; }
+    .accent-amber-300 { accent-color: #fcd34d; }
+
+    .font-serif { font-family: var(--font-display), Georgia, serif !important; }
+    .font-sans { font-family: var(--font-body), -apple-system, sans-serif !important; }
+    .font-mono { font-family: 'JetBrains Mono', monospace !important; }
+    .font-light { font-weight: 300; }
+    .font-normal { font-weight: 400; }
+    .font-medium { font-weight: 500; }
+    .italic { font-style: italic; }
+    .uppercase { text-transform: uppercase; }
+    .leading-tight { line-height: 1.25; }
+    .leading-snug { line-height: 1.375; }
+    .leading-relaxed { line-height: 1.625; }
+    .leading-\[0\.9\] { line-height: 0.9; }
+
+    .text-\[8px\] { font-size: 8px; }
+    .text-\[9px\] { font-size: 9px; }
+    .text-\[10px\] { font-size: 10px; }
+    .text-\[11px\] { font-size: 11px; }
+    .text-xs { font-size: 0.75rem; }
+    .text-sm { font-size: 0.875rem; }
+    .text-2xl { font-size: 1.5rem; }
+    .text-3xl { font-size: 1.875rem; }
+    .text-4xl { font-size: 2.25rem; }
+    .text-6xl { font-size: 3.75rem; }
+
+    .tracking-\[0\.12em\] { letter-spacing: 0.12em; }
+    .tracking-\[0\.14em\] { letter-spacing: 0.14em; }
+    .tracking-\[0\.16em\] { letter-spacing: 0.16em; }
+    .tracking-\[0\.18em\] { letter-spacing: 0.18em; }
+    .tracking-\[0\.2em\] { letter-spacing: 0.2em; }
+    .tracking-\[0\.22em\] { letter-spacing: 0.22em; }
+    .tracking-\[0\.24em\] { letter-spacing: 0.24em; }
+    .tracking-\[0\.26em\] { letter-spacing: 0.26em; }
+    .tracking-\[0\.28em\] { letter-spacing: 0.28em; }
+    .tracking-\[0\.3em\] { letter-spacing: 0.3em; }
+    .tracking-\[0\.34em\] { letter-spacing: 0.34em; }
+    .tracking-\[0\.38em\] { letter-spacing: 0.38em; }
+    .pl-\[0\.22em\] { padding-left: 0.22em; }
+    .pl-\[0\.26em\] { padding-left: 0.26em; }
+
+    .opacity-55 { opacity: 0.55; }
+    .opacity-75 { opacity: 0.75; }
+    .opacity-80 { opacity: 0.8; }
+    .opacity-85 { opacity: 0.85; }
+    .hover\:opacity-90:hover { opacity: 0.9; }
+    .hover\:text-white:hover { color: #ffffff; }
+
+    @media (min-width: 640px) {
+      .sm\:flex { display: flex; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:top-6 { top: 1.5rem; }
+      .sm\:left-7 { left: 1.75rem; }
+      .sm\:right-7 { right: 1.75rem; }
+      .sm\:h-52 { height: 13rem; }
+      .sm\:text-\[10px\] { font-size: 10px; }
+      .sm\:text-\[11px\] { font-size: 11px; }
+      .sm\:text-sm { font-size: 0.875rem; }
+      .sm\:text-base { font-size: 1rem; }
+      .sm\:text-3xl { font-size: 1.875rem; }
+      .sm\:text-4xl { font-size: 2.25rem; }
+      .sm\:text-5xl { font-size: 3rem; }
+      .sm\:text-8xl { font-size: 6rem; }
+    }
+
+    @media (min-width: 768px) {
+      .md\:flex { display: flex; }
+    }
+
+    body.in-void {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg-stage); }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(var(--accent-primary-rgb), 0.28);
+      border-radius: 999px;
+    }
+
+    /* =========================================================================
+       2. FASE 0 · PORTAL DE ENTRADA EN EL VACÍO
+       ========================================================================= */
+    #portal-void {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: #020203;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: opacity 0.85s var(--ease-out-expo), visibility 0.85s;
+    }
+
+    #portal-void.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #portal-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .portal-top-header {
+      position: absolute;
+      top: clamp(1.75rem, 4.5vh, 3rem);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      pointer-events: none;
+      text-align: center;
+      width: 92%;
+      max-width: 720px;
+      transition: transform 0.85s var(--ease-out-expo), opacity 0.6s ease, filter 0.6s ease;
+    }
+
+    #portal-void.is-diving .portal-top-header,
+    #portal-void.is-diving .portal-footer-copy {
+      opacity: 0;
+      transform: translateX(-50%) scale(1.12);
+      filter: blur(8px);
+    }
+
+    .portal-footer-copy {
+      position: absolute;
+      bottom: clamp(1.75rem, 5vh, 3rem);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      pointer-events: none;
+      text-align: center;
+      transition: transform 0.75s var(--ease-out-expo), opacity 0.5s ease;
+    }
+
+    #portal-trigger-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: clamp(210px, 38vmin, 340px);
+      height: clamp(210px, 38vmin, 340px);
+      border-radius: 9999px;
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      z-index: 20;
+      outline: none;
+      transition: transform 0.55s var(--ease-out-expo);
+    }
+
+    #portal-trigger-btn:focus-visible {
+      border-color: rgba(236, 212, 164, 0.55);
+    }
+
+    #portal-void.is-diving #portal-trigger-btn {
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(2.4);
+      transition: transform 0.9s var(--ease-out-expo), opacity 0.45s ease;
+    }
+
+    /* =========================================================================
+       3. ESCENARIO 3D LINEAL EN EJE Z (FLY-THROUGH DE ESTACIONES)
+       ========================================================================= */
+    .scroll-driver {
+      position: relative;
+      width: 100%;
+      height: 540vh;
+      z-index: 1;
+    }
+
+    .spatial-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      overflow: hidden;
+      perspective: 960px;
+      perspective-origin: 50% 50%;
+      background: radial-gradient(
+        ellipse 68% 58% at 50% 48%,
+        rgba(var(--accent-deep-rgb), 0.22) 0%,
+        rgba(14, 8, 10, 0.35) 45%,
+        var(--bg-stage) 100%
+      );
+      transition: opacity 0.85s var(--ease-out-expo);
+    }
+
+    body.in-void .spatial-stage {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    body.in-void .gallery-hud {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-8px);
+    }
+
+    .gallery-hud {
+      transition: opacity 0.85s var(--ease-out-expo), transform 0.85s var(--ease-out-expo);
+    }
+
+    #stage-particles-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .foveal-vignette-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 11;
+      pointer-events: none;
+      background: radial-gradient(
+        circle at 50% 50%,
+        transparent 52%,
+        rgba(2, 2, 3, var(--foveal-vignette)) 100%
+      );
+      transition: opacity 0.25s ease;
+    }
+
+    .stage-outer-frame {
+      position: fixed;
+      inset: 1rem;
+      z-index: 12;
+      pointer-events: none;
+      border: 1px solid rgba(var(--accent-primary-rgb), 0.1);
+      border-radius: 0.85rem;
+    }
+
+    .camera-rig {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .world-space {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .spatial-node {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      will-change: transform, opacity, filter;
+    }
+
+    /* =========================================================================
+       4. ESTACIONES MODULARES (TARJETAS EN PROFUNDIDAD Z)
+       ========================================================================= */
+    .threshold-frame {
+      width: min(740px, 88vw);
+      height: min(460px, 64vh);
+      border: 1px solid var(--hairline);
+      border-radius: 1rem;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .threshold-frame::before,
+    .threshold-frame::after {
+      content: '';
+      position: absolute;
+      background: rgba(var(--accent-primary-rgb), 0.12);
+    }
+    .threshold-frame::before { width: 100%; height: 1px; top: 50%; left: 0; }
+    .threshold-frame::after { height: 100%; width: 1px; left: 50%; top: 0; }
+
+    .station-card {
+      width: min(680px, 88vw);
+      border-radius: 1.25rem;
+      border: 1px solid var(--hairline-strong);
+      background: linear-gradient(
+        160deg,
+        rgba(20, 14, 16, var(--card-opacity)) 0%,
+        rgba(10, 8, 9, calc(var(--card-opacity) + 0.18)) 60%,
+        rgba(var(--accent-deep-rgb), calc(var(--card-opacity) * 0.65)) 100%
+      );
+      backdrop-filter: blur(var(--card-blur));
+      -webkit-backdrop-filter: blur(var(--card-blur));
+      padding: clamp(1.75rem, 4vw, 3rem);
+      box-shadow: 0 36px 95px rgba(0, 0, 0, 0.82);
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.25s ease;
+    }
+
+    .station-lamp-glow {
+      position: absolute;
+      inset: -20%;
+      pointer-events: none;
+      background: radial-gradient(
+        circle at 50% 15%,
+        rgba(var(--accent-primary-rgb), 0.16) 0%,
+        transparent 62%
+      );
+      opacity: 0.8;
+    }
+
+    .accent-text { color: var(--accent-primary); }
+    .highlight-text { color: var(--accent-highlight); }
+    .muted-text { color: var(--text-muted); }
+
+    .accent-divider {
+      background: linear-gradient(90deg, transparent, var(--accent-primary), transparent);
+    }
+
+    .scroll-cue-bar {
+      width: 1px;
+      height: 36px;
+      background: rgba(var(--accent-primary-rgb), 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scroll-cue-bar::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      background: linear-gradient(180deg, transparent, var(--accent-highlight));
+      animation: cueSlide 2.6s var(--ease-out-expo) infinite;
+    }
+
+    @keyframes cueSlide {
+      0% { transform: translateY(-100%); opacity: 0; }
+      35% { opacity: 1; }
+      100% { transform: translateY(220%); opacity: 0; }
+    }
+
+    /* =========================================================================
+       5. HUD MINIMALISTA Y PANEL LATERAL DE CALIBRACIÓN (?config=1)
+       ========================================================================= */
+    .hud-glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--hairline);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.6);
+    }
+
+    .template-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.85rem 1.65rem;
+      border-radius: 999px;
+      border: 1px solid var(--hairline-strong);
+      background: rgba(13, 11, 12, 0.88);
+      color: var(--accent-highlight);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.35s var(--ease-out-expo), border-color 0.35s ease, color 0.35s ease;
+    }
+
+    .template-btn:hover {
+      background: rgba(var(--accent-deep-rgb), 0.85);
+      border-color: var(--accent-highlight);
+      color: var(--text-main);
+    }
+
+    .rail-node { transition: color 0.3s ease; }
+    .rail-tick {
+      width: 14px;
+      height: 1px;
+      background: rgba(var(--accent-primary-rgb), 0.3);
+      transition: width 0.4s var(--ease-out-expo), background-color 0.3s ease;
+    }
+    .rail-node.is-active { color: var(--accent-highlight); }
+    .rail-node.is-active .rail-tick {
+      width: 30px;
+      background: var(--accent-primary);
+    }
+
+    #config-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(410px, 94vw);
+      z-index: 90;
+      background: rgba(9, 8, 10, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-left: 1px solid var(--hairline-strong);
+      transform: translateX(100%);
+      transition: transform 0.45s var(--ease-out-expo);
+      display: flex;
+      flex-direction: column;
+    }
+
+    #config-drawer.is-open {
+      transform: translateX(0);
+    }
+
+    body.mobile-preview-mode {
+      background: #050507;
+    }
+    body.mobile-preview-mode #portal-void,
+    body.mobile-preview-mode .spatial-stage,
+    body.mobile-preview-mode .gallery-hud,
+    body.mobile-preview-mode .foveal-vignette-layer,
+    body.mobile-preview-mode .stage-outer-frame {
+      max-width: 390px;
+      max-height: 844px;
+      margin: auto;
+      border: 1px solid rgba(var(--accent-primary-rgb), 0.35);
+      border-radius: 2rem;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.92);
+    }
+
+    .cfg-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 3px;
+      background: rgba(var(--accent-primary-rgb), 0.25);
+      border-radius: 999px;
+      outline: none;
+    }
+
+    .cfg-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--accent-highlight);
+      border: 1px solid #020203;
+      cursor: pointer;
+    }
+
+    .cfg-color-input {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 26px;
+      border: 1px solid var(--hairline-strong);
+      border-radius: 0.45rem;
+      background: transparent;
+      cursor: pointer;
+      padding: 1px;
+    }
+    .cfg-color-input::-webkit-color-swatch-wrapper { padding: 0; }
+    .cfg-color-input::-webkit-color-swatch { border: none; border-radius: 0.35rem; }
+
+    .preset-pill.is-active,
+    .theme-pill.is-active {
+      background: rgba(var(--accent-primary-rgb), 0.24);
+      border-color: var(--accent-highlight);
+      color: var(--accent-highlight);
+    }
+  </style>
+</head>
+<body class="antialiased in-void">
+
+  <!-- =========================================================================
+       FASE 0 · PORTAL DE ENTRADA EN EL VACÍO (CENTRO OSCURO #020203)
+       ========================================================================= -->
+  <section id="portal-void" aria-label="Portal de Entrada en el Vacío">
+    <canvas id="portal-canvas"></canvas>
+
+    <!-- Botón de calibración visible directamente desde el portal inicial -->
+    <div class="fixed top-4 right-4 sm:top-6 sm:right-7 z-30">
+      <button id="btn-void-config" type="button" class="hud-glass rounded-full px-3.5 py-1.5 font-mono text-[10px] tracking-[0.18em] uppercase accent-text hover:opacity-90 cursor-pointer">
+        ⚙ Calibrar
+      </button>
+    </div>
+
+    <div class="portal-top-header px-4 space-y-2">
+      <div id="portal-kicker-text" class="font-mono text-[10px] sm:text-[11px] tracking-[0.38em] uppercase accent-text opacity-85">
+        PLANTILLA BASE · PORTAL 3D
+      </div>
+      <h1 id="portal-headline-text" class="font-serif font-light text-2xl sm:text-4xl tracking-[0.26em] pl-[0.26em] uppercase">
+        PLANTILLA BASE · PORTAL 3D
+      </h1>
+    </div>
+
+    <!-- Núcleo abisal limpio sin etiquetas superpuestas -->
+    <button id="portal-trigger-btn" type="button" aria-label="Ingresar al portal"></button>
+
+    <div class="portal-footer-copy px-4">
+      <p class="font-mono text-[9px] sm:text-[10px] tracking-[0.26em] uppercase muted-text whitespace-nowrap">
+        CLIC EN EL CÍRCULO O HAZ SCROLL PARA ATRAVESAR EL EJE Z
+      </p>
+    </div>
+  </section>
+
+  <!-- Driver de altura para el desplazamiento en Eje Z -->
+  <div id="scroll-driver" class="scroll-driver" aria-hidden="true"></div>
+
+  <!-- =========================================================================
+       FASE 1 · PASARELA LINEAL EN EJE Z (FLY-THROUGH DE ESTACIONES)
+       ========================================================================= -->
+  <div id="spatial-stage" class="spatial-stage">
+    <canvas id="stage-particles-canvas"></canvas>
+    <div id="foveal-vignette" class="foveal-vignette-layer" aria-hidden="true"></div>
+    <div class="stage-outer-frame" aria-hidden="true"></div>
+
+    <div id="camera-rig" class="camera-rig">
+      <div id="world-space" class="world-space">
+
+        <!-- ESTACIÓN 01: PORTADA / HERO -->
+        <div class="spatial-node pointer-events-none" data-station-index="0">
+          <div class="threshold-frame"></div>
+        </div>
+        <div class="spatial-node text-center" data-station-index="0">
+          <div class="parallax-back flex flex-col items-center gap-5 px-4" style="width: min(740px, 90vw);">
+            <span id="hero-kicker-text" class="font-mono text-[11px] tracking-[0.34em] uppercase accent-text">
+              01 · EJE Z — INICIO DE PASARELA
+            </span>
+            <h2 id="hero-title-text" class="parallax-front font-serif font-light text-6xl sm:text-8xl leading-[0.9] tracking-[0.22em] pl-[0.22em]">
+              PROYECTO
+            </h2>
+            <div class="w-36 h-px accent-divider"></div>
+            <p id="hero-subtitle-text" class="font-serif italic text-2xl sm:text-3xl highlight-text">
+              Subtítulo o propuesta de valor principal
+            </p>
+            <div class="flex flex-col items-center gap-2.5 pt-4">
+              <span id="hero-scroll-hint" class="font-mono text-[10px] tracking-[0.28em] uppercase muted-text">
+                HAZ SCROLL PARA ATRAVESAR LAS ESTACIONES EN PROFUNDIDAD
+              </span>
+              <span class="scroll-cue-bar"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ESTACIÓN 02: BLOQUE NARRATIVO / IMAGEN DE PRODUCTO / MÉTRICAS -->
+        <div class="spatial-node" data-station-index="1">
+          <article class="station-card space-y-5">
+            <div class="station-lamp-glow"></div>
+            <div class="parallax-back relative z-10 flex items-center justify-between font-mono text-[10px] tracking-[0.24em] uppercase accent-text">
+              <span id="s2-tag-left">02 · CAPA DE PROFUNDIDAD</span>
+              <span id="s2-tag-right">SECCIÓN A</span>
+            </div>
+
+            <div id="s2-layout-grid" class="relative z-10 grid grid-cols-1 gap-5 items-center">
+              <div class="space-y-3">
+                <h3 id="s2-title-text" class="parallax-front font-serif text-3xl sm:text-5xl font-normal leading-tight">
+                  Bloque Narrativo o Concepto Clave
+                </h3>
+                <p id="s2-body-text" class="parallax-back text-sm sm:text-base font-light opacity-80 leading-relaxed">
+                  Al hacer scroll hacia adelante, la tarjeta avanza hacia ti y atraviesa tu punto de vista en el Eje Z mientras las partículas mantienen la inmersión espacial.
+                </p>
+              </div>
+              <div id="s2-media-wrap" class="parallax-front hidden overflow-hidden rounded-xl border" style="border-color: var(--hairline);">
+                <img id="s2-media-img" src="" alt="Visual de producto" class="w-full h-44 sm:h-52 object-cover block" onerror="this.parentElement.classList.add('hidden')" />
+                <video id="s2-media-video" src="" autoplay loop muted playsinline class="hidden w-full h-44 sm:h-52 object-cover block"></video>
+              </div>
+            </div>
+
+            <div class="parallax-front relative z-10 grid grid-cols-3 gap-4 pt-4 border-t" style="border-color: var(--hairline);">
+              <div>
+                <div id="s2-m1-label" class="font-mono text-[10px] tracking-[0.18em] uppercase muted-text">Métrica 01</div>
+                <div id="s2-m1-val" class="font-serif italic text-3xl highlight-text mt-1">100%</div>
+              </div>
+              <div>
+                <div id="s2-m2-label" class="font-mono text-[10px] tracking-[0.18em] uppercase muted-text">Métrica 02</div>
+                <div id="s2-m2-val" class="font-serif italic text-3xl highlight-text mt-1">60 FPS</div>
+              </div>
+              <div>
+                <div id="s2-m3-label" class="font-mono text-[10px] tracking-[0.18em] uppercase muted-text">Eje Activo</div>
+                <div id="s2-m3-val" class="font-serif italic text-3xl highlight-text mt-1">Z-Depth</div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- ESTACIÓN 03: ESTRUCTURA MODULAR EN 2 COLUMNAS -->
+        <div class="spatial-node" data-station-index="2">
+          <article class="station-card space-y-6">
+            <div class="station-lamp-glow"></div>
+            <div class="parallax-back relative z-10 flex items-center justify-between font-mono text-[10px] tracking-[0.24em] uppercase accent-text">
+              <span id="s3-tag-left">03 · CAPA DE PROFUNDIDAD</span>
+              <span id="s3-tag-right">SECCIÓN B</span>
+            </div>
+            <h3 id="s3-title-text" class="parallax-front relative z-10 font-serif text-3xl sm:text-5xl font-normal leading-tight">
+              Estructura Modular Reutilizable
+            </h3>
+            <div class="parallax-front relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl border" style="border-color: var(--hairline); background: rgba(255,255,255,0.02);">
+                <div id="s3-c1-title" class="font-mono text-[10px] tracking-[0.2em] uppercase accent-text mb-1.5">01 · Contenido</div>
+                <p id="s3-c1-body" class="text-xs sm:text-sm opacity-75 leading-relaxed">
+                  Reemplaza este bloque con fichas de producto, especificaciones técnicas, galería o testimonios.
+                </p>
+              </div>
+              <div class="p-4 rounded-xl border" style="border-color: var(--hairline); background: rgba(255,255,255,0.02);">
+                <div id="s3-c2-title" class="font-mono text-[10px] tracking-[0.2em] uppercase accent-text mb-1.5">02 · Calibración</div>
+                <p id="s3-c2-body" class="text-xs sm:text-sm opacity-75 leading-relaxed">
+                  Ajusta partículas, colores individuales y física desde el botón Calibrar y exporta tu HTML listo.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- ESTACIÓN 04: CIERRE / ACCIÓN -->
+        <div class="spatial-node" data-station-index="3">
+          <article class="station-card text-center space-y-6">
+            <div class="station-lamp-glow"></div>
+            <span id="s4-tag-text" class="parallax-back relative z-10 inline-block font-mono text-[11px] tracking-[0.3em] uppercase accent-text">
+              04 · CIERRE DE PASARELA
+            </span>
+            <h3 id="s4-title-text" class="parallax-front relative z-10 font-serif text-4xl sm:text-5xl font-normal leading-tight">
+              Listo para tu siguiente proyecto.
+            </h3>
+            <p id="s4-body-text" class="parallax-back relative z-10 text-sm sm:text-base font-light opacity-75 max-w-md mx-auto leading-relaxed">
+              Has recorrido todas las capas del Eje Z. Puedes explorar la acción principal o regresar al portal del vacío.
+            </p>
+            <div class="parallax-front relative z-10 flex flex-wrap items-center justify-center gap-3 pt-2">
+              <a id="btn-s4-cta" href="#inicio" class="template-btn">
+                <span id="s4-cta-label">✦ Explorar Producto</span>
+              </a>
+              <button id="btn-top-gallery" type="button" class="template-btn">
+                <span>↑ Inicio</span>
+              </button>
+              <button id="btn-back-portal" type="button" class="template-btn">
+                <span>◎ Portal</span>
+              </button>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       HUD MINIMALISTA DE LA GALERÍA 3D + RAIL LATERAL DE ESTACIONES
+       ========================================================================= -->
+  <header class="gallery-hud fixed top-4 left-4 right-4 sm:top-6 sm:left-7 sm:right-7 z-40 flex items-center justify-between gap-2 pointer-events-none">
+    <a id="brand-reset" href="#inicio" class="pointer-events-auto hud-glass rounded-full px-3.5 py-1.5 font-mono text-[10px] tracking-[0.22em] uppercase highlight-text hover:opacity-90" style="text-decoration:none;">
+      MARCA
+    </a>
+
+    <div class="pointer-events-auto flex items-center gap-2">
+      <div class="hud-glass rounded-full px-3 py-1.5 font-mono text-[10px] tracking-[0.18em] uppercase muted-text hidden sm:flex items-center gap-1.5">
+        <span>Z</span>
+        <span id="hud-z-val" class="accent-text font-medium">0000</span>
+      </div>
+      <button id="btn-hud-portal" type="button" class="hud-glass rounded-full px-3 py-1.5 font-mono text-[10px] tracking-[0.16em] uppercase muted-text hover:text-white cursor-pointer">
+        ◎ Portal
+      </button>
+      <button id="btn-toggle-config" type="button" class="hud-glass rounded-full px-3.5 py-1.5 font-mono text-[10px] tracking-[0.18em] uppercase accent-text hover:opacity-90 cursor-pointer">
+        ⚙ Calibrar
+      </button>
+    </div>
+  </header>
+
+  <nav aria-label="Navegación de estaciones Z" class="gallery-hud fixed right-4 sm:right-7 top-1/2 -translate-y-1/2 z-40 hidden md:flex flex-col items-end gap-3.5">
+    <button type="button" data-station="0" class="rail-node is-active flex items-center gap-2.5 font-mono text-[10px] tracking-[0.2em] uppercase muted-text cursor-pointer" style="background:transparent;border:none;">
+      <span>01</span>
+      <span class="rail-tick"></span>
+    </button>
+    <button type="button" data-station="1" class="rail-node flex items-center gap-2.5 font-mono text-[10px] tracking-[0.2em] uppercase muted-text cursor-pointer" style="background:transparent;border:none;">
+      <span>02</span>
+      <span class="rail-tick"></span>
+    </button>
+    <button type="button" data-station="2" class="rail-node flex items-center gap-2.5 font-mono text-[10px] tracking-[0.2em] uppercase muted-text cursor-pointer" style="background:transparent;border:none;">
+      <span>03</span>
+      <span class="rail-tick"></span>
+    </button>
+    <button type="button" data-station="3" class="rail-node flex items-center gap-2.5 font-mono text-[10px] tracking-[0.2em] uppercase muted-text cursor-pointer" style="background:transparent;border:none;">
+      <span>04</span>
+      <span class="rail-tick"></span>
+    </button>
+  </nav>
+
+  <!-- =========================================================================
+       PANEL LATERAL DE CALIBRACIÓN Y EXPORTACIÓN EN VIVO (?config=1)
+       ========================================================================= -->
+  <aside id="config-drawer" aria-label="Estudio de calibración">
+    <div class="p-3.5 border-b flex items-center justify-between gap-2" style="border-color: var(--hairline);">
+      <div>
+        <div class="font-mono text-[10px] tracking-[0.22em] uppercase highlight-text">Estudio Portal 3D · Pro</div>
+        <div id="cfg-status-bar" class="font-mono text-[9px] muted-text mt-0.5">60/120Hz Delta-Time · SEO & Exportación listos</div>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button id="btn-toggle-mobile-preview" type="button" title="Simular vista móvil 390x844" class="px-2 py-1 rounded border font-mono text-[10px] muted-text hover:text-white cursor-pointer" style="border-color: var(--hairline); background: transparent;">
+          📱
+        </button>
+        <button id="btn-close-config" type="button" class="px-2.5 py-1 rounded border font-mono text-[10px] muted-text hover:text-white cursor-pointer" style="border-color: var(--hairline); background: transparent;">
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra rápida de Exportación HTML / JSON / Link / Reset -->
+    <div class="p-3 border-b space-y-2" style="border-color: var(--hairline); background: rgba(0,0,0,0.35);">
+      <button id="btn-export-html" type="button" class="w-full py-2 px-3 rounded-lg border font-mono text-[10px] tracking-[0.14em] uppercase highlight-text hover:opacity-90 cursor-pointer" style="border-color: var(--hairline-strong); background: rgba(var(--accent-primary-rgb), 0.16);">
+        ⚡ Exportar .HTML Listo para Producción
+      </button>
+      <div class="grid grid-cols-4 gap-1.5">
+        <button id="btn-download-json" type="button" class="py-1.5 px-2 rounded border font-mono text-[9px] uppercase muted-text hover:text-white cursor-pointer" style="border-color: var(--hairline); background: transparent;">
+          ↓ .JSON
+        </button>
+        <button id="btn-import-json" type="button" class="py-1.5 px-2 rounded border font-mono text-[9px] uppercase muted-text hover:text-white cursor-pointer" style="border-color: var(--hairline); background: transparent;">
+          ↑ .JSON
+        </button>
+        <button id="btn-copy-link" type="button" class="py-1.5 px-2 rounded border font-mono text-[9px] uppercase muted-text hover:text-white cursor-pointer" style="border-color: var(--hairline); background: transparent;">
+          🔗 Link
+        </button>
+        <button id="btn-reset-factory" type="button" class="py-1.5 px-2 rounded border font-mono text-[9px] uppercase muted-text hover:text-white cursor-pointer" style="border-color: var(--hairline); background: transparent;">
+          ↺ Reset
+        </button>
+      </div>
+      <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
+    </div>
+
+    <!-- Identidad del Proyecto + Tipografía + Editor de Estaciones + Colores + Presets -->
+    <div class="p-3.5 border-b space-y-3" style="border-color: var(--hairline);">
+      <!-- Pestañas del Estudio (Contenido / Visual & Física) -->
+      <div class="grid grid-cols-2 gap-1.5 p-1 rounded-lg border" style="border-color: var(--hairline); background: rgba(0,0,0,0.4);">
+        <button id="tab-btn-content" type="button" class="py-1.5 px-2 rounded font-mono text-[9px] tracking-[0.14em] uppercase highlight-text cursor-pointer" style="background: rgba(var(--accent-primary-rgb), 0.2); border:none;">
+          ✎ Producto & Textos
+        </button>
+        <button id="tab-btn-physics" type="button" class="py-1.5 px-2 rounded font-mono text-[9px] tracking-[0.14em] uppercase muted-text cursor-pointer" style="background: transparent; border:none;">
+          ⚙ Portal & Física
+        </button>
+      </div>
+
+      <!-- PANEL A: EDITOR COMPLETO DE PRODUCTO, TIPOGRAFÍAS, IMAGEN/VIDEO LOCAL Y SEO -->
+      <div id="studio-content-pane" class="space-y-3 max-h-[62vh] overflow-y-auto pr-1">
+        <!-- Modo de Entrada & Favicon -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-[9px] tracking-[0.2em] uppercase accent-text">
+              Flujo de Entrada & Favicon
+            </span>
+            <button id="btn-upload-favicon" type="button" class="px-2 py-0.5 rounded border font-mono text-[8px] uppercase highlight-text hover:opacity-90 cursor-pointer" style="border-color: var(--hairline-strong); background: rgba(var(--accent-primary-rgb), 0.14);">
+              ◈ Subir Favicon
+            </button>
+            <input id="input-upload-favicon" type="file" accept="image/*" class="hidden" />
+          </div>
+          <label class="flex items-center justify-between py-1 cursor-pointer">
+            <span class="font-mono text-[9px] muted-text">Saltar portal (Entrar directo a tarjetas · Modo Ads)</span>
+            <input id="meta-skip-portal" type="checkbox" class="accent-amber-300 cursor-pointer" />
+          </label>
+        </div>
+
+        <!-- Tipografías -->
+        <div class="space-y-1.5 pt-2 border-t" style="border-color: var(--hairline);">
+          <div class="font-mono text-[9px] tracking-[0.2em] uppercase accent-text">
+            Tipografía · Typography Pair
+          </div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <div>
+              <label class="block font-mono text-[8px] uppercase muted-text mb-1">Títulos (Display)</label>
+              <select id="meta-font-display" class="w-full px-2 py-1.5 rounded border bg-black/70 font-mono text-[10px] text-white outline-none" style="border-color: var(--hairline);">
+                <option value="Cormorant Garamond">Cormorant Garamond</option>
+                <option value="Cinzel">Cinzel (Monumental)</option>
+                <option value="Playfair Display">Playfair Display</option>
+                <option value="Syne">Syne (Vanguardia)</option>
+                <option value="Space Grotesk">Space Grotesk</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-mono text-[8px] uppercase muted-text mb-1">Cuerpo (Body)</label>
+              <select id="meta-font-body" class="w-full px-2 py-1.5 rounded border bg-black/70 font-mono text-[10px] text-white outline-none" style="border-color: var(--hairline);">
+                <option value="Inter">Inter (Limpia)</option>
+                <option value="Plus Jakarta Sans">Plus Jakarta Sans</option>
+                <option value="Space Grotesk">Space Grotesk</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Portal & Estación 01 -->
+        <div class="space-y-1.5 pt-2 border-t" style="border-color: var(--hairline);">
+          <div class="font-mono text-[9px] tracking-[0.2em] uppercase accent-text">
+            01 · Marca, Portal y Portada Hero
+          </div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <input id="meta-brand" type="text" placeholder="Marca (HUD)" class="px-2.5 py-1.5 rounded border bg-black/50 font-mono text-[10px] text-white outline-none" style="border-color: var(--hairline);" />
+            <input id="meta-hero-title" type="text" placeholder="Título Hero 01" class="px-2.5 py-1.5 rounded border bg-black/50 font-mono text-[10px] text-white outline-none" style="border-color: var(--hairline);" />
+          </div>
+          <input id="meta-portal-title" type="text" placeholder="Título Superior del Portal" class="w-full px-2.5 py-1.5 rounded border bg-black/50 font-mono text-[10px] text-white outline-none" style="border-color: var(--hairline);" />
+          <input id="meta-hero-kicker" type="text" placeholder="Etiqueta superior Hero (01 · ...)" class="w-full px-2.5 py-1.5 rounded border bg-black/50 font-mono text-[10px] text-white outline-none" style="border-color: var(--hairline);" />
+          <input id="meta-hero-subtitle" type="text" placeholder="Subtítulo Hero / Meta Descripción" class="w-full px-2.5 py-1.5 rounded border bg-black/50 font-mono text-[10px] text-white outline-none" style="border-color: var(--hairline);" />
+        </div>
+        <!-- Estación 02: Imagen Local/URL o Video MP4 + Narrativa + Métricas -->
+        <div class="space-y-1.5 pt-2 border-t" style="border-color: var(--hairline);">
+          <div class="flex items-center justify-between gap-2">
+            <label class="flex items-center gap-1.5 font-mono text-[9px] tracking-[0.2em] uppercase accent-text cursor-pointer">
+              <input id="meta-s2-enabled" type="checkbox" checked class="accent-amber-300 cursor-pointer" />
+              <span>02 · Media & Métricas</span>
+            </label>
+            <button id="btn-upload-s2-img" type="button" class="px-2 py-0.5 rounded border font-mono text-[8px] uppercase highlight-text hover:opacity-90 cursor-pointer" style="border-color: var(--hairline-strong); background: rgba(var(--accent-primary-rgb), 0.14);">
+              📁 Subir Foto
+            </button>
+            <input id="input-upload-s2-img" type="file" accept="image/*" class="hidden" />
+          </div>
+          <input id="meta-s2-image" type="text" placeholder="URL Foto, Video (.mp4/.webm) o sube foto local" class="w-full px-2.5 py-1.5 rounded border bg-black/50 font-mono text-[10px] text-white outline-none" style="border-color: var(--hairline);" />
+          <div class="grid grid-cols-2 gap-1.5">
+            <input id="meta-s2-tag-l" type="text" placeholder="Tag izq. 02" class="px-2.5 py-1.5 rounded border bg-black/50 font-mono text-[10px] text-white outline-none" style="border-color: var(--hairline);" />
+            <input id="meta-s2-tag-r" type="text" placeholder="Tag der. 02" class="px-2.5 py-1.5 rounded border bg-black/50 font-mono text-[10px] text-white outline-none" style="border-color: var(--hairline);" />
+          </div>
+          <input id="meta-s2-title" type="text" placeholder="Título Estación 02" class="w-full px-2.5 py-1.5 rounded border bg-black/50 font-mono text-[10px] text-white outline-none" style="border-color: var(--hairline);" />
+          <textarea id="meta-s2-body" rows="2" placeholder="Descripción Estación 02" class="w-full px-2.5 py-1.5 rounded border bg-black/50 font-sans text-[10px] text-white outline-none" style="border-color: var(--hairline);"></textarea>
+          <div class="grid grid-cols-3 gap-1">
+            <input id="meta-s2-m1v" type="text" placeholder="Val 1" class="px-2 py-1 rounded border bg-black/50 font-mono text-[9px] text-white outline-none" style="border-color: var(--hairline);" />
+            <input id="meta-s2-m2v" type="text" placeholder="Val 2" class="px-2 py-1 rounded border bg-black/50 font-mono text-[9px] text-white outline-none" style="border-color: var(--hairline);" />
+            <input id="meta-s2-m3v" type="text" placeholder="Val 3" class="px-2 py-1 rounded border bg-black/50 font-mono text-[9px] text-white outline-none" style="border-color: var(--hairline);" />
+          </div>
+          <div class="grid grid-cols-3 gap-1">
+            <input id="meta-s2-m1l" type="text" placeholder="Etiq 1" class="px-2 py-1 rounded border bg-black/50 font-mono text-[9px] muted-text outline-none" style="border-color: var(--hairline);" />
+            <input id="meta-s2-m2l" type="text" placeholder="Etiq 2" class="px-2 py-1 rounded border bg-black/50 font-mono text-[9px] muted-text outline-none" style="border-color: var(--hairline);" />
+            <input id="meta-s2-m3l" type="text" placeholder="Etiq 3" class="px-2 py-1 rounded border bg-black/50 font-mono text-[9px] muted-text outline-none" style="border-color: var(--hairline);" />
+          </div>
+        </div>
+
+        <!-- Estación 03: Bloques -->
+        <div class="space-y-1.5 pt-2 border-t" style="border-color: var(--hairline);">
+          <label class="flex items-center gap-1.5 font-mono text-[9px] tracking-[0.2em] uppercase accent-text cursor-pointer">
+            <input id="meta-s3-enabled" type="checkbox" checked class="accent-amber-300 cursor-pointer" />
+            <span>03 · Módulos / Especificaciones</span>
+          </label>
+          <input id="meta-s3-title" type="text" placeholder="Título Estación 03" class="w-full px-2.5 py-1.5 rounded border bg-black/50 font-mono text-[10px] text-white outline-none" style="border-color: var(--hairline);" />
+          <div class="grid grid-cols-2 gap-1.5">
+            <input id="meta-s3-c1t" type="text" placeholder="Título Columna 1" class="px-2 py-1 rounded border bg-black/50 font-mono text-[9px] text-white outline-none" style="border-color: var(--hairline);" />
+            <input id="meta-s3-c2t" type="text" placeholder="Título Columna 2" class="px-2 py-1 rounded border bg-black/50 font-mono text-[9px] text-white outline-none" style="border-color: var(--hairline);" />
+          </div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <textarea id="meta-s3-c1b" rows="2" placeholder="Texto Columna 1" class="px-2 py-1 rounded border bg-black/50 font-sans text-[9px] text-white outline-none" style="border-color: var(--hairline);"></textarea>
+            <textarea id="meta-s3-c2b" rows="2" placeholder="Texto Columna 2" class="px-2 py-1 rounded border bg-black/50 font-sans text-[9px] text-white outline-none" style="border-color: var(--hairline);"></textarea>
+          </div>
+        </div>
+
+        <!-- Estación 04: Cierre & CTA -->
+        <div class="space-y-1.5 pt-2 border-t" style="border-color: var(--hairline);">
+          <label class="flex items-center gap-1.5 font-mono text-[9px] tracking-[0.2em] uppercase accent-text cursor-pointer">
+            <input id="meta-s4-enabled" type="checkbox" checked class="accent-amber-300 cursor-pointer" />
+            <span>04 · Cierre y Botón de Destino (CTA)</span>
+          </label>
+          <input id="meta-s4-title" type="text" placeholder="Título Cierre 04" class="w-full px-2.5 py-1.5 rounded border bg-black/50 font-mono text-[10px] text-white outline-none" style="border-color: var(--hairline);" />
+          <textarea id="meta-s4-body" rows="2" placeholder="Texto Cierre 04" class="w-full px-2.5 py-1.5 rounded border bg-black/50 font-sans text-[10px] text-white outline-none" style="border-color: var(--hairline);"></textarea>
+          <div class="grid grid-cols-2 gap-1.5">
+            <input id="meta-s4-cta-label" type="text" placeholder="Texto Botón CTA" class="px-2.5 py-1.5 rounded border bg-black/50 font-mono text-[10px] text-white outline-none" style="border-color: var(--hairline);" />
+            <input id="meta-s4-cta-url" type="text" placeholder="URL (https://wa.me/...)" class="px-2.5 py-1.5 rounded border bg-black/50 font-mono text-[10px] text-white outline-none" style="border-color: var(--hairline);" />
+          </div>
+        </div>
+
+        <!-- SEO, Open Graph & Telemetría GA4 -->
+        <div class="space-y-1.5 pt-2 border-t" style="border-color: var(--hairline);">
+          <div class="font-mono text-[9px] tracking-[0.2em] uppercase accent-text">
+            SEO, Redes Sociales & Analytics (Opcional)
+          </div>
+          <input id="meta-ga-id" type="text" placeholder="ID Google Analytics 4 (ej. G-XXXXXXXXXX)" class="w-full px-2.5 py-1.5 rounded border bg-black/50 font-mono text-[10px] text-white outline-none" style="border-color: var(--hairline);" />
+        </div>
+
+        <label class="flex items-center justify-between pt-2 border-t cursor-pointer" style="border-color: var(--hairline);">
+          <span class="font-mono text-[9px] muted-text">Ocultar botón "Calibrar" en el .HTML exportado</span>
+          <input id="meta-clean-export" type="checkbox" checked class="accent-amber-300 cursor-pointer" />
+        </label>
+      </div>
+
+      <!-- PANEL B: COLORES DEL PORTAL, PRESETS Y TEMA DE MENÚ -->
+      <div id="studio-visual-pane" class="hidden space-y-3">
+        <div>
+          <div class="font-mono text-[9px] tracking-[0.2em] uppercase muted-text mb-1.5">
+            Colores de Portal y Partículas · Portal Colors
+          </div>
+          <div class="grid grid-cols-4 gap-2">
+            <label class="space-y-1 text-center cursor-pointer">
+              <input id="color-halo" type="color" value="#d6b370" class="cfg-color-input" />
+              <span class="block font-mono text-[8px] uppercase muted-text">Halo</span>
+            </label>
+            <label class="space-y-1 text-center cursor-pointer">
+              <input id="color-p-primary" type="color" value="#d6b370" class="cfg-color-input" />
+              <span class="block font-mono text-[8px] uppercase muted-text">Base</span>
+            </label>
+            <label class="space-y-1 text-center cursor-pointer">
+              <input id="color-p-spark" type="color" value="#fff4d6" class="cfg-color-input" />
+              <span class="block font-mono text-[8px] uppercase muted-text">Chispa</span>
+            </label>
+            <label class="space-y-1 text-center cursor-pointer">
+              <input id="color-p-accent" type="color" value="#b0304c" class="cfg-color-input" />
+              <span class="block font-mono text-[8px] uppercase muted-text">Acento</span>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <div class="font-mono text-[9px] tracking-[0.2em] uppercase muted-text mb-1.5">Presets de Inmersión</div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" data-preset="suave" class="preset-pill py-1.5 px-2 rounded-lg border font-mono text-[10px] tracking-[0.12em] uppercase cursor-pointer" style="border-color: var(--hairline); background:transparent;">Suave</button>
+            <button type="button" data-preset="equilibrado" class="preset-pill is-active py-1.5 px-2 rounded-lg border font-mono text-[10px] tracking-[0.12em] uppercase cursor-pointer" style="border-color: var(--hairline); background:transparent;">Equilibrado</button>
+            <button type="button" data-preset="intenso" class="preset-pill py-1.5 px-2 rounded-lg border font-mono text-[10px] tracking-[0.12em] uppercase cursor-pointer" style="border-color: var(--hairline); background:transparent;">Intenso</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="font-mono text-[9px] tracking-[0.2em] uppercase muted-text mb-1.5">Color de Menú / HUD</div>
+          <div class="grid grid-cols-5 gap-1">
+            <button type="button" data-theme="oro" class="theme-pill is-active py-1 rounded border font-mono text-[9px] uppercase cursor-pointer" style="border-color: var(--hairline); background:transparent;">Oro</button>
+            <button type="button" data-theme="lapis" class="theme-pill py-1 rounded border font-mono text-[9px] uppercase cursor-pointer" style="border-color: var(--hairline); background:transparent;">Lapis</button>
+            <button type="button" data-theme="amatista" class="theme-pill py-1 rounded border font-mono text-[9px] uppercase cursor-pointer" style="border-color: var(--hairline); background:transparent;">Amat.</button>
+            <button type="button" data-theme="fluorita" class="theme-pill py-1 rounded border font-mono text-[9px] uppercase cursor-pointer" style="border-color: var(--hairline); background:transparent;">Fluor.</button>
+            <button type="button" data-theme="lanter" class="theme-pill py-1 rounded border font-mono text-[9px] uppercase cursor-pointer" style="border-color: var(--hairline); background:transparent;">Lanter</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lista dinámica de sliders con descripciones ES/EN -->
+    <div id="config-sliders-container" class="hidden flex-1 overflow-y-auto p-4 space-y-4 text-xs"></div>
+  </aside>
+
+  <!-- =========================================================================
+       MOTOR PRINCIPAL: ARCANO_CONFIG + DELTA-TIME 60/120HZ + EXPORTADOR PRO
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      // =======================================================================
+      // 1. TEMAS AISLADOS PARA MENÚ / HUD / TARJETAS
+      // =======================================================================
+      const THEMES = {
+        oro:      { primary: '#d6b370', primaryRgb: '214, 179, 112', highlight: '#ecd4a4', highlightRgb: '236, 212, 164', deep: '#5e1120', deepRgb: '94, 17, 32' },
+        lapis:    { primary: '#6ca4d8', primaryRgb: '108, 164, 216', highlight: '#b8dcff', highlightRgb: '184, 220, 255', deep: '#10294e', deepRgb: '16, 41, 78' },
+        amatista: { primary: '#b388eb', primaryRgb: '179, 136, 235', highlight: '#e0c6ff', highlightRgb: '224, 198, 255', deep: '#351454', deepRgb: '53, 20, 84' },
+        fluorita: { primary: '#5ec9a8', primaryRgb: '94, 201, 168',  highlight: '#b4f5df', highlightRgb: '180, 245, 223', deep: '#0e3c32', deepRgb: '14, 60, 50' },
+        lanter:   { primary: '#e08e55', primaryRgb: '224, 142, 85',  highlight: '#ffd0ad', highlightRgb: '255, 208, 173', deep: '#4a1c0b', deepRgb: '74, 28, 11' },
+      };
+
+      // =======================================================================
+      // 2. ARCANO_CONFIG (PARÁMETROS CALIBRABLES + CONTENIDO + SEO + ANALYTICS)
+      // =======================================================================
+      const ARCANO_CONFIG = {
+        theme: 'oro',
+        preset: 'equilibrado',
+
+        // --- Flujo de Entrada, Favicon y Estaciones Activas ---
+        skipPortal: false,
+        faviconDataUrl: '',
+        station2Enabled: true,
+        station3Enabled: true,
+        station4Enabled: true,
+
+        // --- Tipografías e Identidad Completa del Producto ---
+        fontDisplay: 'Cormorant Garamond',
+        fontBody: 'Inter',
+        brandName: 'MARCA',
+        portalHeadline: 'PLANTILLA BASE · PORTAL 3D',
+        heroKicker: '01 · EJE Z — INICIO DE PASARELA',
+        heroTitle: 'PROYECTO',
+        heroSubtitle: 'Subtítulo o propuesta de valor principal',
+        gaMeasurementId: '',
+        hideCalibratorOnExport: true,
+
+        // --- Estación 02 (Imagen o Video MP4 + Narrativa + Métricas) ---
+        s2ImageUrl: '',
+        s2TagLeft: '02 · CAPA DE PROFUNDIDAD',
+        s2TagRight: 'SECCIÓN A',
+        s2Title: 'Bloque Narrativo o Concepto Clave',
+        s2Body: 'Al hacer scroll hacia adelante, la tarjeta avanza hacia ti y atraviesa tu punto de vista en el Eje Z mientras las partículas mantienen la inmersión espacial.',
+        s2M1Val: '100%',
+        s2M1Label: 'Métrica 01',
+        s2M2Val: '60 FPS',
+        s2M2Label: 'Métrica 02',
+        s2M3Val: 'Z-Depth',
+        s2M3Label: 'Eje Activo',
+
+        // --- Estación 03 (Módulos) ---
+        s3Title: 'Estructura Modular Reutilizable',
+        s3Col1Title: '01 · Contenido',
+        s3Col1Body: 'Reemplaza este bloque con fichas de producto, especificaciones técnicas, galería o testimonios.',
+        s3Col2Title: '02 · Calibración',
+        s3Col2Body: 'Ajusta partículas, colores individuales y física desde el botón Calibrar y exporta tu HTML listo.',
+
+        // --- Estación 04 (Cierre & CTA) ---
+        s4Title: 'Listo para tu siguiente proyecto.',
+        s4Body: 'Has recorrido todas las capas del Eje Z. Puedes explorar la acción principal o regresar al portal del vacío.',
+        s4CtaLabel: '✦ Explorar Producto',
+        s4CtaUrl: '#inicio',
+
+        // --- Colores Independientes del Portal y Partículas ---
+        haloColor: '#d6b370',
+        particlePrimaryColor: '#d6b370',
+        particleSparkColor: '#fff4d6',
+        particleAccentColor: '#b0304c',
+
+        // --- Portal / Partículas ---
+        ringParticles: 340,
+        starParticles: 130,
+        particleSize: 1.0,
+        particleSpeed: 1.0,
+        portalScale: 1.0,
+        glow: 1.15,
+        diveDuration: 1550,
+
+        // --- Entrada ---
+        breath: 0.05,
+        magnet: 22,
+        preview: 0.10,
+        proximity: 320,
+        invitePulse: true,
+
+        // --- Tarjeta / Profundidad ---
+        opacity: 0.62,
+        blur: 10,
+        spacingZ: 1100,
+        focusScale: 1.03,
+        dim: 0.82,
+        floatAmp: 6,
+        floatSpeed: 1.0,
+
+        // --- Cámara / Movimiento ---
+        tilt: 2.5,
+        shift: 18,
+        smooth: 0.075,
+        settle: 1.1,
+
+        // --- Dinámica Lanter M10 ---
+        dwell: 0.42,
+        lean: 2.2,
+        lightBreath: 1.8,
+        lightFlicker: 0.08,
+        parallaxFront: 14,
+        parallaxBack: 6,
+
+        // --- Percepción Humana / Óptica ---
+        depthBlur: 5.5,
+        stereoSeparation: 1.2,
+        chromaticAberration: 0.35,
+        fovealVignette: 0.45,
+
+        // --- Dinámica Vestibular / Movimiento Extremo ---
+        cameraRoll: 0.0,
+        cameraSurge: 0.0,
+      };
+
+      // =======================================================================
+      // 3. LOS 3 PRESETS GUARDADOS (SUAVE / EQUILIBRADO / INTENSO)
+      // =======================================================================
+      const PRESETS = {
+        suave: {
+          ringParticles: 280, starParticles: 110, particleSize: 0.9, particleSpeed: 0.75,
+          portalScale: 0.95, glow: 0.95, diveDuration: 1850, breath: 0.035, magnet: 14,
+          preview: 0.08, proximity: 260, invitePulse: true, opacity: 0.72, blur: 12,
+          spacingZ: 1250, focusScale: 1.02, dim: 0.88, floatAmp: 4, floatSpeed: 0.75,
+          tilt: 1.8, shift: 12, smooth: 0.055, settle: 1.35, dwell: 0.52, lean: 1.2,
+          lightBreath: 2.4, lightFlicker: 0.04, parallaxFront: 9, parallaxBack: 4,
+          depthBlur: 4.0, stereoSeparation: 0.85, chromaticAberration: 0.15, fovealVignette: 0.32,
+          cameraRoll: 0.0, cameraSurge: 0.0,
+        },
+        equilibrado: {
+          ringParticles: 340, starParticles: 130, particleSize: 1.0, particleSpeed: 1.0,
+          portalScale: 1.0, glow: 1.15, diveDuration: 1550, breath: 0.05, magnet: 22,
+          preview: 0.10, proximity: 320, invitePulse: true, opacity: 0.62, blur: 10,
+          spacingZ: 1100, focusScale: 1.03, dim: 0.82, floatAmp: 6, floatSpeed: 1.0,
+          tilt: 2.5, shift: 18, smooth: 0.075, settle: 1.1, dwell: 0.42, lean: 2.2,
+          lightBreath: 1.8, lightFlicker: 0.08, parallaxFront: 14, parallaxBack: 6,
+          depthBlur: 5.5, stereoSeparation: 1.2, chromaticAberration: 0.35, fovealVignette: 0.45,
+          cameraRoll: 0.0, cameraSurge: 0.0,
+        },
+        intenso: {
+          ringParticles: 360, starParticles: 150, particleSize: 1.12, particleSpeed: 1.28,
+          portalScale: 1.06, glow: 1.28, diveDuration: 1350, breath: 0.075, magnet: 32,
+          preview: 0.14, proximity: 400, invitePulse: true, opacity: 0.54, blur: 14,
+          spacingZ: 1020, focusScale: 1.05, dim: 0.75, floatAmp: 9, floatSpeed: 1.3,
+          tilt: 3.6, shift: 24, smooth: 0.095, settle: 0.85, dwell: 0.30, lean: 3.6,
+          lightBreath: 1.3, lightFlicker: 0.13, parallaxFront: 20, parallaxBack: 9,
+          depthBlur: 8.5, stereoSeparation: 1.75, chromaticAberration: 0.65, fovealVignette: 0.62,
+          cameraRoll: 4.5, cameraSurge: 28,
+        },
+      };
+
+      // =======================================================================
+      // 4. ESTADO INTERNO, DELTA-TIME (60/120HZ) Y TELEMETRÍA
+      // =======================================================================
+      const portalVoidEl = document.getElementById('portal-void');
+      const portalCanvas = document.getElementById('portal-canvas');
+      const pCtx = portalCanvas.getContext('2d');
+      const stageParticlesCanvas = document.getElementById('stage-particles-canvas');
+      const sCtx = stageParticlesCanvas.getContext('2d');
+      const triggerBtn = document.getElementById('portal-trigger-btn');
+      const cameraRigEl = document.getElementById('camera-rig');
+      const worldEl = document.getElementById('world-space');
+      const fovealVignetteEl = document.getElementById('foveal-vignette');
+      const hudZVal = document.getElementById('hud-z-val');
+      const railBtns = Array.from(document.querySelectorAll('[data-station]'));
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      function getActiveStationCount() {
+        let count = 1; // Estación 01 siempre activa
+        if (ARCANO_CONFIG.station2Enabled !== false) count++;
+        if (ARCANO_CONFIG.station3Enabled !== false) count++;
+        if (ARCANO_CONFIG.station4Enabled !== false) count++;
+        return count;
+      }
+
+      let vw = window.innerWidth;
+      let vh = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+      let lastFrameTime = performance.now();
+
+      const portalColorRgb = {
+        halo: '214, 179, 112',
+        pPrimary: '214, 179, 112',
+        pSpark: '255, 244, 214',
+        pAccent: '176, 48, 76',
+      };
+
+      const state = {
+        portalActive: true,
+        hovering: false,
+        hoverEnergy: 0,
+        proximityEnergy: 0,
+        diving: false,
+        diveStart: 0,
+        diveProgress: 0,
+        entryZOffset: 0,
+        settleStart: 0,
+        outerRingAngle: 0,
+        rawMouseX: vw * 0.5,
+        rawMouseY: vh * 0.5,
+        mouseTx: 0,
+        mouseTy: 0,
+        mouseX: 0,
+        mouseY: 0,
+        smoothT: 0,
+        prevSmoothT: 0,
+        activeStation: 0,
+        scrollAccumulator: 0,
+      };
+
+      const ringParticles = [];
+      const ambientStars = [];
+
+      function clamp(v, min, max) {
+        return Math.max(min, Math.min(max, v));
+      }
+
+      function hexToRgbString(hex) {
+        const clean = hex.replace('#', '');
+        const num = parseInt(clean, 16);
+        if (Number.isNaN(num)) return '214, 179, 112';
+        return `${(num >> 16) & 255}, ${(num >> 8) & 255}, ${num & 255}`;
+      }
+
+      function easeInOutQuart(x) {
+        return x < 0.5 ? 8 * x * x * x * x : 1 - Math.pow(-2 * x + 2, 4) / 2;
+      }
+
+      function applyDwellCurve(t, count, dwellStrength) {
+        if (count <= 1 || dwellStrength <= 0.001) return t;
+        const segments = count - 1;
+        const scaled = t * segments;
+        const idx = Math.min(segments - 1, Math.floor(scaled));
+        const u = scaled - idx;
+        const smooth = u * u * (3 - 2 * u);
+        const eased = u + (smooth - u) * clamp(dwellStrength * 1.65, 0, 1);
+        return (idx + eased) / segments;
+      }
+
+      function trackAnalyticsEvent(eventName, params) {
+        try {
+          if (typeof window.gtag === 'function') {
+            window.gtag('event', eventName, params || {});
+          }
+          if (Array.isArray(window.dataLayer)) {
+            window.dataLayer.push({ event: eventName, ...(params || {}) });
+          }
+        } catch (err) {
+          // Telemetría no bloqueante
+        }
+      }
+
+      function initAnalyticsIfConfigured() {
+        const gaId = (ARCANO_CONFIG.gaMeasurementId || '').trim();
+        if (!gaId || document.getElementById('arcano-ga4-script')) return;
+        const s = document.createElement('script');
+        s.id = 'arcano-ga4-script';
+        s.async = true;
+        s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', gaId);
+      }
+
+      function syncPortalColors() {
+        portalColorRgb.halo = hexToRgbString(ARCANO_CONFIG.haloColor);
+        portalColorRgb.pPrimary = hexToRgbString(ARCANO_CONFIG.particlePrimaryColor);
+        portalColorRgb.pSpark = hexToRgbString(ARCANO_CONFIG.particleSparkColor);
+        portalColorRgb.pAccent = hexToRgbString(ARCANO_CONFIG.particleAccentColor);
+      }
+
+      function syncSeoMetaTags() {
+        const titleStr = `${ARCANO_CONFIG.brandName || 'Portal 3D'} · ${ARCANO_CONFIG.heroTitle || 'Experiencia Z'}`;
+        const descStr = ARCANO_CONFIG.heroSubtitle || ARCANO_CONFIG.s2Body || 'Experiencia interactiva inmersiva en profundidad Z.';
+        document.title = titleStr;
+
+        const setMeta = (id, attr, val) => {
+          const el = document.getElementById(id);
+          if (el) el.setAttribute(attr, val);
+        };
+        setMeta('meta-desc', 'content', descStr);
+        setMeta('meta-og-title', 'content', titleStr);
+        setMeta('meta-og-desc', 'content', descStr);
+        const imgUrl = (ARCANO_CONFIG.s2ImageUrl || '').trim();
+        if (imgUrl && !imgUrl.startsWith('data:')) {
+          setMeta('meta-og-image', 'content', imgUrl);
+        }
+        if (ARCANO_CONFIG.faviconDataUrl) {
+          const favEl = document.getElementById('site-favicon');
+          if (favEl) favEl.setAttribute('href', ARCANO_CONFIG.faviconDataUrl);
+        }
+      }
+
+      function applyVisualStyles() {
+        const theme = THEMES[ARCANO_CONFIG.theme] || THEMES.oro;
+        const root = document.documentElement;
+        root.style.setProperty('--font-display', `'${ARCANO_CONFIG.fontDisplay || 'Cormorant Garamond'}'`);
+        root.style.setProperty('--font-body', `'${ARCANO_CONFIG.fontBody || 'Inter'}'`);
+        root.style.setProperty('--accent-primary', theme.primary);
+        root.style.setProperty('--accent-primary-rgb', theme.primaryRgb);
+        root.style.setProperty('--accent-highlight', theme.highlight);
+        root.style.setProperty('--accent-highlight-rgb', theme.highlightRgb);
+        root.style.setProperty('--accent-deep', theme.deep);
+        root.style.setProperty('--accent-deep-rgb', theme.deepRgb);
+        root.style.setProperty('--card-opacity', String(ARCANO_CONFIG.opacity));
+        root.style.setProperty('--card-blur', `${ARCANO_CONFIG.blur}px`);
+        root.style.setProperty('--foveal-vignette', String(ARCANO_CONFIG.fovealVignette));
+        syncPortalColors();
+
+        const setText = (id, val, fallback) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = val !== undefined && val !== '' ? val : fallback;
+        };
+
+        // Estación 01 & Portal
+        setText('brand-reset', ARCANO_CONFIG.brandName, 'MARCA');
+        setText('portal-kicker-text', ARCANO_CONFIG.brandName, 'MARCA');
+        setText('portal-headline-text', ARCANO_CONFIG.portalHeadline, 'PLANTILLA BASE · PORTAL 3D');
+        setText('hero-kicker-text', ARCANO_CONFIG.heroKicker, '01 · EJE Z — INICIO DE PASARELA');
+        setText('hero-title-text', ARCANO_CONFIG.heroTitle, 'PROYECTO');
+        setText('hero-subtitle-text', ARCANO_CONFIG.heroSubtitle, 'Subtítulo o propuesta de valor principal');
+
+        // Estación 02 + Imagen o Video MP4/WebM opcional
+        setText('s2-tag-left', ARCANO_CONFIG.s2TagLeft, '02 · CAPA DE PROFUNDIDAD');
+        setText('s2-tag-right', ARCANO_CONFIG.s2TagRight, 'SECCIÓN A');
+        setText('s2-title-text', ARCANO_CONFIG.s2Title, 'Bloque Narrativo o Concepto Clave');
+        setText('s2-body-text', ARCANO_CONFIG.s2Body, '');
+        setText('s2-m1-val', ARCANO_CONFIG.s2M1Val, '100%');
+        setText('s2-m1-label', ARCANO_CONFIG.s2M1Label, 'Métrica 01');
+        setText('s2-m2-val', ARCANO_CONFIG.s2M2Val, '60 FPS');
+        setText('s2-m2-label', ARCANO_CONFIG.s2M2Label, 'Métrica 02');
+        setText('s2-m3-val', ARCANO_CONFIG.s2M3Val, 'Z-Depth');
+        setText('s2-m3-label', ARCANO_CONFIG.s2M3Label, 'Eje Activo');
+
+        const mediaWrap = document.getElementById('s2-media-wrap');
+        const mediaImg = document.getElementById('s2-media-img');
+        const mediaVideo = document.getElementById('s2-media-video');
+        const layoutGrid = document.getElementById('s2-layout-grid');
+        const mediaUrl = (ARCANO_CONFIG.s2ImageUrl || '').trim();
+        if (mediaWrap && mediaImg && mediaVideo && layoutGrid) {
+          if (mediaUrl) {
+            const isVideo = /\.(mp4|webm|ogg)(\?.*)?$/i.test(mediaUrl);
+            if (isVideo) {
+              mediaImg.classList.add('hidden');
+              mediaVideo.classList.remove('hidden');
+              if (mediaVideo.getAttribute('src') !== mediaUrl) {
+                mediaVideo.setAttribute('src', mediaUrl);
+              }
+            } else {
+              mediaVideo.classList.add('hidden');
+              mediaVideo.removeAttribute('src');
+              mediaImg.classList.remove('hidden');
+              if (mediaImg.getAttribute('src') !== mediaUrl) {
+                mediaImg.setAttribute('src', mediaUrl);
+              }
+            }
+            mediaWrap.classList.remove('hidden');
+            layoutGrid.classList.add('sm:grid-cols-2');
+          } else {
+            mediaWrap.classList.add('hidden');
+            mediaVideo.removeAttribute('src');
+            layoutGrid.classList.remove('sm:grid-cols-2');
+          }
+        }
+
+        // Estación 03
+        setText('s3-title-text', ARCANO_CONFIG.s3Title, 'Estructura Modular Reutilizable');
+        setText('s3-c1-title', ARCANO_CONFIG.s3Col1Title, '01 · Contenido');
+        setText('s3-c1-body', ARCANO_CONFIG.s3Col1Body, '');
+        setText('s3-c2-title', ARCANO_CONFIG.s3Col2Title, '02 · Calibración');
+        setText('s3-c2-body', ARCANO_CONFIG.s3Col2Body, '');
+
+        // Estación 04 & CTA
+        setText('s4-title-text', ARCANO_CONFIG.s4Title, 'Listo para tu siguiente proyecto.');
+        setText('s4-body-text', ARCANO_CONFIG.s4Body, '');
+        setText('s4-cta-label', ARCANO_CONFIG.s4CtaLabel, '✦ Explorar Producto');
+        const ctaLink = document.getElementById('btn-s4-cta');
+        if (ctaLink) {
+          const href = (ARCANO_CONFIG.s4CtaUrl || '#inicio').trim();
+          ctaLink.setAttribute('href', href);
+          if (href.startsWith('http')) {
+            ctaLink.setAttribute('target', '_blank');
+            ctaLink.setAttribute('rel', 'noopener noreferrer');
+          } else {
+            ctaLink.removeAttribute('target');
+          }
+        }
+
+        syncSeoMetaTags();
+      }
+
+      // =======================================================================
+      // 5. NODOS 3D DEL ESCENARIO EN EJE Z (CON ESTACIONES DINÁMICAS)
+      // =======================================================================
+      const spatialNodes = Array.from(document.querySelectorAll('.spatial-node')).map((el, idx) => {
+        const stationIndex = parseInt(el.dataset.stationIndex || '0', 10);
+        return {
+          el,
+          stationIndex,
+          enabled: true,
+          z: -stationIndex * ARCANO_CONFIG.spacingZ,
+          seed: idx * 1.37,
+          frontEls: Array.from(el.querySelectorAll('.parallax-front')),
+          backEls: Array.from(el.querySelectorAll('.parallax-back')),
+          lampEl: el.querySelector('.station-lamp-glow'),
+        };
+      });
+
+      function updateStationPositions() {
+        const enabledMap = {
+          0: true,
+          1: ARCANO_CONFIG.station2Enabled !== false,
+          2: ARCANO_CONFIG.station3Enabled !== false,
+          3: ARCANO_CONFIG.station4Enabled !== false,
+        };
+
+        const rankMap = {};
+        let currentRank = 0;
+        [0, 1, 2, 3].forEach((origIdx) => {
+          if (enabledMap[origIdx]) {
+            rankMap[origIdx] = currentRank++;
+          } else {
+            rankMap[origIdx] = -1;
+          }
+        });
+
+        for (let i = 0; i < spatialNodes.length; i++) {
+          const node = spatialNodes[i];
+          const r = rankMap[node.stationIndex];
+          node.enabled = r >= 0;
+          if (node.enabled) {
+            node.z = -r * ARCANO_CONFIG.spacingZ;
+          } else {
+            node.el.style.visibility = 'hidden';
+            node.el.style.opacity = '0';
+            node.el.style.pointerEvents = 'none';
+          }
+        }
+
+        let visibleRailCount = 0;
+        railBtns.forEach((btn, idx) => {
+          const isOn = enabledMap[idx];
+          btn.style.display = isOn ? 'flex' : 'none';
+          if (isOn) {
+            btn.dataset.activeRank = String(visibleRailCount);
+            const labelSpan = btn.querySelector('span:first-child');
+            if (labelSpan) labelSpan.textContent = String(visibleRailCount + 1).padStart(2, '0');
+            visibleRailCount++;
+          }
+        });
+
+        const scrollDriver = document.getElementById('scroll-driver');
+        if (scrollDriver) {
+          scrollDriver.style.height = `${Math.max(180, visibleRailCount * 135)}vh`;
+        }
+        maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+      }
+
+      // =======================================================================
+      // 6. GENERACIÓN DE PARTÍCULAS (40% SUCCIÓN EN ESPIRAL + ESTRELLAS DIRECTAS)
+      // =======================================================================
+      function rebuildParticles() {
+        ringParticles.length = 0;
+        const ringCount = Math.round(ARCANO_CONFIG.ringParticles);
+        for (let i = 0; i < ringCount; i++) {
+          const isInward = (i % 5 === 0 || i % 5 === 2);
+          ringParticles.push({
+            angle: Math.random() * Math.PI * 2,
+            speed: (Math.random() * 0.012 + 0.005) * (isInward ? 1.35 : 1),
+            radialBand: (Math.random() - 0.5) * 28,
+            inwardT: Math.random(),
+            isInward,
+            size: Math.random() * 2.1 + 0.65,
+            hueShift: Math.random(),
+            wobbleSeed: Math.random() * Math.PI * 2,
+          });
+        }
+
+        ambientStars.length = 0;
+        const starCount = Math.round(ARCANO_CONFIG.starParticles);
+        for (let i = 0; i < starCount; i++) {
+          ambientStars.push({
+            x: (Math.random() - 0.5) * 2.2,
+            y: (Math.random() - 0.5) * 2.2,
+            z: Math.random() * 900 + 80,
+            prevZ: 980,
+            size: Math.random() * 1.4 + 0.4,
+            alpha: Math.random() * 0.45 + 0.12,
+          });
+        }
+      }
+
+      function resizeCanvases() {
+        vw = window.innerWidth;
+        vh = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+
+        [portalCanvas, stageParticlesCanvas].forEach((canvas) => {
+          canvas.width = Math.floor(vw * dpr);
+          canvas.height = Math.floor(vh * dpr);
+          canvas.style.width = `${vw}px`;
+          canvas.style.height = `${vh}px`;
+        });
+        pCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function drawAmbientStars(ctx, cx, cy, speedZ, streakStrength, alphaBoost, dt) {
+        const focal = 420;
+        const sizeMult = ARCANO_CONFIG.particleSize;
+
+        for (let i = 0; i < ambientStars.length; i++) {
+          const s = ambientStars[i];
+          s.prevZ = s.z;
+          s.z -= speedZ * dt;
+
+          if (s.z <= 10) {
+            s.x = (Math.random() - 0.5) * 2.2;
+            s.y = (Math.random() - 0.5) * 2.2;
+            s.z = 950;
+            s.prevZ = 950;
+          } else if (s.z > 960) {
+            s.x = (Math.random() - 0.5) * 2.2;
+            s.y = (Math.random() - 0.5) * 2.2;
+            s.z = 16;
+            s.prevZ = 16;
+          }
+
+          const px = cx + (s.x * focal * vw * 0.45) / s.z;
+          const py = cy + (s.y * focal * vh * 0.45) / s.z;
+          const ox = cx + (s.x * focal * vw * 0.45) / s.prevZ;
+          const oy = cy + (s.y * focal * vh * 0.45) / s.prevZ;
+
+          const depthAlpha = clamp(1 - s.z / 950, 0, 1) * s.alpha * alphaBoost;
+
+          if (streakStrength > 0.08) {
+            ctx.strokeStyle = `rgba(${portalColorRgb.pSpark}, ${Math.min(0.88, depthAlpha)})`;
+            ctx.lineWidth = s.size * sizeMult * (1 + streakStrength * 1.15);
+            ctx.beginPath();
+            ctx.moveTo(ox, oy);
+            ctx.lineTo(px, py);
+            ctx.stroke();
+          } else {
+            ctx.fillStyle = `rgba(${portalColorRgb.pPrimary}, ${Math.min(0.85, depthAlpha)})`;
+            ctx.beginPath();
+            ctx.arc(px, py, s.size * sizeMult, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+
+      // =======================================================================
+      // 7. RENDERIZADO DEL PORTAL (CENTRO OSCURO #020203 + DOBLE ANILLO)
+      // =======================================================================
+      function renderPortal(now, dt) {
+        if (!state.portalActive) return;
+
+        const tSec = now * 0.001;
+        const reduced = reducedMotionQuery.matches;
+
+        if (state.diving) {
+          const effectiveDiveMs = reduced ? Math.min(ARCANO_CONFIG.diveDuration, 650) : ARCANO_CONFIG.diveDuration;
+          const elapsed = now - state.diveStart;
+          state.diveProgress = clamp(elapsed / effectiveDiveMs, 0, 1);
+
+          if (state.diveProgress >= 0.48 && document.body.classList.contains('in-void')) {
+            document.body.classList.remove('in-void');
+            state.settleStart = now;
+            window.scrollTo({ top: 0, behavior: 'instant' });
+            resizeCanvases();
+          }
+
+          if (state.diveProgress >= 1) {
+            state.diving = false;
+            state.portalActive = false;
+            state.entryZOffset = 0;
+            portalVoidEl.classList.add('is-hidden');
+            portalVoidEl.classList.remove('is-diving');
+            return;
+          }
+        }
+
+        const distToCenter = Math.hypot(state.rawMouseX - vw * 0.5, state.rawMouseY - vh * 0.5);
+        const targetProx = clamp(1 - distToCenter / Math.max(1, ARCANO_CONFIG.proximity), 0, 1);
+        state.proximityEnergy += (targetProx - state.proximityEnergy) * (1 - Math.pow(0.92, dt));
+
+        const targetHover = state.hovering || state.diving ? 1 : 0;
+        state.hoverEnergy += (targetHover - state.hoverEnergy) * (1 - Math.pow(0.92, dt));
+
+        const magnetFactor = reduced ? 0 : ARCANO_CONFIG.magnet;
+        const cx = vw * 0.5 + state.mouseX * -magnetFactor;
+        const cy = vh * 0.5 + state.mouseY * -(magnetFactor * 0.72);
+        triggerBtn.style.transform = `translate(calc(-50% + ${(state.mouseX * -magnetFactor).toFixed(1)}px), calc(-50% + ${(state.mouseY * -(magnetFactor * 0.72)).toFixed(1)}px))`;
+
+        const breathWave = reduced ? 0 : Math.sin((tSec / 3.2) * Math.PI * 2) * ARCANO_CONFIG.breath;
+        const mobileInvite = (!reduced && ARCANO_CONFIG.invitePulse && vw <= 860)
+          ? Math.max(0, Math.sin((tSec / 2.8) * Math.PI * 2)) * 0.03
+          : 0;
+
+        const baseR = clamp(Math.min(vw, vh) * 0.185, 102, 168) * ARCANO_CONFIG.portalScale * (1 + breathWave + mobileInvite);
+        const diveEase = state.diving ? easeInOutQuart(state.diveProgress) : 0;
+        const maxExpandR = Math.hypot(vw, vh) * 0.92;
+        const portalR = baseR * (1 - state.hoverEnergy * 0.05) + diveEase * maxExpandR;
+
+        pCtx.fillStyle = state.diving ? 'rgba(2, 2, 3, 0.28)' : 'rgba(2, 2, 3, 0.42)';
+        pCtx.fillRect(0, 0, vw, vh);
+
+        // 1. Estrellas del vacío (directas hacia el espectador, normalizadas con dt)
+        const starSpeed = (state.diving ? (12 + diveEase * 72) : (0.45 + state.hoverEnergy * 1.4 + state.proximityEnergy * 0.6)) * ARCANO_CONFIG.particleSpeed;
+        const streakAmount = state.diving && diveEase > 0.08 ? 1 : 0;
+        drawAmbientStars(pCtx, cx, cy, starSpeed, streakAmount, 1 + diveEase * 1.4, dt);
+
+        // 2. Núcleo abisal oscuro (#020203)
+        const glowMult = ARCANO_CONFIG.glow;
+        const abyssGrad = pCtx.createRadialGradient(cx, cy, portalR * 0.15, cx, cy, portalR * 1.28);
+        abyssGrad.addColorStop(0, `rgba(2, 2, 3, ${0.95 * (1 - diveEase * 0.85)})`);
+        abyssGrad.addColorStop(0.76, `rgba(2, 2, 3, ${(0.92 - ARCANO_CONFIG.preview * 0.5) * (1 - diveEase * 0.7)})`);
+        abyssGrad.addColorStop(0.92, `rgba(${portalColorRgb.halo}, ${(0.22 + state.hoverEnergy * 0.22) * glowMult * (1 - diveEase * 0.6)})`);
+        abyssGrad.addColorStop(1, 'rgba(2, 2, 3, 0)');
+        pCtx.fillStyle = abyssGrad;
+        pCtx.beginPath();
+        pCtx.arc(cx, cy, portalR * 1.28, 0, Math.PI * 2);
+        pCtx.fill();
+
+        // 3. Doble anillo: exterior punteado inverso (1.18x) + aro principal
+        state.outerRingAngle -= 0.012 * ARCANO_CONFIG.particleSpeed * dt;
+        pCtx.save();
+        pCtx.translate(cx, cy);
+        pCtx.rotate(state.outerRingAngle);
+        pCtx.strokeStyle = `rgba(${portalColorRgb.halo}, ${0.10 * glowMult * (1 - diveEase * 0.85)})`;
+        pCtx.lineWidth = 1;
+        pCtx.setLineDash([4, 10]);
+        pCtx.beginPath();
+        pCtx.arc(0, 0, portalR * 1.18, 0, Math.PI * 2);
+        pCtx.stroke();
+        pCtx.restore();
+
+        pCtx.save();
+        pCtx.strokeStyle = `rgba(${portalColorRgb.halo}, ${(0.28 + state.hoverEnergy * 0.42) * glowMult * (1 - diveEase * 0.8)})`;
+        pCtx.lineWidth = 1.2 + state.hoverEnergy * 0.9;
+        pCtx.shadowColor = `rgba(${portalColorRgb.halo}, ${0.75 * glowMult})`;
+        pCtx.shadowBlur = (18 + state.hoverEnergy * 16) * glowMult;
+        pCtx.beginPath();
+        pCtx.arc(cx, cy, portalR, 0, Math.PI * 2);
+        pCtx.stroke();
+        pCtx.restore();
+
+        // 4. Partículas del anillo (60% órbita / 40% succión en espiral, normalizadas con dt)
+        const speedBoost = (1 + state.hoverEnergy * 1.8 + diveEase * 4.5 + state.proximityEnergy * 1.1) * ARCANO_CONFIG.particleSpeed;
+        const sizeMult = ARCANO_CONFIG.particleSize;
+
+        pCtx.save();
+        pCtx.globalCompositeOperation = 'lighter';
+
+        for (let i = 0; i < ringParticles.length; i++) {
+          const p = ringParticles[i];
+          p.angle += p.speed * speedBoost * dt;
+
+          let r = portalR + p.radialBand + Math.sin(tSec * 1.8 + p.wobbleSeed) * 6;
+          let alpha = 0.78;
+
+          if (p.isInward) {
+            p.inwardT += (0.0045 + state.hoverEnergy * 0.009 + state.proximityEnergy * 0.004) * (1 + diveEase * 2) * ARCANO_CONFIG.particleSpeed * dt;
+            if (p.inwardT >= 1) {
+              p.inwardT = 0;
+              p.angle = Math.random() * Math.PI * 2;
+            }
+            const pull = Math.pow(p.inwardT, 1.45);
+            r = portalR * (1.06 - pull * 0.92);
+            alpha = Math.sin(p.inwardT * Math.PI) * 0.85;
+          } else {
+            alpha = (0.45 + 0.45 * Math.sin(tSec * 2.5 + p.wobbleSeed)) * (1 - diveEase * 0.75);
+          }
+
+          const px = cx + Math.cos(p.angle) * r;
+          const py = cy + Math.sin(p.angle) * r;
+
+          const trailAngle = p.angle - p.speed * speedBoost * (state.diving ? 4.5 : 2.6);
+          const tx = cx + Math.cos(trailAngle) * (r + (p.isInward ? 5 : 0));
+          const ty = cy + Math.sin(trailAngle) * (r + (p.isInward ? 5 : 0));
+
+          const color = p.hueShift > 0.75
+            ? `rgba(${portalColorRgb.pSpark}, ${alpha})`
+            : p.hueShift > 0.20
+              ? `rgba(${portalColorRgb.pPrimary}, ${alpha})`
+              : `rgba(${portalColorRgb.pAccent}, ${alpha * 0.85})`;
+
+          pCtx.strokeStyle = color;
+          pCtx.lineWidth = p.size * sizeMult * (1 + diveEase * 0.7);
+          pCtx.beginPath();
+          pCtx.moveTo(tx, ty);
+          pCtx.lineTo(px, py);
+          pCtx.stroke();
+
+          pCtx.fillStyle = color;
+          pCtx.beginPath();
+          pCtx.arc(px, py, p.size * 0.85 * sizeMult, 0, Math.PI * 2);
+          pCtx.fill();
+        }
+
+        pCtx.restore();
+
+        if (state.diving) {
+          const fadeOut = state.diveProgress > 0.62 ? 1 - (state.diveProgress - 0.62) / 0.38 : 1;
+          portalVoidEl.style.opacity = clamp(fadeOut, 0, 1).toFixed(3);
+          state.entryZOffset = (1 - easeInOutQuart(clamp((state.diveProgress - 0.45) / 0.55, 0, 1))) * -520;
+        }
+      }
+
+      function enterPortal() {
+        if (state.diving || !state.portalActive) return;
+        state.diving = true;
+        state.diveStart = performance.now();
+        state.diveProgress = 0;
+        state.entryZOffset = -520;
+        state.scrollAccumulator = 0;
+        portalVoidEl.classList.add('is-diving');
+        trackAnalyticsEvent('portal_enter', { brand: ARCANO_CONFIG.brandName });
+      }
+
+      function returnToPortal() {
+        if (state.diving) return;
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        state.smoothT = 0;
+        state.prevSmoothT = 0;
+        state.entryZOffset = 0;
+        state.diving = false;
+        state.diveProgress = 0;
+        state.portalActive = true;
+        state.scrollAccumulator = 0;
+        document.body.classList.add('in-void');
+        portalVoidEl.style.opacity = '1';
+        portalVoidEl.classList.remove('is-hidden', 'is-diving');
+      }
+
+      function scrollToStation(rankIndex) {
+        const count = getActiveStationCount();
+        const idx = clamp(rankIndex, 0, count - 1);
+        const targetY = (idx / Math.max(1, count - 1)) * maxScroll;
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
+      }
+
+      function bypassPortalImmediate() {
+        state.diving = false;
+        state.portalActive = false;
+        state.entryZOffset = 0;
+        document.body.classList.remove('in-void');
+        portalVoidEl.classList.add('is-hidden');
+        portalVoidEl.classList.remove('is-diving');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        resizeCanvases();
+      }
+
+      // =======================================================================
+      // 8. BUCLE UNIFICADO INDEPENDIENTE DE HZ (DELTA-TIME 60/120/240 FPS)
+      // =======================================================================
+      function renderLoop(now) {
+        requestAnimationFrame(renderLoop);
+
+        // Normalización Delta-Time: dt = 1.0 a 60Hz, 0.5 a 120Hz, tope 2.5 ante saltos
+        const dt = clamp((now - lastFrameTime) / 16.6667, 0.1, 2.5);
+        lastFrameTime = now;
+
+        const tSec = now * 0.001;
+        const reduced = reducedMotionQuery.matches;
+        const mouseLerp = 1 - Math.pow(0.935, dt);
+        state.mouseX += (state.mouseTx - state.mouseX) * mouseLerp;
+        state.mouseY += (state.mouseTy - state.mouseY) * mouseLerp;
+
+        if (state.portalActive) {
+          renderPortal(now, dt);
+        }
+
+        if (!document.body.classList.contains('in-void')) {
+          const activeCount = getActiveStationCount();
+          const scrollY = window.scrollY || window.pageYOffset || 0;
+          const rawT = clamp(scrollY / maxScroll, 0, 1);
+          const targetT = applyDwellCurve(rawT, activeCount, ARCANO_CONFIG.dwell);
+
+          const settleElapsed = (now - state.settleStart) / 1000;
+          const settleFactor = ARCANO_CONFIG.settle > 0.05
+            ? clamp(settleElapsed / ARCANO_CONFIG.settle, 0.25, 1)
+            : 1;
+
+          const smoothAlpha = 1 - Math.pow(1 - (ARCANO_CONFIG.smooth * settleFactor), dt);
+          state.prevSmoothT = state.smoothT;
+          state.smoothT += (targetT - state.smoothT) * smoothAlpha;
+          const velocityT = (state.smoothT - state.prevSmoothT) / dt;
+          const absVel = Math.abs(velocityT);
+
+          const spacing = ARCANO_CONFIG.spacingZ;
+          const totalDepthZ = Math.max(1, (activeCount - 1) * spacing);
+          const surgeOffset = reduced ? 0 : Math.sin(tSec * 1.15) * ARCANO_CONFIG.cameraSurge;
+          const camZ = (-state.smoothT * totalDepthZ) + state.entryZOffset + surgeOffset;
+
+          const motionScale = reduced ? 0.2 : 1;
+          const leanAngle = clamp(-velocityT * 180 * ARCANO_CONFIG.lean * motionScale, -ARCANO_CONFIG.lean * 2.2, ARCANO_CONFIG.lean * 2.2);
+          const tiltY = state.mouseX * ARCANO_CONFIG.tilt * motionScale;
+          const tiltX = -state.mouseY * ARCANO_CONFIG.tilt * motionScale + leanAngle;
+          const shiftX = -state.mouseX * ARCANO_CONFIG.shift * motionScale;
+          const shiftY = -state.mouseY * ARCANO_CONFIG.shift * motionScale;
+          const rollAngle = ((state.mouseX * ARCANO_CONFIG.cameraRoll) + (velocityT * 140 * ARCANO_CONFIG.cameraRoll)) * motionScale;
+          const worldScale = clamp(vw / 1140, 0.52, 1.0);
+
+          cameraRigEl.style.transform =
+            `translate3d(${shiftX.toFixed(2)}px, ${shiftY.toFixed(2)}px, 0px) ` +
+            `scale3d(${worldScale.toFixed(4)}, ${worldScale.toFixed(4)}, ${worldScale.toFixed(4)}) ` +
+            `rotateZ(${rollAngle.toFixed(3)}deg) ` +
+            `rotateX(${tiltX.toFixed(3)}deg) ` +
+            `rotateY(${tiltY.toFixed(3)}deg)`;
+
+          worldEl.style.transform = `translate3d(0px, 0px, ${(-camZ).toFixed(2)}px)`;
+
+          if (fovealVignetteEl) {
+            const dynamicVig = clamp(ARCANO_CONFIG.fovealVignette + absVel * 32, 0, 0.92);
+            fovealVignetteEl.style.opacity = (dynamicVig / Math.max(0.01, ARCANO_CONFIG.fovealVignette || 0.45)).toFixed(3);
+          }
+
+          sCtx.clearRect(0, 0, vw, vh);
+          const stageCx = vw * 0.5 + state.mouseX * -14;
+          const stageCy = vh * 0.5 + state.mouseY * -10;
+          const stageStarSpeed = (0.55 + velocityT * 1900) * ARCANO_CONFIG.particleSpeed;
+          const stageStreak = clamp(absVel * 75, 0, 0.85);
+          drawAmbientStars(sCtx, stageCx, stageCy, stageStarSpeed, stageStreak, 0.95, dt);
+
+          const fadeStart = spacing * 0.52;
+          const fadeSpan = spacing * 0.46;
+          const lampPulse = 0.72 + 0.22 * Math.sin((tSec / Math.max(0.3, ARCANO_CONFIG.lightBreath)) * Math.PI * 2)
+            + (Math.sin(tSec * 23.0) * 0.5 * ARCANO_CONFIG.lightFlicker);
+
+          const chromaOffset = clamp(absVel * 650 * ARCANO_CONFIG.chromaticAberration * motionScale, 0, 8);
+
+          for (let i = 0; i < spatialNodes.length; i++) {
+            const node = spatialNodes[i];
+            if (!node.enabled) continue;
+            const relZ = node.z - camZ;
+
+            if (relZ > 880 || relZ < -(fadeStart + fadeSpan)) {
+              node.el.style.visibility = 'hidden';
+              node.el.style.opacity = '0';
+              node.el.style.pointerEvents = 'none';
+              continue;
+            }
+
+            node.el.style.visibility = 'visible';
+
+            const floatY = reduced ? 0 : Math.sin(tSec * 1.4 * ARCANO_CONFIG.floatSpeed + node.seed) * ARCANO_CONFIG.floatAmp;
+            const focusFactor = clamp(1 - Math.abs(relZ) / (spacing * 0.55), 0, 1);
+            const cardScale = 1 + (ARCANO_CONFIG.focusScale - 1) * focusFactor;
+
+            const stereoWeight = (focusFactor - 0.35) * (ARCANO_CONFIG.stereoSeparation - 1) * 18 * motionScale;
+            const stereoX = -state.mouseX * stereoWeight;
+            const stereoY = -state.mouseY * (stereoWeight * 0.75);
+
+            const blurPx = relZ < 0 ? (1 - focusFactor) * ARCANO_CONFIG.depthBlur : 0;
+            node.el.style.filter = blurPx > 0.15 ? `blur(${blurPx.toFixed(2)}px)` : 'none';
+
+            node.el.style.transform =
+              `translate3d(-50%, -50%, 0px) ` +
+              `translate3d(${stereoX.toFixed(2)}px, ${(floatY + stereoY).toFixed(2)}px, ${node.z}px) ` +
+              `scale(${cardScale.toFixed(4)})`;
+
+            const pFrontX = -state.mouseX * ARCANO_CONFIG.parallaxFront * motionScale;
+            const pFrontY = -state.mouseY * (ARCANO_CONFIG.parallaxFront * 0.7) * motionScale;
+            const pBackX = -state.mouseX * ARCANO_CONFIG.parallaxBack * motionScale;
+            const pBackY = -state.mouseY * (ARCANO_CONFIG.parallaxBack * 0.7) * motionScale;
+
+            for (let f = 0; f < node.frontEls.length; f++) {
+              const fe = node.frontEls[f];
+              fe.style.transform = `translate3d(${pFrontX.toFixed(2)}px, ${pFrontY.toFixed(2)}px, 0px)`;
+              if (chromaOffset > 0.35) {
+                fe.style.textShadow = `${chromaOffset.toFixed(2)}px 0 rgba(255, 70, 95, 0.35), ${(-chromaOffset).toFixed(2)}px 0 rgba(80, 210, 255, 0.35)`;
+              } else if (fe.style.textShadow) {
+                fe.style.textShadow = 'none';
+              }
+            }
+            for (let b = 0; b < node.backEls.length; b++) {
+              node.backEls[b].style.transform = `translate3d(${pBackX.toFixed(2)}px, ${pBackY.toFixed(2)}px, 0px)`;
+            }
+            if (node.lampEl) {
+              node.lampEl.style.opacity = clamp(lampPulse, 0.25, 1).toFixed(3);
+            }
+
+            let alpha = 1;
+            if (relZ > 560) {
+              alpha = clamp(1 - (relZ - 560) / 320, 0, 1);
+            } else if (relZ < -fadeStart) {
+              const depthRatio = clamp((-relZ - fadeStart) / fadeSpan, 0, 1);
+              alpha = (1 - depthRatio) * (1 - (1 - ARCANO_CONFIG.dim) * depthRatio);
+            }
+
+            node.el.style.opacity = alpha.toFixed(3);
+            node.el.style.pointerEvents = (relZ <= 240 && alpha > 0.35 && node.stationIndex > 0) ? 'auto' : 'none';
+          }
+
+          const currentStation = clamp(Math.round(state.smoothT * (activeCount - 1)), 0, activeCount - 1);
+          if (currentStation !== state.activeStation) {
+            state.activeStation = currentStation;
+            railBtns.forEach((btn) => {
+              if (btn.style.display === 'none') return;
+              btn.classList.toggle('is-active', Number(btn.dataset.activeRank) === currentStation);
+            });
+          }
+
+          const zStr = String(Math.abs(Math.round(camZ))).padStart(4, '0');
+          if (hudZVal.textContent !== zStr) hudZVal.textContent = zStr;
+        }
+      }
+
+      // =======================================================================
+      // 9. PANEL DE CALIBRACIÓN EN VIVO (CON ETIQUETAS BILINGÜES ES / EN)
+      // =======================================================================
+      const SLIDER_DEFS = [
+        {
+          group: 'Portal / Partículas (7) · Portal & Particles',
+          key: 'ringParticles',
+          label: 'ringParticles',
+          descEs: 'Cantidad de partículas en el anillo y vórtice del portal.',
+          descEn: 'Number of particles forming the ring and suction vortex.',
+          min: 120, max: 460, step: 10, rebuild: true,
+        },
+        {
+          key: 'starParticles',
+          label: 'starParticles',
+          descEs: 'Estrellas de profundidad que viajan hacia el espectador.',
+          descEn: 'Background depth stars streaming straight toward the viewer.',
+          min: 40, max: 250, step: 10, rebuild: true,
+        },
+        {
+          key: 'particleSize',
+          label: 'particleSize (x)',
+          descEs: 'Grosor de cada chispa y su estela de movimiento.',
+          descEn: 'Thickness of each particle spark and its motion trail.',
+          min: 0.5, max: 1.6, step: 0.05,
+        },
+        {
+          key: 'particleSpeed',
+          label: 'particleSpeed (x)',
+          descEs: 'Velocidad orbital del anillo y de avance de estrellas.',
+          descEn: 'Orbital speed of the ring and forward star velocity.',
+          min: 0.4, max: 2.0, step: 0.05,
+        },
+        {
+          key: 'portalScale',
+          label: 'portalScale (x)',
+          descEs: 'Diámetro relativo del círculo del portal en pantalla.',
+          descEn: 'Relative diameter of the portal circle on screen.',
+          min: 0.7, max: 1.4, step: 0.05,
+        },
+        {
+          key: 'glow',
+          label: 'glow (x)',
+          descEs: 'Intensidad del halo luminoso alrededor del aro.',
+          descEn: 'Luminous halo intensity around the portal ring.',
+          min: 0.4, max: 1.6, step: 0.05,
+        },
+        {
+          key: 'diveDuration',
+          label: 'diveDuration (ms)',
+          descEs: 'Duración en milisegundos del túnel al atravesar el portal.',
+          descEn: 'Duration in milliseconds of the dive tunnel transition.',
+          min: 800, max: 4500, step: 50,
+        },
+        {
+          group: 'Entrada (5) · Portal Entry & Proximity',
+          key: 'breath',
+          label: 'breath',
+          descEs: 'Amplitud de respiración rítmica del portal cada 3.2s.',
+          descEn: 'Rhythmic breathing pulse amplitude every 3.2s.',
+          min: 0, max: 0.14, step: 0.005,
+        },
+        {
+          key: 'magnet',
+          label: 'magnet (px)',
+          descEs: 'Atracción magnética del portal hacia la posición del cursor.',
+          descEn: 'Magnetic attraction pull of the portal toward cursor.',
+          min: 0, max: 50, step: 2,
+        },
+        {
+          key: 'preview',
+          label: 'preview',
+          descEs: 'Transparencia sutil del núcleo oscuro antes de entrar.',
+          descEn: 'Subtle transparency of the dark core before entry.',
+          min: 0, max: 0.35, step: 0.02,
+        },
+        {
+          key: 'proximity',
+          label: 'proximity (px)',
+          descEs: 'Radio en píxeles donde el vórtice siente tu acercamiento.',
+          descEn: 'Pixel radius where the vortex reacts to cursor approach.',
+          min: 100, max: 550, step: 20,
+        },
+        {
+          key: 'invitePulse',
+          label: 'invitePulse (móvil)',
+          descEs: 'Pulso de invitación automático en pantallas móviles.',
+          descEn: 'Automatic invitation pulse on mobile viewports.',
+          type: 'bool',
+        },
+        {
+          group: 'Tarjeta / Profundidad (7) · Cards & Z-Depth',
+          key: 'opacity',
+          label: 'opacity',
+          descEs: 'Opacidad del cristal oscuro de cada tarjeta.',
+          descEn: 'Dark glass opacity of each station card.',
+          min: 0.25, max: 0.95, step: 0.02, style: true,
+        },
+        {
+          key: 'blur',
+          label: 'blur (px)',
+          descEs: 'Desenfoque de fondo (backdrop-blur) dentro de la tarjeta.',
+          descEn: 'Backdrop glass blur behind each station card.',
+          min: 0, max: 22, step: 1, style: true,
+        },
+        {
+          key: 'spacingZ',
+          label: 'spacingZ (px)',
+          descEs: 'Distancia en píxeles en Eje Z entre una estación y la siguiente.',
+          descEn: 'Z-axis pixel distance separating consecutive stations.',
+          min: 750, max: 1800, step: 50, positions: true,
+        },
+        {
+          key: 'focusScale',
+          label: 'focusScale (x)',
+          descEs: 'Escala extra cuando la tarjeta pasa frente a tu foco.',
+          descEn: 'Subtle scale boost when the card reaches focus.',
+          min: 1.0, max: 1.12, step: 0.01,
+        },
+        {
+          key: 'dim',
+          label: 'dim',
+          descEs: 'Atenuación luminosa de las estaciones lejanas.',
+          descEn: 'Brightness dimming of distant background stations.',
+          min: 0.4, max: 1.0, step: 0.02,
+        },
+        {
+          key: 'floatAmp',
+          label: 'floatAmp (px)',
+          descEs: 'Amplitud de flotación vertical en ingravidez.',
+          descEn: 'Vertical zero-gravity floating amplitude.',
+          min: 0, max: 18, step: 1,
+        },
+        {
+          key: 'floatSpeed',
+          label: 'floatSpeed (x)',
+          descEs: 'Frecuencia de flotación de las tarjetas.',
+          descEn: 'Floating oscillation frequency of the cards.',
+          min: 0.2, max: 2.2, step: 0.1,
+        },
+        {
+          group: 'Cámara / Movimiento (4) · Camera & Inertia',
+          key: 'tilt',
+          label: 'tilt (°)',
+          descEs: 'Inclinación angular 3D al mover el cursor.',
+          descEn: '3D angular tilt response to pointer movement.',
+          min: 0, max: 7, step: 0.25,
+        },
+        {
+          key: 'shift',
+          label: 'shift (px)',
+          descEs: 'Desplazamiento lateral de cámara con el cursor.',
+          descEn: 'Lateral camera shift following pointer movement.',
+          min: 0, max: 45, step: 2,
+        },
+        {
+          key: 'smooth',
+          label: 'smooth',
+          descEs: 'Inercia del scroll (menor = más sedoso, mayor = más directo).',
+          descEn: 'Scroll inertia damping (lower = silkier, higher = snappier).',
+          min: 0.025, max: 0.16, step: 0.005,
+        },
+        {
+          key: 'settle',
+          label: 'settle (s)',
+          descEs: 'Segundos de asentamiento suave al salir del túnel.',
+          descEn: 'Seconds for camera inertia to settle after tunnel exit.',
+          min: 0.2, max: 2.2, step: 0.1,
+        },
+        {
+          group: 'Dinámica Lanter M10 (6) · Dwell, Lean & Parallax',
+          key: 'dwell',
+          label: 'dwell',
+          descEs: 'Pausa magnética sobre cada estación al hacer scroll.',
+          descEn: 'Magnetic dwell pause on each station while scrolling.',
+          min: 0, max: 0.65, step: 0.02,
+        },
+        {
+          key: 'lean',
+          label: 'lean (°)',
+          descEs: 'Cabeceo dinámico de cámara según velocidad de scroll.',
+          descEn: 'Dynamic camera pitch lean proportional to scroll speed.',
+          min: 0, max: 6, step: 0.2,
+        },
+        {
+          key: 'lightBreath',
+          label: 'lightBreath (s)',
+          descEs: 'Ciclo de respiración de la luz interior de cada tarjeta.',
+          descEn: 'Breathing cycle of each card’s internal lamp glow.',
+          min: 0.6, max: 4.0, step: 0.2,
+        },
+        {
+          key: 'lightFlicker',
+          label: 'lightFlicker',
+          descEs: 'Micro-parpadeo orgánico de flama en la iluminación.',
+          descEn: 'Organic candle-like micro-flicker in card lighting.',
+          min: 0, max: 0.25, step: 0.01,
+        },
+        {
+          key: 'parallaxFront',
+          label: 'parallaxFront (px)',
+          descEs: 'Desplazamiento del plano frontal (títulos/métricas) con cursor.',
+          descEn: 'Pointer parallax shift of foreground layer (titles/metrics).',
+          min: 0, max: 30, step: 1,
+        },
+        {
+          key: 'parallaxBack',
+          label: 'parallaxBack (px)',
+          descEs: 'Desplazamiento del plano posterior (etiquetas/texto).',
+          descEn: 'Pointer parallax shift of background layer (labels/copy).',
+          min: 0, max: 18, step: 1,
+        },
+        {
+          group: 'Percepción Humana / Óptica (4) · Human Optics',
+          key: 'depthBlur',
+          label: 'depthBlur (px)',
+          descEs: 'Desenfoque gaussiano en estaciones lejanas al fondo.',
+          descEn: 'Gaussian depth-of-field blur on distant background cards.',
+          min: 0, max: 14, step: 0.5,
+        },
+        {
+          key: 'stereoSeparation',
+          label: 'stereoSeparation (x)',
+          descEs: 'Paralaje estereoscópico diferencial según cercanía en Z.',
+          descEn: 'Binocular stereo parallax scaling by Z proximity.',
+          min: 0, max: 2.5, step: 0.05,
+        },
+        {
+          key: 'chromaticAberration',
+          label: 'chromaticAberration',
+          descEs: 'Micro-aberración cromática en bordes al viajar rápido.',
+          descEn: 'Subtle RGB edge aberration during high-speed travel.',
+          min: 0, max: 1.0, step: 0.05,
+        },
+        {
+          key: 'fovealVignette',
+          label: 'fovealVignette',
+          descEs: 'Cierre periférico foveal en los bordes durante el viaje.',
+          descEn: 'Foveal peripheral vignette closure during travel.',
+          min: 0, max: 0.85, step: 0.05, style: true,
+        },
+        {
+          group: 'Dinámica Vestibular / Extrema (2) · Vestibular Stress',
+          key: 'cameraRoll',
+          label: 'cameraRoll (°)',
+          descEs: 'Alabeo lateral (roll en eje Z) al mover cursor o scrollear.',
+          descEn: 'Lateral Z-axis roll tilt on pointer or scroll motion.',
+          min: 0, max: 22, step: 0.5,
+        },
+        {
+          key: 'cameraSurge',
+          label: 'cameraSurge (px)',
+          descEs: 'Vaivén rítmico hacia adelante y atrás en profundidad Z.',
+          descEn: 'Rhythmic forward/backward surge swell along Z-axis.',
+          min: 0, max: 140, step: 5,
+        },
+      ];
+
+      const slidersContainer = document.getElementById('config-sliders-container');
+      const sliderInputs = {};
+      const sliderValueEls = {};
+
+      function syncSlidersUI() {
+        const setVal = (id, v) => {
+          const el = document.getElementById(id);
+          if (el) el.value = v !== undefined && v !== null ? String(v) : '';
+        };
+
+        setVal('meta-font-display', ARCANO_CONFIG.fontDisplay || 'Cormorant Garamond');
+        setVal('meta-font-body', ARCANO_CONFIG.fontBody || 'Inter');
+        setVal('meta-brand', ARCANO_CONFIG.brandName);
+        setVal('meta-hero-title', ARCANO_CONFIG.heroTitle);
+        setVal('meta-portal-title', ARCANO_CONFIG.portalHeadline);
+        setVal('meta-hero-kicker', ARCANO_CONFIG.heroKicker);
+        setVal('meta-hero-subtitle', ARCANO_CONFIG.heroSubtitle);
+        setVal('meta-ga-id', ARCANO_CONFIG.gaMeasurementId);
+
+        setVal('meta-s2-image', ARCANO_CONFIG.s2ImageUrl);
+        setVal('meta-s2-tag-l', ARCANO_CONFIG.s2TagLeft);
+        setVal('meta-s2-tag-r', ARCANO_CONFIG.s2TagRight);
+        setVal('meta-s2-title', ARCANO_CONFIG.s2Title);
+        setVal('meta-s2-body', ARCANO_CONFIG.s2Body);
+        setVal('meta-s2-m1v', ARCANO_CONFIG.s2M1Val);
+        setVal('meta-s2-m1l', ARCANO_CONFIG.s2M1Label);
+        setVal('meta-s2-m2v', ARCANO_CONFIG.s2M2Val);
+        setVal('meta-s2-m2l', ARCANO_CONFIG.s2M2Label);
+        setVal('meta-s2-m3v', ARCANO_CONFIG.s2M3Val);
+        setVal('meta-s2-m3l', ARCANO_CONFIG.s2M3Label);
+
+        setVal('meta-s3-title', ARCANO_CONFIG.s3Title);
+        setVal('meta-s3-c1t', ARCANO_CONFIG.s3Col1Title);
+        setVal('meta-s3-c1b', ARCANO_CONFIG.s3Col1Body);
+        setVal('meta-s3-c2t', ARCANO_CONFIG.s3Col2Title);
+        setVal('meta-s3-c2b', ARCANO_CONFIG.s3Col2Body);
+
+        setVal('meta-s4-title', ARCANO_CONFIG.s4Title);
+        setVal('meta-s4-body', ARCANO_CONFIG.s4Body);
+        setVal('meta-s4-cta-label', ARCANO_CONFIG.s4CtaLabel);
+        setVal('meta-s4-cta-url', ARCANO_CONFIG.s4CtaUrl);
+
+        document.getElementById('meta-skip-portal').checked = Boolean(ARCANO_CONFIG.skipPortal);
+        document.getElementById('meta-s2-enabled').checked = ARCANO_CONFIG.station2Enabled !== false;
+        document.getElementById('meta-s3-enabled').checked = ARCANO_CONFIG.station3Enabled !== false;
+        document.getElementById('meta-s4-enabled').checked = ARCANO_CONFIG.station4Enabled !== false;
+        document.getElementById('meta-clean-export').checked = Boolean(ARCANO_CONFIG.hideCalibratorOnExport);
+
+        document.getElementById('color-halo').value = ARCANO_CONFIG.haloColor;
+        document.getElementById('color-p-primary').value = ARCANO_CONFIG.particlePrimaryColor;
+        document.getElementById('color-p-spark').value = ARCANO_CONFIG.particleSparkColor;
+        document.getElementById('color-p-accent').value = ARCANO_CONFIG.particleAccentColor;
+
+        document.querySelectorAll('.preset-pill').forEach((btn) => {
+          btn.classList.toggle('is-active', btn.dataset.preset === ARCANO_CONFIG.preset);
+        });
+        document.querySelectorAll('.theme-pill').forEach((btn) => {
+          btn.classList.toggle('is-active', btn.dataset.theme === ARCANO_CONFIG.theme);
+        });
+
+        SLIDER_DEFS.forEach((def) => {
+          const el = sliderInputs[def.key];
+          if (!el) return;
+          if (def.type === 'bool') {
+            el.checked = Boolean(ARCANO_CONFIG[def.key]);
+          } else {
+            el.value = String(ARCANO_CONFIG[def.key]);
+            if (sliderValueEls[def.key]) {
+              sliderValueEls[def.key].textContent = String(ARCANO_CONFIG[def.key]);
+            }
+          }
+        });
+      }
+
+      const STORAGE_KEY = 'arcano_portal_template_config_v1';
+      const DEFAULT_CONFIG_SNAPSHOT = JSON.parse(JSON.stringify(ARCANO_CONFIG));
+      const cfgStatusBar = document.getElementById('cfg-status-bar');
+
+      function notifyConfigStatus(msg) {
+        if (!cfgStatusBar) return;
+        cfgStatusBar.textContent = msg;
+        clearTimeout(cfgStatusBar._timer);
+        cfgStatusBar._timer = setTimeout(() => {
+          cfgStatusBar.textContent = '60/120Hz Delta-Time · SEO & Exportación listos';
+        }, 3200);
+      }
+
+      function persistConfigLocal() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(ARCANO_CONFIG));
+        } catch (err) {
+          // Ignorar si localStorage supera cuota con imágenes muy pesadas
+        }
+      }
+
+      function applyFullConfigObject(incomingObj, sourceLabel) {
+        if (!incomingObj || typeof incomingObj !== 'object') return;
+        Object.keys(DEFAULT_CONFIG_SNAPSHOT).forEach((key) => {
+          if (Object.prototype.hasOwnProperty.call(incomingObj, key)) {
+            ARCANO_CONFIG[key] = incomingObj[key];
+          }
+        });
+        applyVisualStyles();
+        initAnalyticsIfConfigured();
+        rebuildParticles();
+        updateStationPositions();
+        syncSlidersUI();
+        persistConfigLocal();
+        if (sourceLabel) notifyConfigStatus(`✓ Cargado desde ${sourceLabel}`);
+      }
+
+      async function hydrateInitialConfig() {
+        const params = new URLSearchParams(window.location.search);
+
+        const presetFile = params.get('preset');
+        if (presetFile) {
+          try {
+            const resp = await fetch(presetFile);
+            if (resp.ok) {
+              const data = await resp.json();
+              applyFullConfigObject(data, presetFile);
+              return;
+            }
+          } catch (err) {
+            console.warn('No se pudo cargar el archivo preset:', presetFile);
+          }
+        }
+
+        const encodedCfg = params.get('cfg');
+        if (encodedCfg) {
+          try {
+            const decoded = JSON.parse(decodeURIComponent(escape(atob(encodedCfg))));
+            applyFullConfigObject(decoded, 'enlace compartido');
+            return;
+          } catch (err) {
+            console.warn('Enlace cfg inválido');
+          }
+        }
+
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            applyFullConfigObject(JSON.parse(saved), 'memoria local');
+          }
+        } catch (err) {
+          // Usar valores por defecto
+        }
+      }
+
+      function buildConfigDrawer() {
+        slidersContainer.innerHTML = '';
+        SLIDER_DEFS.forEach((def) => {
+          if (def.group) {
+            const g = document.createElement('div');
+            g.className = 'font-mono text-[9px] tracking-[0.18em] uppercase accent-text pt-2 border-t';
+            g.style.borderColor = 'var(--hairline)';
+            g.textContent = def.group;
+            slidersContainer.appendChild(g);
+          }
+
+          const row = document.createElement('div');
+          row.className = 'space-y-1.5';
+
+          if (def.type === 'bool') {
+            row.innerHTML = `
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-mono text-[10px] highlight-text">${def.label}</div>
+                  <div class="text-[10px] muted-text leading-snug mt-0.5">${def.descEs}</div>
+                  <div class="text-[9px] opacity-55 leading-snug">${def.descEn}</div>
+                </div>
+                <input type="checkbox" ${ARCANO_CONFIG[def.key] ? 'checked' : ''} class="accent-amber-300 cursor-pointer shrink-0" />
+              </div>
+            `;
+            const cb = row.querySelector('input');
+            cb.addEventListener('change', () => {
+              ARCANO_CONFIG[def.key] = cb.checked;
+              persistConfigLocal();
+            });
+            sliderInputs[def.key] = cb;
+          } else {
+            row.innerHTML = `
+              <div class="flex items-baseline justify-between font-mono text-[10px]">
+                <span class="highlight-text">${def.label}</span>
+                <span class="accent-text font-medium" data-val>${ARCANO_CONFIG[def.key]}</span>
+              </div>
+              <div class="text-[10px] muted-text leading-snug">${def.descEs}</div>
+              <div class="text-[9px] opacity-55 leading-snug">${def.descEn}</div>
+              <input type="range" class="cfg-slider" min="${def.min}" max="${def.max}" step="${def.step}" value="${ARCANO_CONFIG[def.key]}" />
+            `;
+            const input = row.querySelector('input');
+            const valEl = row.querySelector('[data-val]');
+            input.addEventListener('input', () => {
+              const num = parseFloat(input.value);
+              ARCANO_CONFIG[def.key] = num;
+              valEl.textContent = String(num);
+              if (def.rebuild) rebuildParticles();
+              if (def.style) applyVisualStyles();
+              if (def.positions) updateStationPositions();
+              persistConfigLocal();
+            });
+            sliderInputs[def.key] = input;
+            sliderValueEls[def.key] = valEl;
+          }
+          slidersContainer.appendChild(row);
+        });
+      }
+
+      function applyPreset(presetName) {
+        const p = PRESETS[presetName];
+        if (!p) return;
+        ARCANO_CONFIG.preset = presetName;
+        Object.assign(ARCANO_CONFIG, p);
+        applyVisualStyles();
+        rebuildParticles();
+        updateStationPositions();
+        syncSlidersUI();
+        persistConfigLocal();
+      }
+
+      function applyTheme(themeName) {
+        if (!THEMES[themeName]) return;
+        ARCANO_CONFIG.theme = themeName;
+        applyVisualStyles();
+        syncSlidersUI();
+        persistConfigLocal();
+      }
+
+      const configDrawer = document.getElementById('config-drawer');
+      function toggleConfigDrawer(forceState) {
+        const next = typeof forceState === 'boolean' ? forceState : !configDrawer.classList.contains('is-open');
+        configDrawer.classList.toggle('is-open', next);
+      }
+
+      const mobilePreviewBtn = document.getElementById('btn-toggle-mobile-preview');
+      mobilePreviewBtn.addEventListener('click', () => {
+        const isMobile = document.body.classList.toggle('mobile-preview-mode');
+        mobilePreviewBtn.classList.toggle('highlight-text', isMobile);
+        mobilePreviewBtn.classList.toggle('muted-text', !isMobile);
+        resizeCanvases();
+        notifyConfigStatus(isMobile ? '📱 Vista previa móvil (390×844)' : '🖥 Vista previa escritorio');
+      });
+
+      document.getElementById('btn-toggle-config').addEventListener('click', () => toggleConfigDrawer());
+      document.getElementById('btn-void-config').addEventListener('click', () => toggleConfigDrawer());
+      document.getElementById('btn-close-config').addEventListener('click', () => toggleConfigDrawer(false));
+
+      const tabContentBtn = document.getElementById('tab-btn-content');
+      const tabPhysicsBtn = document.getElementById('tab-btn-physics');
+      const contentPane = document.getElementById('studio-content-pane');
+      const visualPane = document.getElementById('studio-visual-pane');
+
+      function switchStudioTab(mode) {
+        const isContent = mode === 'content';
+        contentPane.classList.toggle('hidden', !isContent);
+        visualPane.classList.toggle('hidden', isContent);
+        slidersContainer.classList.toggle('hidden', isContent);
+
+        tabContentBtn.style.background = isContent ? 'rgba(var(--accent-primary-rgb), 0.2)' : 'transparent';
+        tabContentBtn.classList.toggle('highlight-text', isContent);
+        tabContentBtn.classList.toggle('muted-text', !isContent);
+
+        tabPhysicsBtn.style.background = !isContent ? 'rgba(var(--accent-primary-rgb), 0.2)' : 'transparent';
+        tabPhysicsBtn.classList.toggle('highlight-text', !isContent);
+        tabPhysicsBtn.classList.toggle('muted-text', isContent);
+      }
+
+      tabContentBtn.addEventListener('click', () => switchStudioTab('content'));
+      tabPhysicsBtn.addEventListener('click', () => switchStudioTab('physics'));
+
+      // Subida y conversión de Favicon local a PNG 64x64 incrustado
+      const uploadFavBtn = document.getElementById('btn-upload-favicon');
+      const uploadFavInput = document.getElementById('input-upload-favicon');
+      uploadFavBtn.addEventListener('click', () => uploadFavInput.click());
+      uploadFavInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const favCanvas = document.createElement('canvas');
+            favCanvas.width = 64;
+            favCanvas.height = 64;
+            const fCtx = favCanvas.getContext('2d');
+            fCtx.drawImage(img, 0, 0, 64, 64);
+            ARCANO_CONFIG.faviconDataUrl = favCanvas.toDataURL('image/png');
+            syncSeoMetaTags();
+            persistConfigLocal();
+            notifyConfigStatus('◈ Favicon actualizado e incrustado');
+          };
+          img.src = String(ev.target.result);
+        };
+        reader.readAsDataURL(file);
+        uploadFavInput.value = '';
+      });
+
+      // Carga y compresión automática de foto local en WebP/JPEG para incrustar en .HTML
+      const uploadImgBtn = document.getElementById('btn-upload-s2-img');
+      const uploadImgInput = document.getElementById('input-upload-s2-img');
+      uploadImgBtn.addEventListener('click', () => uploadImgInput.click());
+      uploadImgInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 1100;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const offCanvas = document.createElement('canvas');
+            offCanvas.width = w;
+            offCanvas.height = h;
+            const oCtx = offCanvas.getContext('2d');
+            oCtx.drawImage(img, 0, 0, w, h);
+            const compressedDataUrl = offCanvas.toDataURL('image/webp', 0.84);
+            ARCANO_CONFIG.s2ImageUrl = compressedDataUrl;
+            document.getElementById('meta-s2-image').value = '[Imagen local incrustada · Lista para exportar]';
+            applyVisualStyles();
+            persistConfigLocal();
+            notifyConfigStatus('✓ Imagen optimizada e incrustada');
+          };
+          img.src = String(ev.target.result);
+        };
+        reader.readAsDataURL(file);
+        uploadImgInput.value = '';
+      });
+
+      const META_BINDINGS = [
+        ['meta-font-display', 'fontDisplay', 'change'],
+        ['meta-font-body', 'fontBody', 'change'],
+        ['meta-brand', 'brandName', 'input'],
+        ['meta-hero-title', 'heroTitle', 'input'],
+        ['meta-portal-title', 'portalHeadline', 'input'],
+        ['meta-hero-kicker', 'heroKicker', 'input'],
+        ['meta-hero-subtitle', 'heroSubtitle', 'input'],
+        ['meta-ga-id', 'gaMeasurementId', 'change'],
+        ['meta-s2-image', 's2ImageUrl', 'input'],
+        ['meta-s2-tag-l', 's2TagLeft', 'input'],
+        ['meta-s2-tag-r', 's2TagRight', 'input'],
+        ['meta-s2-title', 's2Title', 'input'],
+        ['meta-s2-body', 's2Body', 'input'],
+        ['meta-s2-m1v', 's2M1Val', 'input'],
+        ['meta-s2-m1l', 's2M1Label', 'input'],
+        ['meta-s2-m2v', 's2M2Val', 'input'],
+        ['meta-s2-m2l', 's2M2Label', 'input'],
+        ['meta-s2-m3v', 's2M3Val', 'input'],
+        ['meta-s2-m3l', 's2M3Label', 'input'],
+        ['meta-s3-title', 's3Title', 'input'],
+        ['meta-s3-c1t', 's3Col1Title', 'input'],
+        ['meta-s3-c1b', 's3Col1Body', 'input'],
+        ['meta-s3-c2t', 's3Col2Title', 'input'],
+        ['meta-s3-c2b', 's3Col2Body', 'input'],
+        ['meta-s4-title', 's4Title', 'input'],
+        ['meta-s4-body', 's4Body', 'input'],
+        ['meta-s4-cta-label', 's4CtaLabel', 'input'],
+        ['meta-s4-cta-url', 's4CtaUrl', 'input'],
+      ];
+
+      META_BINDINGS.forEach(([elId, cfgKey, evtName]) => {
+        const el = document.getElementById(elId);
+        if (!el) return;
+        el.addEventListener(evtName, () => {
+          ARCANO_CONFIG[cfgKey] = el.value;
+          applyVisualStyles();
+          if (cfgKey === 'gaMeasurementId') initAnalyticsIfConfigured();
+          persistConfigLocal();
+        });
+      });
+
+      document.getElementById('meta-skip-portal').addEventListener('change', (e) => {
+        ARCANO_CONFIG.skipPortal = e.target.checked;
+        if (ARCANO_CONFIG.skipPortal && state.portalActive) {
+          bypassPortalImmediate();
+        } else if (!ARCANO_CONFIG.skipPortal && !state.portalActive) {
+          returnToPortal();
+        }
+        persistConfigLocal();
+      });
+
+      ['meta-s2-enabled', 'meta-s3-enabled', 'meta-s4-enabled'].forEach((id, idx) => {
+        const keys = ['station2Enabled', 'station3Enabled', 'station4Enabled'];
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('change', (e) => {
+          ARCANO_CONFIG[keys[idx]] = e.target.checked;
+          updateStationPositions();
+          persistConfigLocal();
+        });
+      });
+
+      document.getElementById('meta-clean-export').addEventListener('change', (e) => {
+        ARCANO_CONFIG.hideCalibratorOnExport = e.target.checked;
+        persistConfigLocal();
+      });
+
+      document.getElementById('color-halo').addEventListener('input', (e) => {
+        ARCANO_CONFIG.haloColor = e.target.value;
+        syncPortalColors();
+        persistConfigLocal();
+      });
+      document.getElementById('color-p-primary').addEventListener('input', (e) => {
+        ARCANO_CONFIG.particlePrimaryColor = e.target.value;
+        syncPortalColors();
+        persistConfigLocal();
+      });
+      document.getElementById('color-p-spark').addEventListener('input', (e) => {
+        ARCANO_CONFIG.particleSparkColor = e.target.value;
+        syncPortalColors();
+        persistConfigLocal();
+      });
+      document.getElementById('color-p-accent').addEventListener('input', (e) => {
+        ARCANO_CONFIG.particleAccentColor = e.target.value;
+        syncPortalColors();
+        persistConfigLocal();
+      });
+
+      document.querySelectorAll('.preset-pill').forEach((btn) => {
+        btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
+      });
+      document.querySelectorAll('.theme-pill').forEach((btn) => {
+        btn.addEventListener('click', () => applyTheme(btn.dataset.theme));
+      });
+
+      // Tracking en botón CTA de cierre
+      document.getElementById('btn-s4-cta').addEventListener('click', () => {
+        trackAnalyticsEvent('cta_click', {
+          brand: ARCANO_CONFIG.brandName,
+          cta_label: ARCANO_CONFIG.s4CtaLabel,
+          cta_url: ARCANO_CONFIG.s4CtaUrl,
+        });
+      });
+
+      // 0. Exportar archivo .HTML 100% autónomo con SEO, imagen incrustada y ARCANO_CONFIG
+      document.getElementById('btn-export-html').addEventListener('click', () => {
+        const wasOpen = configDrawer.classList.contains('is-open');
+        const wasMobile = document.body.classList.contains('mobile-preview-mode');
+        if (wasOpen) toggleConfigDrawer(false);
+        if (wasMobile) document.body.classList.remove('mobile-preview-mode');
+
+        syncSeoMetaTags();
+        const clonedDoc = document.documentElement.cloneNode(true);
+        const clonedBody = clonedDoc.querySelector('body');
+        if (clonedBody) {
+          clonedBody.classList.remove('mobile-preview-mode');
+          if (ARCANO_CONFIG.skipPortal) {
+            clonedBody.classList.remove('in-void');
+          } else {
+            clonedBody.classList.add('in-void');
+          }
+        }
+
+        const clonedVoid = clonedDoc.querySelector('#portal-void');
+        if (clonedVoid) {
+          if (ARCANO_CONFIG.skipPortal) {
+            clonedVoid.classList.add('is-hidden');
+          } else {
+            clonedVoid.classList.remove('is-hidden', 'is-diving');
+            clonedVoid.style.opacity = '1';
+          }
+        }
+
+        // Asegurar persistencia exacta de imagen/video en el DOM clonado
+        const clonedImg = clonedDoc.querySelector('#s2-media-img');
+        const clonedVid = clonedDoc.querySelector('#s2-media-video');
+        const clonedWrap = clonedDoc.querySelector('#s2-media-wrap');
+        const clonedGrid = clonedDoc.querySelector('#s2-layout-grid');
+        const mediaUrl = (ARCANO_CONFIG.s2ImageUrl || '').trim();
+        if (clonedImg && clonedVid && clonedWrap && clonedGrid) {
+          if (mediaUrl) {
+            const isVideo = /\.(mp4|webm|ogg)(\?.*)?$/i.test(mediaUrl);
+            if (isVideo) {
+              clonedImg.classList.add('hidden');
+              clonedVid.classList.remove('hidden');
+              clonedVid.setAttribute('src', mediaUrl);
+            } else {
+              clonedVid.classList.add('hidden');
+              clonedImg.classList.remove('hidden');
+              clonedImg.setAttribute('src', mediaUrl);
+            }
+            clonedWrap.classList.remove('hidden');
+            clonedGrid.classList.add('sm:grid-cols-2');
+          } else {
+            clonedWrap.classList.add('hidden');
+            clonedGrid.classList.remove('sm:grid-cols-2');
+          }
+        }
+
+        const clonedDrawer = clonedDoc.querySelector('#config-drawer');
+        if (clonedDrawer) clonedDrawer.classList.remove('is-open');
+
+        if (ARCANO_CONFIG.hideCalibratorOnExport) {
+          const voidCfgBtn = clonedDoc.querySelector('#btn-void-config');
+          const hudCfgBtn = clonedDoc.querySelector('#btn-toggle-config');
+          if (voidCfgBtn) voidCfgBtn.remove();
+          if (hudCfgBtn) hudCfgBtn.remove();
+          if (clonedDrawer) clonedDrawer.remove();
+        }
+
+        const serializedCfg = JSON.stringify(ARCANO_CONFIG, null, 8);
+        const scripts = clonedDoc.querySelectorAll('script');
+        scripts.forEach((sc) => {
+          if (sc.textContent && sc.textContent.includes('const ARCANO_CONFIG = {')) {
+            sc.textContent = sc.textContent.replace(
+              /const ARCANO_CONFIG = \{[\s\S]*?\n      \};/,
+              `const ARCANO_CONFIG = ${serializedCfg};`
+            );
+          }
+        });
+
+        const finalHtml = '<!DOCTYPE html>\n' + clonedDoc.outerHTML;
+        const slug = (ARCANO_CONFIG.brandName || 'portal-3d')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/(^-|-$)/g, '') || 'portal-3d';
+
+        const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${slug}-portal-3d.html`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        if (wasMobile) document.body.classList.add('mobile-preview-mode');
+        if (wasOpen) toggleConfigDrawer(true);
+        notifyConfigStatus(`⚡ Exportado ${slug}-portal-3d.html listo para dominio`);
+      });
+
+      // 1. Descargar archivo .json real
+      document.getElementById('btn-download-json').addEventListener('click', () => {
+        const jsonStr = JSON.stringify(ARCANO_CONFIG, null, 2);
+        const blob = new Blob([jsonStr], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `portal-config-${ARCANO_CONFIG.preset}-${Date.now().toString().slice(-4)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        notifyConfigStatus('↓ Archivo .JSON descargado');
+      });
+
+      // 2. Importar archivo .json desde disco
+      const importInput = document.getElementById('input-import-json');
+      document.getElementById('btn-import-json').addEventListener('click', () => importInput.click());
+      importInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(String(ev.target.result));
+            applyFullConfigObject(parsed, file.name);
+          } catch (err) {
+            notifyConfigStatus('✕ Error: JSON inválido');
+          }
+          importInput.value = '';
+        };
+        reader.readAsText(file);
+      });
+
+      // 3. Copiar enlace directo (?cfg=...) con toda la calibración embebida
+      document.getElementById('btn-copy-link').addEventListener('click', () => {
+        const shareClone = { ...ARCANO_CONFIG };
+        if (shareClone.s2ImageUrl && shareClone.s2ImageUrl.startsWith('data:')) {
+          shareClone.s2ImageUrl = '';
+        }
+        const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(shareClone))));
+        const shareUrl = `${window.location.origin}${window.location.pathname}?cfg=${encoded}`;
+        const ta = document.createElement('textarea');
+        ta.value = shareUrl;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          notifyConfigStatus('🔗 Enlace de calibración copiado');
+        } finally {
+          document.body.removeChild(ta);
+        }
+      });
+
+      // 4. Restaurar valores de fábrica
+      document.getElementById('btn-reset-factory').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        applyFullConfigObject(DEFAULT_CONFIG_SNAPSHOT, 'valores de fábrica');
+      });
+
+      // =======================================================================
+      // 10. EVENTOS DE INTERACCIÓN, VISIBILIDAD DE PESTAÑA Y ARRANQUE
+      // =======================================================================
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+          lastFrameTime = performance.now();
+        }
+      });
+
+      triggerBtn.addEventListener('mouseenter', () => { state.hovering = true; });
+      triggerBtn.addEventListener('mouseleave', () => { state.hovering = false; });
+      triggerBtn.addEventListener('click', enterPortal);
+
+      window.addEventListener('wheel', (e) => {
+        if (configDrawer.classList.contains('is-open') && configDrawer.contains(e.target)) return;
+        if (!state.portalActive || state.diving) return;
+        if (e.deltaY > 0) {
+          state.scrollAccumulator += e.deltaY;
+          if (state.scrollAccumulator >= 90) {
+            enterPortal();
+          }
+        } else {
+          state.scrollAccumulator = 0;
+        }
+      }, { passive: true });
+
+      let touchStartY = 0;
+      window.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches[0]) touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+      window.addEventListener('touchend', (e) => {
+        if (!state.portalActive || state.diving) return;
+        if (e.changedTouches && e.changedTouches[0]) {
+          const deltaY = touchStartY - e.changedTouches[0].clientY;
+          if (deltaY > 55) enterPortal();
+        }
+      }, { passive: true });
+
+      window.addEventListener('mousemove', (e) => {
+        state.rawMouseX = e.clientX;
+        state.rawMouseY = e.clientY;
+        state.mouseTx = (e.clientX / vw - 0.5) * 2;
+        state.mouseTy = (e.clientY / vh - 0.5) * 2;
+      }, { passive: true });
+
+      window.addEventListener('mouseleave', () => {
+        state.mouseTx = 0;
+        state.mouseTy = 0;
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && configDrawer.classList.contains('is-open')) {
+          toggleConfigDrawer(false);
+          return;
+        }
+        if (state.portalActive && !state.diving && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault();
+          enterPortal();
+          return;
+        }
+        if (state.portalActive) return;
+
+        if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+          e.preventDefault();
+          scrollToStation(state.activeStation + 1);
+        } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+          e.preventDefault();
+          scrollToStation(state.activeStation - 1);
+        }
+      });
+
+      railBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const rank = Number(btn.dataset.activeRank ?? btn.dataset.station);
+          scrollToStation(rank);
+        });
+      });
+
+      document.getElementById('btn-top-gallery').addEventListener('click', () => scrollToStation(0));
+      document.getElementById('btn-back-portal').addEventListener('click', returnToPortal);
+      document.getElementById('btn-hud-portal').addEventListener('click', returnToPortal);
+      document.getElementById('brand-reset').addEventListener('click', (e) => {
+        e.preventDefault();
+        scrollToStation(0);
+      });
+
+      window.addEventListener('resize', resizeCanvases, { passive: true });
+
+      window.addEventListener('load', async () => {
+        try {
+          applyVisualStyles();
+          rebuildParticles();
+          updateStationPositions();
+          buildConfigDrawer();
+          await hydrateInitialConfig();
+          initAnalyticsIfConfigured();
+          resizeCanvases();
+
+          if (ARCANO_CONFIG.skipPortal) {
+            bypassPortalImmediate();
+          }
+
+          if (new URLSearchParams(window.location.search).get('config') === '1') {
+            toggleConfigDrawer(true);
+          }
+
+          lastFrameTime = performance.now();
+          requestAnimationFrame(renderLoop);
+        } catch (err) {
+          console.error('Error al inicializar la plantilla:', err);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

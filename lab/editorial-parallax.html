@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARCANO · Editorial Parallax</title>
+
+  <!-- Tailwind CSS for responsive grid, spacing & adaptive utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=JetBrains+Mono:wght@300;400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#060608',
+            obsidianSoft: '#0C0A0E',
+            burgundy: '#4A0D18',
+            burgundyRich: '#6B1424',
+            gold: '#D8B878',
+            goldLight: '#E8CFA0',
+            ivory: '#F4EFE6',
+            ash: '#8E8880',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =========================================================================
+       1. LUXURY EDITORIAL TOKENS & BASE DOCUMENT
+       ========================================================================= */
+    :root {
+      --obsidian: #060608;
+      --obsidian-soft: #0C0A0E;
+      --burgundy: #4A0D18;
+      --burgundy-rich: #6B1424;
+      --gold: #D8B878;
+      --gold-light: #E8CFA0;
+      --ivory: #F4EFE6;
+      --ash: #8E8880;
+      --hairline: rgba(216, 184, 120, 0.16);
+      --hairline-strong: rgba(216, 184, 120, 0.38);
+      --ease-luxury: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--obsidian);
+      color: var(--ivory);
+    }
+
+    /* overflow-x: clip prevents horizontal scroll while preserving position: sticky */
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--obsidian);
+      color: var(--ivory);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+      background-color: var(--burgundy-rich);
+      color: var(--gold-light);
+    }
+
+    /* Subtle custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--obsidian);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(216, 184, 120, 0.25);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(216, 184, 120, 0.52);
+    }
+
+    /* =========================================================================
+       2. FIXED MINIMAL CHROME (TOP BAR + RIGHT DEPTH RAIL)
+       ========================================================================= */
+    .top-chrome {
+      background: linear-gradient(180deg, rgba(6, 6, 8, 0.84) 0%, rgba(6, 6, 8, 0.42) 70%, rgba(6, 6, 8, 0) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(216, 184, 120, 0.08);
+    }
+
+    .nav-item {
+      position: relative;
+      color: var(--ash);
+      transition: color 0.4s var(--ease-luxury);
+    }
+
+    .nav-item::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -6px;
+      height: 1px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.5s var(--ease-luxury);
+    }
+
+    .nav-item:hover,
+    .nav-item.is-active {
+      color: var(--ivory);
+    }
+
+    .nav-item.is-active::after {
+      transform: scaleX(1);
+    }
+
+    .lang-pill {
+      background: rgba(12, 10, 14, 0.72);
+      border: 1px solid var(--hairline);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .lang-btn {
+      transition: background-color 0.35s var(--ease-luxury), color 0.35s ease;
+    }
+
+    .lang-btn.is-active {
+      background-color: var(--gold);
+      color: var(--obsidian);
+    }
+
+    /* Right-Edge Scroll Depth Rail */
+    .depth-rail-track {
+      width: 1px;
+      height: 140px;
+      background: rgba(216, 184, 120, 0.16);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .depth-rail-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, var(--gold-light), var(--gold));
+      transform: scaleY(0);
+      transform-origin: top center;
+      will-change: transform;
+    }
+
+    .vertical-telemetry {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+
+    /* =========================================================================
+       3. SECTION 01 — CAPAS DE PROFUNDIDAD (MULTI-PLANE DEPTH PARALLAX)
+       ========================================================================= */
+    .hero-section {
+      position: relative;
+      min-height: 110vh;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: min(88vw, 960px);
+      height: min(88vw, 960px);
+      border-radius: 50%;
+      background: radial-gradient(
+        circle at 50% 50%,
+        rgba(107, 20, 36, 0.34) 0%,
+        rgba(74, 13, 24, 0.16) 38%,
+        rgba(6, 6, 8, 0) 72%
+      );
+      pointer-events: none;
+    }
+
+    .ghost-wordmark {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(5.5rem, 21vw, 21rem);
+      line-height: 0.85;
+      letter-spacing: 0.12em;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(216, 184, 120, 0.13);
+      white-space: nowrap;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    /* Architectural Monolith Card */
+    .monolith-card {
+      position: relative;
+      width: min(88vw, 490px);
+      aspect-ratio: 4 / 5;
+      border-radius: 1.25rem;
+      background:
+        linear-gradient(160deg, rgba(20, 12, 16, 0.96) 0%, rgba(12, 10, 14, 0.98) 46%, rgba(44, 8, 16, 0.92) 100%);
+      border: 1px solid rgba(216, 184, 120, 0.24);
+      box-shadow:
+        0 40px 110px rgba(0, 0, 0, 0.88),
+        0 0 0 1px rgba(216, 184, 120, 0.05) inset;
+      overflow: hidden;
+    }
+
+    /* Metallic Sheen Gradient Following Cursor */
+    .monolith-sheen {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        460px circle at var(--sheen-x, 50%) var(--sheen-y, 40%),
+        rgba(232, 207, 160, 0.16) 0%,
+        rgba(107, 20, 36, 0.12) 34%,
+        transparent 70%
+      );
+      transition: opacity 0.6s ease;
+    }
+
+    /* Fine Champagne-Gold Architectural Corner Hairlines */
+    .corner-mark {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      pointer-events: none;
+    }
+    .corner-tl { top: 16px; left: 16px; border-top: 1px solid var(--gold); border-left: 1px solid var(--gold); }
+    .corner-tr { top: 16px; right: 16px; border-top: 1px solid var(--gold); border-right: 1px solid var(--gold); }
+    .corner-bl { bottom: 16px; left: 16px; border-bottom: 1px solid var(--gold); border-left: 1px solid var(--gold); }
+    .corner-br { bottom: 16px; right: 16px; border-bottom: 1px solid var(--gold); border-right: 1px solid var(--gold); }
+
+    /* Subtle Animated Scroll Cue */
+    .scroll-cue-line {
+      width: 1px;
+      height: 44px;
+      background: rgba(216, 184, 120, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scroll-cue-line::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 55%;
+      background: linear-gradient(180deg, transparent, var(--gold-light));
+      animation: scrollPulse 2.4s var(--ease-luxury) infinite;
+    }
+
+    @keyframes scrollPulse {
+      0% { transform: translateY(-100%); opacity: 0; }
+      35% { opacity: 1; }
+      100% { transform: translateY(200%); opacity: 0; }
+    }
+
+    /* =========================================================================
+       4. SECTION 02 — VENTANA EDITORIAL (WINDOW PARALLAX CARDS)
+       ========================================================================= */
+    .window-card {
+      position: relative;
+      height: clamp(410px, 58vh, 540px);
+      border-radius: 1.25rem;
+      overflow: hidden;
+      border: 1px solid rgba(216, 184, 120, 0.22);
+      background-color: var(--obsidian-soft);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.72);
+      transition: border-color 0.55s var(--ease-luxury);
+    }
+
+    .window-card:hover {
+      border-color: rgba(216, 184, 120, 0.52);
+    }
+
+    /* Inner oversized artwork canvas that shifts inside the frame */
+    .window-inner {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -18%;
+      height: 136%;
+      will-change: transform;
+      pointer-events: none;
+    }
+
+    /* Burgundy velvet curtain wash on hover */
+    .window-hover-wash {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(74, 13, 24, 0.12) 0%,
+        rgba(107, 20, 36, 0.55) 55%,
+        rgba(12, 6, 10, 0.92) 100%
+      );
+      opacity: 0;
+      transition: opacity 0.65s var(--ease-luxury);
+      pointer-events: none;
+    }
+
+    .window-card:hover .window-hover-wash {
+      opacity: 1;
+    }
+
+    .window-accent-line {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), transparent);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.75s var(--ease-luxury);
+      pointer-events: none;
+    }
+
+    .window-card:hover .window-accent-line {
+      transform: scaleX(1);
+    }
+
+    /* Sticky index progress button */
+    .sticky-index-btn {
+      transition: color 0.4s ease, border-color 0.4s ease;
+    }
+    .sticky-index-btn .index-bar {
+      width: 18px;
+      height: 1px;
+      background: rgba(216, 184, 120, 0.25);
+      transition: width 0.5s var(--ease-luxury), background-color 0.4s ease;
+    }
+    .sticky-index-btn.is-active {
+      color: var(--ivory);
+    }
+    .sticky-index-btn.is-active .index-bar {
+      width: 42px;
+      background: var(--gold);
+    }
+
+    /* =========================================================================
+       5. SECTION 03 — HORIZONTE CINÉTICO (OPPOSING BANDS + SCALE STAGE)
+       ========================================================================= */
+    .horizon-section {
+      position: relative;
+      min-height: 112vh;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6rem 0;
+    }
+
+    .kinetic-band-wrap {
+      width: 100%;
+      overflow: hidden;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .kinetic-band {
+      display: inline-block;
+      white-space: nowrap;
+      will-change: transform;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 7.2vw, 6.8rem);
+      line-height: 1.05;
+      letter-spacing: 0.04em;
+    }
+
+    .stage-card {
+      position: relative;
+      width: min(92vw, 820px);
+      border-radius: 1.5rem;
+      background: linear-gradient(
+        155deg,
+        rgba(15, 11, 14, 0.96) 0%,
+        rgba(74, 13, 24, 0.42) 52%,
+        rgba(8, 7, 10, 0.98) 100%
+      );
+      border: 1px solid rgba(216, 184, 120, 0.26);
+      box-shadow: 0 42px 110px rgba(0, 0, 0, 0.9);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      will-change: transform;
+    }
+
+    .stage-hairline {
+      height: 1px;
+      width: 100%;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+      transform-origin: center;
+      will-change: transform;
+    }
+
+    .intensity-btn {
+      transition: all 0.35s var(--ease-luxury);
+    }
+
+    .intensity-btn.is-active {
+      background: linear-gradient(135deg, rgba(107, 20, 36, 0.9), rgba(74, 13, 24, 0.95));
+      border-color: rgba(216, 184, 120, 0.72);
+      color: var(--gold-light);
+    }
+
+    /* GPU hint */
+    .parallax-plane {
+      will-change: transform;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- =========================================================================
+       FIXED MINIMAL TOP CHROME
+       ========================================================================= -->
+  <header class="top-chrome fixed top-0 left-0 right-0 z-50 px-5 sm:px-10 h-16 sm:h-20 flex items-center justify-between">
+    <!-- Left: ARCANO Wordmark + Subtle Gold Dot -->
+    <a href="#sec-depth" class="flex items-center gap-2.5 group">
+      <span class="font-serif text-lg sm:text-xl tracking-[0.28em] font-medium text-ivory group-hover:text-goldLight transition-colors">
+        ARCANO
+      </span>
+      <span class="w-1.5 h-1.5 rounded-full bg-gold shadow-[0_0_10px_rgba(216,184,120,0.65)]"></span>
+    </a>
+
+    <!-- Center: Minimal Section Indicator (Clickable) -->
+    <nav class="hidden md:flex items-center gap-8 font-mono text-[11px] tracking-[0.2em] uppercase" aria-label="Secciones">
+      <a href="#sec-depth" data-nav="0" data-i18n="nav1" class="nav-item is-active">01 / PROFUNDIDAD</a>
+      <a href="#sec-window" data-nav="1" data-i18n="nav2" class="nav-item">02 / VENTANA</a>
+      <a href="#sec-horizon" data-nav="2" data-i18n="nav3" class="nav-item">03 / HORIZONTE</a>
+    </nav>
+
+    <!-- Right: ES / EN Bilingual Toggle -->
+    <div class="lang-pill rounded-full p-1 inline-flex items-center gap-1" role="group" aria-label="Idioma">
+      <button id="btn-es" type="button" data-lang="es" class="lang-btn is-active px-3 py-1 rounded-full font-mono text-[10px] tracking-[0.16em] uppercase cursor-pointer">
+        ES
+      </button>
+      <button id="btn-en" type="button" data-lang="en" class="lang-btn px-3 py-1 rounded-full font-mono text-[10px] tracking-[0.16em] uppercase text-ash hover:text-ivory cursor-pointer">
+        EN
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       RIGHT-EDGE VERTICAL DEPTH HAIRLINE & LIVE TELEMETRY
+       ========================================================================= -->
+  <aside class="fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 z-40 hidden sm:flex flex-col items-center gap-4 pointer-events-none">
+    <div class="vertical-telemetry font-mono text-[10px] tracking-[0.26em] text-gold/80 uppercase">
+      <span data-i18n="depthLabel">DEPTH</span>
+      <span id="depth-pct" class="text-ivory ml-1">000%</span>
+    </div>
+    <div class="depth-rail-track rounded-full">
+      <div id="depth-rail-fill" class="depth-rail-fill"></div>
+    </div>
+  </aside>
+
+  <main>
+    <!-- =======================================================================
+         SECTION 01 — CAPAS DE PROFUNDIDAD (MULTI-PLANE DEPTH PARALLAX)
+         ======================================================================= -->
+    <section id="sec-depth" class="hero-section px-5 sm:px-10 pt-20">
+      <!-- BACK LAYER (0.2x speed): Atmospheric Glow + Monumental Ghost Serif -->
+      <div id="plane-back" class="parallax-plane absolute inset-0 flex items-center justify-center pointer-events-none">
+        <div class="hero-glow"></div>
+        <div class="ghost-wordmark">ARCANO</div>
+      </div>
+
+      <!-- MIDDLE LAYER (0.5x speed): Obsidian & Burgundy Editorial Monolith -->
+      <div id="plane-mid" class="parallax-plane relative z-10 flex items-center justify-center">
+        <div id="monolith-card" class="monolith-card flex flex-col justify-between p-7 sm:p-9">
+          <div class="monolith-sheen"></div>
+
+          <!-- Fine Gold Corner Hairlines -->
+          <span class="corner-mark corner-tl"></span>
+          <span class="corner-mark corner-tr"></span>
+          <span class="corner-mark corner-bl"></span>
+          <span class="corner-mark corner-br"></span>
+
+          <!-- Top Monolith Metadata -->
+          <div class="relative z-10 flex items-center justify-between font-mono text-[10px] tracking-[0.24em] uppercase text-gold/85">
+            <span data-i18n="monolithTopLeft">VISUAL LOCK · 5 ÁNGULOS</span>
+            <span>01 / 03</span>
+          </div>
+
+          <!-- Minimalist Geometric Astrolabe SVG Watermark -->
+          <div class="relative z-10 flex-1 flex items-center justify-center my-4">
+            <svg viewBox="0 0 320 320" class="w-56 h-56 sm:w-64 sm:h-64 opacity-60" fill="none" aria-hidden="true">
+              <circle cx="160" cy="160" r="138" stroke="#D8B878" stroke-opacity="0.22" stroke-width="0.75" />
+              <circle cx="160" cy="160" r="108" stroke="#D8B878" stroke-opacity="0.34" stroke-width="0.75" stroke-dasharray="3 6" />
+              <circle cx="160" cy="160" r="76" stroke="#E8CFA0" stroke-opacity="0.45" stroke-width="0.9" />
+              <ellipse cx="160" cy="160" rx="138" ry="52" stroke="#D8B878" stroke-opacity="0.26" stroke-width="0.75" transform="rotate(-24 160 160)" />
+              <ellipse cx="160" cy="160" rx="138" ry="52" stroke="#6B1424" stroke-opacity="0.75" stroke-width="1" transform="rotate(32 160 160)" />
+              <line x1="160" y1="14" x2="160" y2="306" stroke="#D8B878" stroke-opacity="0.2" stroke-width="0.75" />
+              <line x1="14" y1="160" x2="306" y2="160" stroke="#D8B878" stroke-opacity="0.2" stroke-width="0.75" />
+              <polygon points="160,92 178,160 160,228 142,160" stroke="#E8CFA0" stroke-opacity="0.58" stroke-width="0.85" fill="rgba(74, 13, 24, 0.25)" />
+              <circle cx="160" cy="160" r="4" fill="#E8CFA0" />
+            </svg>
+          </div>
+
+          <!-- Bottom Monolith Spec Line -->
+          <div class="relative z-10 border-t border-gold/20 pt-4 flex items-center justify-between font-mono text-[10px] tracking-[0.2em] uppercase text-ash">
+            <span>ARCANOSOLUTIONS.COM</span>
+            <span class="text-gold" data-i18n="monolithBottomRight">ESTUDIO EDITORIAL</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- FRONT LAYER (1.15x speed): Overlapping Editorial Headline -->
+      <div id="plane-front" class="parallax-plane absolute inset-0 z-20 flex flex-col items-center justify-end pb-20 sm:pb-24 px-5 pointer-events-none text-center">
+        <span data-i18n="heroKicker" class="font-mono text-[10px] sm:text-[11px] tracking-[0.32em] uppercase text-gold mb-3">
+          01 · CAPAS DE PROFUNDIDAD
+        </span>
+        <h1 class="font-serif text-4xl sm:text-6xl lg:text-[5.25rem] leading-[0.98] tracking-[-0.015em] text-ivory drop-shadow-[0_14px_38px_rgba(0,0,0,0.9)]">
+          <span data-i18n="heroLine1" class="block font-normal">Arquitectura Visual</span>
+          <span data-i18n="heroLine2" class="block italic font-normal text-gold mt-1">sin fugas de pauta</span>
+        </h1>
+      </div>
+
+      <!-- Subtle Downward Scroll Cue -->
+      <a href="#sec-window" class="absolute bottom-6 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-2 group">
+        <span data-i18n="scrollCue" class="font-mono text-[9px] tracking-[0.28em] uppercase text-ash group-hover:text-gold transition-colors">
+          DESLIZAR
+        </span>
+        <span class="scroll-cue-line"></span>
+      </a>
+    </section>
+
+    <!-- Hairline Architectural Divider -->
+    <div class="max-w-7xl mx-auto px-6 sm:px-12">
+      <div class="h-px w-full bg-gradient-to-r from-transparent via-gold/25 to-transparent"></div>
+    </div>
+
+    <!-- =======================================================================
+         SECTION 02 — VENTANA EDITORIAL (STICKY ANCHOR + WINDOW PARALLAX CARDS)
+         ======================================================================= -->
+    <section id="sec-window" class="relative max-w-7xl mx-auto px-5 sm:px-10 lg:px-12 py-24 sm:py-36">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+
+        <!-- Left Column (Sticky on Desktop) -->
+        <div class="lg:col-span-5 lg:sticky lg:top-28 space-y-8">
+          <div class="space-y-4">
+            <span data-i18n="s2Kicker" class="inline-block font-mono text-[10px] sm:text-[11px] tracking-[0.3em] uppercase text-gold">
+              02 · SISTEMA EN PRODUCCIÓN
+            </span>
+            <h2 data-i18n="s2Title" class="font-serif text-4xl sm:text-5xl lg:text-[3.6rem] leading-[1.04] font-normal text-ivory">
+              Ingeniería creativa medida al segundo.
+            </h2>
+            <p data-i18n="s2Copy" class="text-sm sm:text-base leading-relaxed text-ash max-w-md font-light">
+              Cada fotograma responde a telemetría real de retención. Consistencia visual en IA, ritmo exacto y embudos sin fricción para escalar inversión con certeza.
+            </p>
+          </div>
+
+          <!-- Interactive Focus Index (Synced to Active Window Card) -->
+          <div class="pt-4 border-t border-gold/15 space-y-3" id="sticky-card-index">
+            <button type="button" data-card-jump="0" class="sticky-index-btn is-active w-full flex items-center gap-4 text-left text-ash hover:text-ivory cursor-pointer py-1">
+              <span class="font-mono text-[10px] tracking-[0.2em] text-gold">01</span>
+              <span class="index-bar"></span>
+              <span data-i18n="idx1" class="font-mono text-[11px] tracking-[0.16em] uppercase">98.7% · Retención 0–3s</span>
+            </button>
+            <button type="button" data-card-jump="1" class="sticky-index-btn w-full flex items-center gap-4 text-left text-ash hover:text-ivory cursor-pointer py-1">
+              <span class="font-mono text-[10px] tracking-[0.2em] text-gold">02</span>
+              <span class="index-bar"></span>
+              <span data-i18n="idx2" class="font-mono text-[11px] tracking-[0.16em] uppercase">287K+ · Demand Gen</span>
+            </button>
+            <button type="button" data-card-jump="2" class="sticky-index-btn w-full flex items-center gap-4 text-left text-ash hover:text-ivory cursor-pointer py-1">
+              <span class="font-mono text-[10px] tracking-[0.2em] text-gold">03</span>
+              <span class="index-bar"></span>
+              <span data-i18n="idx3" class="font-mono text-[11px] tracking-[0.16em] uppercase">2,500h+ · Reproducción</span>
+            </button>
+            <button type="button" data-card-jump="3" class="sticky-index-btn w-full flex items-center gap-4 text-left text-ash hover:text-ivory cursor-pointer py-1">
+              <span class="font-mono text-[10px] tracking-[0.2em] text-gold">04</span>
+              <span class="index-bar"></span>
+              <span data-i18n="idx4" class="font-mono text-[11px] tracking-[0.16em] uppercase">0% · Fugas de Embudo</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: 4 Tall Architectural Window Parallax Cards -->
+        <div class="lg:col-span-7 space-y-12 sm:space-y-16">
+
+          <!-- CARD 1: 98.7% -->
+          <article id="wcard-0" class="window-card group">
+            <div class="window-inner flex items-center justify-center" style="background: radial-gradient(circle at 72% 28%, rgba(107, 20, 36, 0.58) 0%, rgba(14, 10, 14, 0.94) 58%, #060608 100%);">
+              <!-- Oversized Watermark Numeral -->
+              <span class="font-serif italic font-light text-[13rem] sm:text-[17rem] leading-none text-gold/[0.06] select-none translate-x-10 -translate-y-6">01</span>
+              <!-- Geometric Editorial Rings -->
+              <svg viewBox="0 0 400 400" class="absolute w-72 h-72 right-4 top-10 opacity-35" fill="none" aria-hidden="true">
+                <circle cx="200" cy="200" r="150" stroke="#D8B878" stroke-width="0.75" />
+                <circle cx="200" cy="200" r="105" stroke="#E8CFA0" stroke-width="0.6" stroke-dasharray="2 7" />
+                <line x1="200" y1="20" x2="200" y2="380" stroke="#D8B878" stroke-opacity="0.35" stroke-width="0.6" />
+              </svg>
+            </div>
+            <div class="window-hover-wash"></div>
+            <div class="window-accent-line"></div>
+
+            <div class="relative z-10 h-full p-7 sm:p-10 flex flex-col justify-between">
+              <div class="flex items-center justify-between font-mono text-[10px] tracking-[0.26em] uppercase text-gold/85">
+                <span data-i18n="c1Tag">PILAR 01 · ATENCIÓN</span>
+                <span>0–3s</span>
+              </div>
+              <div class="space-y-3">
+                <div class="font-serif italic text-6xl sm:text-7xl lg:text-[5.5rem] leading-none text-goldLight">98.7%</div>
+                <h3 data-i18n="c1Title" class="font-serif text-2xl sm:text-3xl text-ivory font-normal">
+                  Retención en gancho (0–3s)
+                </h3>
+                <p data-i18n="c1Desc" class="text-sm sm:text-[15px] text-ivory/75 max-w-md leading-relaxed">
+                  Control de identidad visual y ritmo exacto para detener el scroll desde el primer fotograma.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 2: 287K+ -->
+          <article id="wcard-1" class="window-card group">
+            <div class="window-inner flex items-center justify-center" style="background: radial-gradient(circle at 26% 72%, rgba(74, 13, 24, 0.72) 0%, rgba(12, 10, 14, 0.95) 55%, #060608 100%);">
+              <span class="font-serif italic font-light text-[13rem] sm:text-[17rem] leading-none text-gold/[0.06] select-none translate-x-10 -translate-y-6">02</span>
+              <svg viewBox="0 0 400 400" class="absolute w-80 h-80 right-2 top-8 opacity-30" fill="none" aria-hidden="true">
+                <rect x="75" y="75" width="250" height="250" stroke="#D8B878" stroke-width="0.7" transform="rotate(14 200 200)" />
+                <rect x="110" y="110" width="180" height="180" stroke="#E8CFA0" stroke-width="0.7" transform="rotate(-18 200 200)" />
+                <circle cx="200" cy="200" r="64" stroke="#D8B878" stroke-width="0.6" />
+              </svg>
+            </div>
+            <div class="window-hover-wash"></div>
+            <div class="window-accent-line"></div>
+
+            <div class="relative z-10 h-full p-7 sm:p-10 flex flex-col justify-between">
+              <div class="flex items-center justify-between font-mono text-[10px] tracking-[0.26em] uppercase text-gold/85">
+                <span data-i18n="c2Tag">PILAR 02 · DISTRIBUCIÓN</span>
+                <span>YOUTUBE ADS</span>
+              </div>
+              <div class="space-y-3">
+                <div class="font-serif italic text-6xl sm:text-7xl lg:text-[5.5rem] leading-none text-goldLight">287K+</div>
+                <h3 data-i18n="c2Title" class="font-serif text-2xl sm:text-3xl text-ivory font-normal">
+                  Vistas Demand Gen
+                </h3>
+                <p data-i18n="c2Desc" class="text-sm sm:text-[15px] text-ivory/75 max-w-md leading-relaxed">
+                  Escala real en video con pauta activa en YouTube, validada frente a fatiga creativa.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 3: 2,500h+ -->
+          <article id="wcard-2" class="window-card group">
+            <div class="window-inner flex items-center justify-center" style="background: radial-gradient(circle at 75% 60%, rgba(107, 20, 36, 0.56) 0%, rgba(12, 10, 14, 0.96) 58%, #060608 100%);">
+              <span class="font-serif italic font-light text-[13rem] sm:text-[17rem] leading-none text-gold/[0.06] select-none translate-x-10 -translate-y-6">03</span>
+              <svg viewBox="0 0 400 400" class="absolute w-72 h-72 right-6 top-10 opacity-35" fill="none" aria-hidden="true">
+                <ellipse cx="200" cy="200" rx="160" ry="62" stroke="#D8B878" stroke-width="0.75" transform="rotate(-30 200 200)" />
+                <ellipse cx="200" cy="200" rx="160" ry="62" stroke="#E8CFA0" stroke-width="0.75" transform="rotate(30 200 200)" />
+                <circle cx="200" cy="200" r="12" stroke="#E8CFA0" stroke-width="0.8" />
+              </svg>
+            </div>
+            <div class="window-hover-wash"></div>
+            <div class="window-accent-line"></div>
+
+            <div class="relative z-10 h-full p-7 sm:p-10 flex flex-col justify-between">
+              <div class="flex items-center justify-between font-mono text-[10px] tracking-[0.26em] uppercase text-gold/85">
+                <span data-i18n="c3Tag">PILAR 03 · PERMANENCIA</span>
+                <span>WATCH TIME</span>
+              </div>
+              <div class="space-y-3">
+                <div class="font-serif italic text-6xl sm:text-7xl lg:text-[5.5rem] leading-none text-goldLight">2,500h+</div>
+                <h3 data-i18n="c3Title" class="font-serif text-2xl sm:text-3xl text-ivory font-normal">
+                  Horas de reproducción
+                </h3>
+                <p data-i18n="c3Desc" class="text-sm sm:text-[15px] text-ivory/75 max-w-md leading-relaxed">
+                  Narrativa de marca que sostiene atención real y construye autoridad antes del clic.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 4: 0% -->
+          <article id="wcard-3" class="window-card group">
+            <div class="window-inner flex items-center justify-center" style="background: radial-gradient(circle at 30% 30%, rgba(107, 20, 36, 0.64) 0%, rgba(12, 10, 14, 0.96) 58%, #060608 100%);">
+              <span class="font-serif italic font-light text-[13rem] sm:text-[17rem] leading-none text-gold/[0.06] select-none translate-x-10 -translate-y-6">04</span>
+              <svg viewBox="0 0 400 400" class="absolute w-72 h-72 right-6 top-10 opacity-35" fill="none" aria-hidden="true">
+                <polygon points="200,45 340,200 200,355 60,200" stroke="#D8B878" stroke-width="0.75" />
+                <polygon points="200,95 290,200 200,305 110,200" stroke="#E8CFA0" stroke-width="0.75" />
+                <line x1="60" y1="200" x2="340" y2="200" stroke="#D8B878" stroke-opacity="0.35" stroke-width="0.7" />
+              </svg>
+            </div>
+            <div class="window-hover-wash"></div>
+            <div class="window-accent-line"></div>
+
+            <div class="relative z-10 h-full p-7 sm:p-10 flex flex-col justify-between">
+              <div class="flex items-center justify-between font-mono text-[10px] tracking-[0.26em] uppercase text-gold/85">
+                <span data-i18n="c4Tag">PILAR 04 · CONVERSIÓN</span>
+                <span>GOOGLE TAG</span>
+              </div>
+              <div class="space-y-3">
+                <div class="font-serif italic text-6xl sm:text-7xl lg:text-[5.5rem] leading-none text-goldLight">0%</div>
+                <h3 data-i18n="c4Title" class="font-serif text-2xl sm:text-3xl text-ivory font-normal">
+                  Fugas de embudo
+                </h3>
+                <p data-i18n="c4Desc" class="text-sm sm:text-[15px] text-ivory/75 max-w-md leading-relaxed">
+                  Integración directa Google Tag, Tienda Arcano y WhatsApp Business orientada a cierre.
+                </p>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Hairline Architectural Divider -->
+    <div class="max-w-7xl mx-auto px-6 sm:px-12">
+      <div class="h-px w-full bg-gradient-to-r from-transparent via-gold/25 to-transparent"></div>
+    </div>
+
+    <!-- =======================================================================
+         SECTION 03 — HORIZONTE CINÉTICO (OPPOSING HORIZONTAL BANDS + SCALE STAGE)
+         ======================================================================= -->
+    <section id="sec-horizon" class="horizon-section">
+      <!-- Upper Gliding Typographic Band (Left-to-Right) -->
+      <div class="kinetic-band-wrap mb-8 sm:mb-12">
+        <div id="band-upper" class="kinetic-band text-ivory/25 font-light"></div>
+      </div>
+
+      <!-- Centered Editorial Stage Card (Scales 0.90 -> 1.0 on Scroll) -->
+      <div id="horizon-stage-card" class="stage-card px-7 py-10 sm:px-14 sm:py-14 text-center space-y-8">
+        <div id="stage-hairline-top" class="stage-hairline"></div>
+
+        <div class="space-y-4">
+          <span data-i18n="s3Kicker" class="inline-block font-mono text-[10px] sm:text-[11px] tracking-[0.32em] uppercase text-gold">
+            03 · HORIZONTE CINÉTICO
+          </span>
+          <h2 data-i18n="s3Headline" class="font-serif text-3xl sm:text-5xl lg:text-[3.5rem] leading-[1.06] font-normal text-ivory max-w-2xl mx-auto">
+            Del primer fotograma al cierre comercial.
+          </h2>
+          <p data-i18n="s3Sub" class="text-xs sm:text-sm text-ash max-w-lg mx-auto font-light leading-relaxed">
+            Control absoluto de profundidad, ritmo y conversión bajo una sola arquitectura digital.
+          </p>
+        </div>
+
+        <!-- Controls Row: Parallax Intensity Toggle + Back to Top -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+          <!-- Intensity Selector (Sutil / Editorial / Cinemático) -->
+          <div class="inline-flex items-center gap-1 p-1 rounded-full bg-obsidian/80 border border-gold/25" role="group" aria-label="Intensidad Parallax">
+            <span data-i18n="intLabel" class="hidden md:inline-block pl-3 pr-2 font-mono text-[9px] tracking-[0.22em] uppercase text-ash">
+              PARALLAX
+            </span>
+            <button type="button" data-intensity="0.55" data-i18n="intLow" class="intensity-btn px-3.5 py-1.5 rounded-full border border-transparent font-mono text-[10px] tracking-[0.14em] uppercase text-ash hover:text-ivory cursor-pointer">
+              Sutil
+            </button>
+            <button type="button" data-intensity="1.0" data-i18n="intMid" class="intensity-btn is-active px-3.5 py-1.5 rounded-full border border-transparent font-mono text-[10px] tracking-[0.14em] uppercase text-ash hover:text-ivory cursor-pointer">
+              Editorial
+            </button>
+            <button type="button" data-intensity="1.55" data-i18n="intHigh" class="intensity-btn px-3.5 py-1.5 rounded-full border border-transparent font-mono text-[10px] tracking-[0.14em] uppercase text-ash hover:text-ivory cursor-pointer">
+              Cinemático
+            </button>
+          </div>
+
+          <!-- Back to Top Action -->
+          <button
+            id="btn-back-top"
+            type="button"
+            class="px-6 py-2.5 rounded-full bg-burgundy/65 hover:bg-burgundyRich border border-gold/55 hover:border-goldLight font-mono text-[10px] tracking-[0.2em] uppercase text-goldLight transition-all cursor-pointer"
+          >
+            ↑ <span data-i18n="backTop">Volver al inicio</span>
+          </button>
+        </div>
+
+        <div id="stage-hairline-bottom" class="stage-hairline"></div>
+      </div>
+
+      <!-- Lower Gliding Typographic Band (Right-to-Left) -->
+      <div class="kinetic-band-wrap mt-8 sm:mt-12">
+        <div id="band-lower" class="kinetic-band italic text-gold/40 font-normal"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       60FPS GPU PARALLAX ENGINE + BILINGUAL ORCHESTRATION
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      // -----------------------------------------------------------------------
+      // 1. COMPLETE BILINGUAL DICTIONARY (ES / EN)
+      // -----------------------------------------------------------------------
+      let currentLang = 'es';
+      let parallaxIntensity = 1.0;
+
+      const COPY = {
+        es: {
+          nav1: '01 / PROFUNDIDAD',
+          nav2: '02 / VENTANA',
+          nav3: '03 / HORIZONTE',
+          depthLabel: 'DEPTH',
+          monolithTopLeft: 'VISUAL LOCK · 5 ÁNGULOS',
+          monolithBottomRight: 'ESTUDIO EDITORIAL',
+          heroKicker: '01 · CAPAS DE PROFUNDIDAD',
+          heroLine1: 'Arquitectura Visual',
+          heroLine2: 'sin fugas de pauta',
+          scrollCue: 'DESLIZAR',
+          s2Kicker: '02 · SISTEMA EN PRODUCCIÓN',
+          s2Title: 'Ingeniería creativa medida al segundo.',
+          s2Copy: 'Cada fotograma responde a telemetría real de retención. Consistencia visual en IA, ritmo exacto y embudos sin fricción para escalar inversión con certeza.',
+          idx1: '98.7% · Retención 0–3s',
+          idx2: '287K+ · Demand Gen',
+          idx3: '2,500h+ · Reproducción',
+          idx4: '0% · Fugas de Embudo',
+          c1Tag: 'PILAR 01 · ATENCIÓN',
+          c1Title: 'Retención en gancho (0–3s)',
+          c1Desc: 'Control de identidad visual y ritmo exacto para detener el scroll desde el primer fotograma.',
+          c2Tag: 'PILAR 02 · DISTRIBUCIÓN',
+          c2Title: 'Vistas Demand Gen',
+          c2Desc: 'Escala real en video con pauta activa en YouTube, validada frente a fatiga creativa.',
+          c3Tag: 'PILAR 03 · PERMANENCIA',
+          c3Title: 'Horas de reproducción',
+          c3Desc: 'Narrativa de marca que sostiene atención real y construye autoridad antes del clic.',
+          c4Tag: 'PILAR 04 · CONVERSIÓN',
+          c4Title: 'Fugas de embudo',
+          c4Desc: 'Integración directa Google Tag, Tienda Arcano y WhatsApp Business orientada a cierre.',
+          s3Kicker: '03 · HORIZONTE CINÉTICO',
+          s3Headline: 'Del primer fotograma al cierre comercial.',
+          s3Sub: 'Control absoluto de profundidad, ritmo y conversión bajo una sola arquitectura digital.',
+          intLabel: 'PARALLAX',
+          intLow: 'Sutil',
+          intMid: 'Editorial',
+          intHigh: 'Cinemático',
+          backTop: 'Volver al inicio',
+          bandUpper: 'DIRECCIÓN CREATIVA · IA GENERATIVA · PAID MEDIA · ',
+          bandLower: 'VISUAL LOCK · TELEMETRÍA REAL · CONVERSIÓN · ',
+        },
+        en: {
+          nav1: '01 / DEPTH',
+          nav2: '02 / WINDOW',
+          nav3: '03 / HORIZON',
+          depthLabel: 'DEPTH',
+          monolithTopLeft: 'VISUAL LOCK · 5 ANGLES',
+          monolithBottomRight: 'EDITORIAL STUDIO',
+          heroKicker: '01 · MULTI-PLANE DEPTH',
+          heroLine1: 'Visual Architecture',
+          heroLine2: 'with zero ad leaks',
+          scrollCue: 'SCROLL',
+          s2Kicker: '02 · PRODUCTION SYSTEM',
+          s2Title: 'Creative engineering measured to the second.',
+          s2Copy: 'Every frame is backed by live retention telemetry. Locked AI brand consistency, precise pacing, and frictionless funnels built to scale ad spend with certainty.',
+          idx1: '98.7% · 0–3s Hook Hold',
+          idx2: '287K+ · Demand Gen',
+          idx3: '2,500h+ · Watch Time',
+          idx4: '0% · Funnel Leaks',
+          c1Tag: 'PILLAR 01 · ATTENTION',
+          c1Title: '0–3s Hook Retention',
+          c1Desc: 'Locked visual identity and exact pacing engineered to stop the scroll on frame one.',
+          c2Tag: 'PILLAR 02 · DISTRIBUTION',
+          c2Title: 'Demand Gen Views',
+          c2Desc: 'Real video scale with active YouTube ad spend, engineered against creative fatigue.',
+          c3Tag: 'PILLAR 03 · ENGAGEMENT',
+          c3Title: 'Watch Hours',
+          c3Desc: 'Brand storytelling that sustains genuine attention and builds authority before the click.',
+          c4Tag: 'PILLAR 04 · CONVERSION',
+          c4Title: 'Funnel Leaks',
+          c4Desc: 'Direct integration of Google Tag, Arcano Store, and WhatsApp Business built to close.',
+          s3Kicker: '03 · KINETIC HORIZON',
+          s3Headline: 'From the first frame to commercial closing.',
+          s3Sub: 'Absolute control of depth, pacing, and conversion under one unified digital architecture.',
+          intLabel: 'PARALLAX',
+          intLow: 'Subtle',
+          intMid: 'Editorial',
+          intHigh: 'Cinematic',
+          backTop: 'Back to top',
+          bandUpper: 'CREATIVE DIRECTION · GENERATIVE AI · PAID MEDIA · ',
+          bandLower: 'VISUAL LOCK · LIVE TELEMETRY · CONVERSION · ',
+        },
+      };
+
+      const bandUpperEl = document.getElementById('band-upper');
+      const bandLowerEl = document.getElementById('band-lower');
+
+      function applyLanguage(lang) {
+        currentLang = lang;
+        const dict = COPY[lang];
+        document.documentElement.lang = lang;
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key] !== undefined) {
+            el.textContent = dict[key];
+          }
+        });
+
+        // Repeat gliding band strings 5x so wide viewports never show edges
+        bandUpperEl.textContent = dict.bandUpper.repeat(5);
+        bandLowerEl.textContent = dict.bandLower.repeat(5);
+
+        document.getElementById('btn-es').classList.toggle('is-active', lang === 'es');
+        document.getElementById('btn-en').classList.toggle('is-active', lang === 'en');
+        document.getElementById('btn-es').classList.toggle('text-ash', lang !== 'es');
+        document.getElementById('btn-en').classList.toggle('text-ash', lang !== 'en');
+      }
+
+      document.querySelectorAll('[data-lang]').forEach((btn) => {
+        btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+      });
+
+      // -----------------------------------------------------------------------
+      // 2. DOM REFERENCES & LAYOUT METRICS CACHE
+      // -----------------------------------------------------------------------
+      const planeBack = document.getElementById('plane-back');
+      const planeMid = document.getElementById('plane-mid');
+      const planeFront = document.getElementById('plane-front');
+      const monolithCard = document.getElementById('monolith-card');
+
+      const secDepth = document.getElementById('sec-depth');
+      const secWindow = document.getElementById('sec-window');
+      const secHorizon = document.getElementById('sec-horizon');
+
+      const navItems = Array.from(document.querySelectorAll('[data-nav]'));
+      const stickyIndexBtns = Array.from(document.querySelectorAll('[data-card-jump]'));
+      const windowCards = Array.from(document.querySelectorAll('.window-card'));
+      const windowInners = windowCards.map((c) => c.querySelector('.window-inner'));
+
+      const horizonStageCard = document.getElementById('horizon-stage-card');
+      const stageHairlineTop = document.getElementById('stage-hairline-top');
+      const stageHairlineBottom = document.getElementById('stage-hairline-bottom');
+
+      const depthRailFill = document.getElementById('depth-rail-fill');
+      const depthPctEl = document.getElementById('depth-pct');
+
+      let vw = window.innerWidth;
+      let vh = window.innerHeight;
+      let maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+
+      let cardMetrics = [];
+      let secMetrics = { depthTop: 0, windowTop: 0, horizonTop: 0, horizonHeight: 800 };
+
+      function measureLayout() {
+        vw = window.innerWidth;
+        vh = window.innerHeight;
+        maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+
+        const scrollNow = window.scrollY || window.pageYOffset || 0;
+
+        secMetrics = {
+          depthTop: secDepth.getBoundingClientRect().top + scrollNow,
+          windowTop: secWindow.getBoundingClientRect().top + scrollNow,
+          horizonTop: secHorizon.getBoundingClientRect().top + scrollNow,
+          horizonHeight: secHorizon.offsetHeight,
+        };
+
+        cardMetrics = windowCards.map((card) => {
+          const rect = card.getBoundingClientRect();
+          return {
+            top: rect.top + scrollNow,
+            height: rect.height,
+            center: rect.top + scrollNow + rect.height * 0.5,
+          };
+        });
+      }
+
+      // -----------------------------------------------------------------------
+      // 3. INTERACTION LISTENERS (POINTER, INTENSITY, JUMP BUTTONS)
+      // -----------------------------------------------------------------------
+      const pointer = {
+        tx: 0,
+        ty: 0,
+        x: 0,
+        y: 0,
+      };
+
+      window.addEventListener('mousemove', (e) => {
+        pointer.tx = (e.clientX / vw - 0.5) * 2;
+        pointer.ty = (e.clientY / vh - 0.5) * 2;
+
+        // Metallic sheen tracking on the Section 01 monolith card
+        if (monolithCard) {
+          const rect = monolithCard.getBoundingClientRect();
+          const sx = ((e.clientX - rect.left) / rect.width) * 100;
+          const sy = ((e.clientY - rect.top) / rect.height) * 100;
+          monolithCard.style.setProperty('--sheen-x', `${sx.toFixed(1)}%`);
+          monolithCard.style.setProperty('--sheen-y', `${sy.toFixed(1)}%`);
+        }
+      }, { passive: true });
+
+      document.querySelectorAll('[data-intensity]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          parallaxIntensity = parseFloat(btn.dataset.intensity) || 1.0;
+          document.querySelectorAll('[data-intensity]').forEach((b) => {
+            b.classList.toggle('is-active', b === btn);
+          });
+        });
+      });
+
+      document.getElementById('btn-back-top').addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      stickyIndexBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.cardJump);
+          const target = windowCards[idx];
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        });
+      });
+
+      window.addEventListener('resize', measureLayout, { passive: true });
+
+      // -----------------------------------------------------------------------
+      // 4. SMOOTH 60FPS INTERPOLATED PARALLAX LOOP (LERP 0.08)
+      // -----------------------------------------------------------------------
+      let smoothScroll = window.scrollY || 0;
+      let activeNavIndex = 0;
+      let activeCardIndex = 0;
+
+      function updateParallax() {
+        requestAnimationFrame(updateParallax);
+
+        const targetScroll = window.scrollY || window.pageYOffset || 0;
+        smoothScroll += (targetScroll - smoothScroll) * 0.08;
+
+        // Smooth pointer inertia (max 12px shift)
+        pointer.x += (pointer.tx - pointer.x) * 0.07;
+        pointer.y += (pointer.ty - pointer.y) * 0.07;
+
+        const k = parallaxIntensity;
+
+        // --- A. Right-Edge Scroll Depth Rail & Telemetry ---
+        const totalProgress = Math.max(0, Math.min(1, smoothScroll / maxScroll));
+        if (depthRailFill) {
+          depthRailFill.style.transform = `scaleY(${totalProgress.toFixed(4)})`;
+        }
+        if (depthPctEl) {
+          const pctStr = String(Math.round(totalProgress * 100)).padStart(3, '0') + '%';
+          if (depthPctEl.textContent !== pctStr) depthPctEl.textContent = pctStr;
+        }
+
+        // --- B. Top Chrome Active Section Highlight ---
+        const probeY = smoothScroll + vh * 0.42;
+        let nextNav = 0;
+        if (probeY >= secMetrics.horizonTop) {
+          nextNav = 2;
+        } else if (probeY >= secMetrics.windowTop) {
+          nextNav = 1;
+        }
+        if (nextNav !== activeNavIndex) {
+          activeNavIndex = nextNav;
+          navItems.forEach((item, idx) => item.classList.toggle('is-active', idx === activeNavIndex));
+        }
+
+        // --- C. SECTION 01: Multi-Plane Depth Parallax + Pointer Inertia ---
+        if (smoothScroll < vh * 1.45) {
+          // Back layer (slowest 0.2x perceived speed -> lags behind scroll)
+          const backY = smoothScroll * 0.38 * k;
+          const backPx = pointer.x * -5;
+          const backPy = pointer.y * -4;
+          planeBack.style.transform = `translate3d(${backPx.toFixed(2)}px, ${(backY + backPy).toFixed(2)}px, 0)`;
+
+          // Middle layer (medium 0.5x perceived speed)
+          const midY = smoothScroll * 0.16 * k;
+          const midPx = pointer.x * 7;
+          const midPy = pointer.y * 6;
+          planeMid.style.transform = `translate3d(${midPx.toFixed(2)}px, ${(midY + midPy).toFixed(2)}px, 0)`;
+
+          // Front layer (fastest 1.15x perceived speed -> glides upward past monolith)
+          const frontY = -smoothScroll * 0.15 * k;
+          const frontPx = pointer.x * 12;
+          const frontPy = pointer.y * 10;
+          planeFront.style.transform = `translate3d(${frontPx.toFixed(2)}px, ${(frontY + frontPy).toFixed(2)}px, 0)`;
+        }
+
+        // --- D. SECTION 02: Opposing-Speed Window Parallax Cards ---
+        let closestDist = Infinity;
+        let closestIdx = activeCardIndex;
+
+        for (let i = 0; i < cardMetrics.length; i++) {
+          const m = cardMetrics[i];
+          const centerInView = m.center - smoothScroll;
+          const rel = (centerInView - vh * 0.5) / vh; // -1 (above) to +1 (below)
+
+          if (Math.abs(rel) < closestDist) {
+            closestDist = Math.abs(rel);
+            closestIdx = i;
+          }
+
+          // Only transform cards near viewport for optimal GPU usage
+          if (rel > -1.4 && rel < 1.4) {
+            const clampedRel = Math.max(-1.1, Math.min(1.1, rel));
+            const shiftY = clampedRel * -62 * k;
+            windowInners[i].style.transform = `translate3d(0, ${shiftY.toFixed(2)}px, 0)`;
+          }
+        }
+
+        if (closestIdx !== activeCardIndex) {
+          activeCardIndex = closestIdx;
+          stickyIndexBtns.forEach((btn, idx) => btn.classList.toggle('is-active', idx === activeCardIndex));
+        }
+
+        // --- E. SECTION 03: Opposing Horizontal Bands + Center Stage Scale ---
+        const horizonCenterInView = (secMetrics.horizonTop + secMetrics.horizonHeight * 0.5) - smoothScroll;
+        const hRel = (horizonCenterInView - vh * 0.5) / vh;
+
+        if (hRel > -1.6 && hRel < 1.6) {
+          const travel = Math.min(340, vw * 0.28) * k;
+          const upperX = -hRel * travel;
+          const lowerX = hRel * travel;
+
+          bandUpperEl.style.transform = `translate3d(calc(-24% + ${upperX.toFixed(2)}px), 0, 0)`;
+          bandLowerEl.style.transform = `translate3d(calc(-24% + ${lowerX.toFixed(2)}px), 0, 0)`;
+
+          // Smooth scale 0.90 -> 1.0 and hairline unveil as stage enters center
+          const closeness = 1 - Math.min(1, Math.abs(hRel) * 1.12);
+          const scaleVal = 0.90 + 0.10 * closeness;
+          const lineScale = 0.12 + 0.88 * closeness;
+
+          horizonStageCard.style.transform = `scale(${scaleVal.toFixed(4)})`;
+          stageHairlineTop.style.transform = `scaleX(${lineScale.toFixed(4)})`;
+          stageHairlineBottom.style.transform = `scaleX(${lineScale.toFixed(4)})`;
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // 5. BOOTSTRAP
+      // -----------------------------------------------------------------------
+      applyLanguage('es');
+
+      window.addEventListener('load', () => {
+        measureLayout();
+        // Re-measure once webfonts finish settling
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(measureLayout);
+        }
+        requestAnimationFrame(updateParallax);
+      });
+    })();
+  </script>
+</body>
+</html>

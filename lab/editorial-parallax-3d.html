@@ -1,0 +1,2779 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ARCANO · Editorial Parallax 3D</title>
+  <link id="site-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><circle cx=%2232%22 cy=%2232%22 r=%2228%22 fill=%22%23070607%22 stroke=%22%23d8b878%22 stroke-width=%224%22/></svg>" />
+  <meta id="meta-desc" name="description" content="Experiencia editorial inmersiva con Parallax Z, Cortina de Terciopelo, Lente de Contraste y Bandas Arquitectónicas." />
+  <meta id="meta-og-title" property="og:title" content="ARCANO · Editorial Parallax 3D" />
+  <meta id="meta-og-desc" property="og:description" content="Experiencia editorial inmersiva con Parallax Z, Cortina de Terciopelo, Lente de Contraste y Bandas Arquitectónicas." />
+  <meta id="meta-og-image" property="og:image" content="" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&family=Space+Grotesk:wght@300;400;500&family=Syne:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       1. TOKENS DE DISEÑO Y ESTILO EDITORIAL DE LUJO
+       ========================================================================= */
+    :root {
+      --font-display: 'Cormorant Garamond';
+      --font-body: 'Inter';
+      --obsidian: #070607;
+      --obsidian-rgb: 7, 6, 7;
+      --burgundy: #4A0E1B;
+      --burgundy-rgb: 74, 14, 27;
+      --burgundy-rich: #691426;
+      --burgundy-rich-rgb: 105, 20, 38;
+      --gold: #D8B878;
+      --gold-rgb: 216, 184, 120;
+      --gold-muted: #C59F59;
+      --ivory: #F4EFE6;
+      --ivory-rgb: 244, 239, 230;
+      --warm-gray: #8A817C;
+      --hairline: rgba(var(--gold-rgb), 0.18);
+      --hairline-strong: rgba(var(--gold-rgb), 0.38);
+      --glass: rgba(12, 9, 11, 0.84);
+      --layer-blur: 2px;
+      --ease-luxury: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--obsidian);
+      color: var(--ivory);
+      font-family: var(--font-body), -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    /* =========================================================================
+       2. FONDO DE ESTUDIO, PARTÍCULAS Z Y CAPAS PARALLAX
+       ========================================================================= */
+    body {
+      perspective: 1200px;
+      perspective-origin: 50% 42%;
+    }
+
+    .studio-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 70% 55% at 50% 42%, rgba(var(--burgundy-rgb), 0.24) 0%, rgba(16, 6, 9, 0.2) 45%, rgba(var(--obsidian-rgb), 1) 100%);
+      transform: translateZ(-600px) scale(1.6);
+      will-change: transform;
+    }
+
+    #editorial-z-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .studio-frame {
+      position: fixed;
+      inset: 1.25rem;
+      z-index: 2;
+      pointer-events: none;
+      border: 1px solid rgba(var(--gold-rgb), 0.08);
+      border-radius: 1rem;
+      will-change: transform;
+    }
+
+    .px-layer {
+      position: fixed;
+      z-index: 3;
+      pointer-events: none !important;
+      object-fit: cover;
+      border: 1px solid rgba(var(--gold-rgb), 0.35);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7);
+      transition: opacity 0.4s ease, filter 0.25s ease;
+      will-change: transform, filter;
+    }
+
+    .px-layer.is-hidden {
+      opacity: 0 !important;
+      visibility: hidden;
+    }
+
+    .px-portrait {
+      right: -2vw;
+      top: 8vh;
+      width: min(30vw, 340px);
+      height: min(38vh, 360px);
+      border-radius: 1rem;
+      opacity: 0.92;
+      transform: translateZ(-160px);
+    }
+
+    .px-body {
+      left: -3vw;
+      bottom: -4vh;
+      width: min(22vw, 250px);
+      height: min(30vh, 270px);
+      border-radius: 1rem;
+      border-color: rgba(var(--gold-rgb), 0.25);
+      opacity: 0.85;
+      transform: translateZ(-320px);
+    }
+
+    .px-bracelet {
+      right: 6vw;
+      bottom: 12vh;
+      width: min(14vw, 150px);
+      height: min(14vw, 150px);
+      border-radius: 50%;
+      border-color: rgba(var(--gold-rgb), 0.45);
+      opacity: 0.9;
+      transform: translateZ(120px);
+    }
+
+    @media (max-width: 900px) {
+      .px-body, .px-bracelet { display: none; }
+      .px-portrait { width: 44vw; height: 26vh; opacity: 0.5; }
+    }
+
+    /* =========================================================================
+       3. CABECERA EDITORIAL SUPERIOR
+       ========================================================================= */
+    .top-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 1.5rem 2.25rem;
+      pointer-events: none;
+    }
+
+    .brand-lockup {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      text-decoration: none;
+      color: var(--ivory);
+    }
+
+    .brand-monogram {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--hairline-strong);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display), serif;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--gold);
+      background: radial-gradient(circle at 30% 30%, rgba(var(--gold-rgb), 0.16), rgba(var(--burgundy-rgb), 0.35));
+      flex-shrink: 0;
+    }
+
+    .brand-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.12rem;
+    }
+
+    .brand-name {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ivory);
+    }
+
+    .brand-name span {
+      color: var(--gold);
+      margin: 0 0.28rem;
+    }
+
+    .brand-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      color: var(--warm-gray);
+    }
+
+    .header-controls {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .cta-top-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.42rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--hairline-strong);
+      background: rgba(var(--burgundy-rich-rgb), 0.72);
+      color: var(--gold);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.64rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.35s var(--ease-luxury);
+    }
+
+    .cta-top-btn:hover {
+      background: var(--gold);
+      color: var(--obsidian);
+    }
+
+    .cta-top-btn.is-hidden {
+      display: none;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.15rem;
+      padding: 0.22rem;
+      border-radius: 999px;
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--hairline);
+    }
+
+    .lang-btn, .cfg-trigger-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--warm-gray);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.64rem;
+      letter-spacing: 0.14em;
+      padding: 0.34rem 0.68rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: color 0.3s ease, background-color 0.35s var(--ease-luxury);
+    }
+
+    .lang-btn:hover, .cfg-trigger-btn:hover {
+      color: var(--ivory);
+    }
+
+    .lang-btn.is-active {
+      background-color: var(--gold);
+      color: var(--obsidian);
+    }
+
+    .cfg-trigger-btn {
+      background: var(--glass);
+      border: 1px solid var(--hairline);
+      color: var(--gold);
+      padding: 0.52rem 0.88rem;
+    }
+
+    /* =========================================================================
+       4. ESCENARIO EDITORIAL Y TRANSICIÓN ENTRE ESCENAS
+       ========================================================================= */
+    .stage-viewport {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .z-camera-rig {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition:
+        opacity 0.65s var(--ease-luxury),
+        transform 0.75s var(--ease-luxury),
+        visibility 0.65s;
+      pointer-events: none;
+    }
+
+    .scene.is-active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .z-plane-back,
+    .z-plane-mid,
+    .z-plane-front {
+      transform: none;
+    }
+
+    /* =========================================================================
+       EFECTO 01: CORTINA EDITORIAL
+       ========================================================================= */
+    .curtain-shell {
+      width: 100%;
+      max-width: 1220px;
+      padding: 5.25rem 2.5rem 6.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: 100%;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.35rem;
+      padding: 0 0.25rem;
+    }
+
+    .section-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.66rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .section-note {
+      font-family: var(--font-display), serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--warm-gray);
+    }
+
+    .curtain-list {
+      width: 100%;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .curtain-row {
+      position: relative;
+      border-bottom: 1px solid var(--hairline);
+      padding: clamp(1.05rem, 2.3vh, 1.95rem) 1.4rem;
+      cursor: pointer;
+      overflow: hidden;
+      transition: border-color 0.5s var(--ease-luxury);
+    }
+
+    .curtain-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(var(--burgundy-rgb), 0.24) 0%,
+        rgba(var(--burgundy-rich-rgb), 0.88) 34%,
+        rgba(var(--burgundy-rgb), 0.92) 72%,
+        rgba(var(--burgundy-rgb), 0.28) 100%
+      );
+      transform: scaleY(0);
+      transform-origin: center center;
+      transition: transform 0.6s var(--ease-luxury);
+      pointer-events: none;
+    }
+
+    .curtain-row:hover .curtain-bg,
+    .curtain-row.is-open .curtain-bg {
+      transform: scaleY(1);
+    }
+
+    .curtain-row-main {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 3.2rem 1fr auto;
+      align-items: center;
+      gap: 1.35rem;
+    }
+
+    .curtain-index {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      letter-spacing: 0.18em;
+      color: var(--warm-gray);
+      transition: transform 0.55s var(--ease-luxury), color 0.4s ease;
+    }
+
+    .curtain-row:hover .curtain-index,
+    .curtain-row.is-open .curtain-index {
+      color: var(--gold);
+      transform: translateX(5px);
+    }
+
+    .slot-mask {
+      position: relative;
+      overflow: hidden;
+      display: inline-block;
+      height: 1.16em;
+      line-height: 1.14;
+      font-family: var(--font-display), serif;
+      font-size: clamp(1.85rem, 4.1vw, 3.85rem);
+    }
+
+    .slot-text {
+      display: block;
+      white-space: nowrap;
+      transition: transform 0.65s var(--ease-luxury);
+      will-change: transform;
+    }
+
+    .slot-text--upright {
+      font-weight: 400;
+      color: var(--ivory);
+      transform: translateY(0%);
+    }
+
+    .slot-text--italic {
+      position: absolute;
+      top: 0;
+      left: 0;
+      font-weight: 500;
+      font-style: italic;
+      color: var(--gold);
+      transform: translateY(112%);
+    }
+
+    .curtain-row:hover .slot-text--upright,
+    .curtain-row.is-open .slot-text--upright {
+      transform: translateY(-112%);
+    }
+
+    .curtain-row:hover .slot-text--italic,
+    .curtain-row.is-open .slot-text--italic {
+      transform: translateY(0%);
+    }
+
+    .curtain-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(0.6rem, 0.8vw, 0.7rem);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      padding: 0.48rem 1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(var(--gold-rgb), 0.3);
+      background: rgba(var(--obsidian-rgb), 0.5);
+      white-space: nowrap;
+      transition: all 0.45s var(--ease-luxury);
+    }
+
+    .curtain-row:hover .curtain-pill,
+    .curtain-row.is-open .curtain-pill {
+      background-color: var(--gold);
+      color: var(--obsidian);
+      border-color: var(--gold);
+    }
+
+    .curtain-mobile-drawer {
+      position: relative;
+      z-index: 2;
+      display: none;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.5s var(--ease-luxury);
+    }
+
+    .curtain-mobile-inner { overflow: hidden; }
+
+    .curtain-mobile-copy {
+      padding-top: 0.65rem;
+      padding-left: 2.6rem;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: rgba(var(--ivory-rgb), 0.86);
+    }
+
+    .floating-kpi-card {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 60;
+      width: 305px;
+      padding: 1.25rem 1.45rem;
+      border-radius: 0.85rem;
+      background: rgba(11, 7, 9, 0.94);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--hairline-strong);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.78);
+      pointer-events: none;
+      opacity: 0;
+      transform: translate3d(-500px, -500px, 0) scale(0.95);
+      transition: opacity 0.35s var(--ease-luxury);
+      will-change: transform, opacity;
+    }
+
+    .floating-kpi-card.is-visible { opacity: 1; }
+
+    .fkc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--hairline);
+      padding-bottom: 0.6rem;
+      margin-bottom: 0.7rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--warm-gray);
+    }
+
+    .fkc-head strong { color: var(--gold); font-weight: 400; }
+
+    .fkc-metric {
+      font-family: var(--font-display), serif;
+      font-style: italic;
+      font-size: 2.25rem;
+      line-height: 1.05;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .fkc-proof {
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: rgba(var(--ivory-rgb), 0.9);
+    }
+
+    @media (hover: none), (pointer: coarse), (max-width: 900px) {
+      .floating-kpi-card { display: none !important; }
+      .curtain-mobile-drawer { display: grid; }
+      .curtain-row.is-open .curtain-mobile-drawer { grid-template-rows: 1fr; }
+    }
+
+    /* =========================================================================
+       EFECTO 02: LENTE DE CONTRASTE (FUERA DE RIG 3D PARA FIXED EXACTO)
+       ========================================================================= */
+    .lens-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .lens-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 5.5rem 2.25rem 8.5rem;
+      text-align: center;
+    }
+
+    .lens-layer--base { z-index: 1; }
+
+    .lens-layer--reveal {
+      z-index: 2;
+      background:
+        radial-gradient(ellipse 80% 70% at 50% 48%, rgba(var(--burgundy-rich-rgb), 0.96) 0%, rgba(var(--burgundy-rgb), 0.98) 55%, rgba(36, 6, 13, 1) 100%);
+      clip-path: circle(145px at 50% 48%);
+      -webkit-clip-path: circle(145px at 50% 48%);
+      will-change: clip-path;
+      pointer-events: none;
+    }
+
+    .lens-content {
+      max-width: 1020px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.85rem;
+    }
+
+    .lens-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+    }
+
+    .lens-layer--base .lens-kicker { color: var(--warm-gray); }
+    .lens-layer--reveal .lens-kicker { color: var(--gold); }
+
+    .lens-headline {
+      font-family: var(--font-display), serif;
+      font-size: clamp(2.1rem, 5.8vw, 5.4rem);
+      line-height: 1.04;
+      max-width: 18ch;
+    }
+
+    .lens-layer--base .lens-headline {
+      font-weight: 300;
+      color: rgba(var(--ivory-rgb), 0.36);
+    }
+
+    .lens-layer--reveal .lens-headline {
+      font-weight: 500;
+      font-style: italic;
+      color: var(--ivory);
+    }
+
+    .lens-layer--reveal .lens-headline em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .lens-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+    }
+
+    .lens-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(0.6rem, 0.82vw, 0.7rem);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 0.48rem 1rem;
+      border-radius: 999px;
+    }
+
+    .lens-layer--base .lens-tag {
+      color: var(--warm-gray);
+      border: 1px solid rgba(138, 129, 124, 0.25);
+      background: rgba(14, 11, 13, 0.5);
+    }
+
+    .lens-layer--reveal .lens-tag {
+      color: var(--gold);
+      border: 1px solid rgba(var(--gold-rgb), 0.55);
+      background: rgba(var(--obsidian-rgb), 0.35);
+    }
+
+    .lens-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 25;
+      border-radius: 50%;
+      border: 1px solid rgba(var(--gold-rgb), 0.65);
+      box-shadow: 0 0 32px rgba(var(--gold-rgb), 0.16), inset 0 0 20px rgba(var(--gold-rgb), 0.08);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s var(--ease-luxury);
+      will-change: transform, width, height, opacity;
+    }
+
+    .lens-ring::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      transform: translate(-50%, -50%);
+    }
+
+    .lens-footer-bar {
+      position: fixed;
+      bottom: 5.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 35;
+      display: none;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 0.38rem 0.45rem 0.38rem 1.15rem;
+      border-radius: 999px;
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--hairline);
+      max-width: 92vw;
+    }
+
+    .lens-footer-bar.is-visible {
+      display: flex;
+    }
+
+    .lens-hint-text {
+      font-size: 0.72rem;
+      color: rgba(var(--ivory-rgb), 0.75);
+      white-space: nowrap;
+    }
+
+    .lens-lock-btn {
+      appearance: none;
+      border: 1px solid rgba(var(--gold-rgb), 0.4);
+      background: rgba(var(--burgundy-rgb), 0.6);
+      color: var(--gold);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.3s var(--ease-luxury);
+    }
+
+    .lens-lock-btn.is-locked {
+      background: var(--gold);
+      color: var(--obsidian);
+      border-color: var(--gold);
+    }
+
+    /* =========================================================================
+       EFECTO 03: BANDAS ARQUITECTÓNICAS
+       ========================================================================= */
+    .ribbon-shell {
+      width: 100%;
+      max-width: 1260px;
+      padding: 5.25rem 2.5rem 6.5rem;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .ribbon-container {
+      width: 100%;
+      height: min(58vh, 500px);
+      display: flex;
+      border: 1px solid var(--hairline);
+      border-radius: 0.9rem;
+      overflow: hidden;
+      background: rgba(10, 8, 9, 0.82);
+    }
+
+    .ribbon-panel {
+      position: relative;
+      flex: 0.75;
+      min-width: 0;
+      height: 100%;
+      border-right: 1px solid var(--hairline);
+      background: var(--obsidian);
+      overflow: hidden;
+      cursor: pointer;
+      transition: flex 0.75s var(--ease-luxury);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.85rem 1.65rem;
+    }
+
+    .ribbon-panel:last-child { border-right: none; }
+
+    .ribbon-glow {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: radial-gradient(ellipse 110% 75% at 50% 108%, rgba(var(--burgundy-rich-rgb), 0.85) 0%, rgba(var(--burgundy-rgb), 0.48) 45%, rgba(var(--obsidian-rgb), 0) 85%);
+      opacity: 0;
+      transition: opacity 0.7s var(--ease-luxury);
+      pointer-events: none;
+    }
+
+    .ribbon-panel.is-expanded { flex: 3.1; }
+    .ribbon-panel.is-expanded .ribbon-glow { opacity: 1; }
+
+    .ribbon-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .ribbon-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.2em;
+      color: var(--warm-gray);
+    }
+
+    .ribbon-panel.is-expanded .ribbon-num { color: var(--gold); }
+
+    .ribbon-stage-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-muted);
+      opacity: 0;
+      white-space: nowrap;
+      transition: opacity 0.45s ease 0.12s;
+    }
+
+    .ribbon-panel.is-expanded .ribbon-stage-tag { opacity: 1; }
+
+    .ribbon-vertical-title {
+      position: relative;
+      z-index: 2;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      align-self: center;
+      margin-bottom: 0.75rem;
+      font-family: var(--font-display), serif;
+      font-size: clamp(1.25rem, 1.8vw, 1.7rem);
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      color: rgba(var(--ivory-rgb), 0.78);
+      white-space: nowrap;
+      transition: opacity 0.35s ease;
+    }
+
+    .ribbon-panel.is-expanded .ribbon-vertical-title {
+      display: none;
+    }
+
+    .ribbon-body {
+      position: relative;
+      z-index: 2;
+      display: none;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 1rem;
+      min-width: 260px;
+      max-width: 480px;
+    }
+
+    .ribbon-panel.is-expanded .ribbon-body {
+      display: flex;
+    }
+
+    .ribbon-metric {
+      font-family: var(--font-display), serif;
+      font-style: italic;
+      font-size: clamp(2.9rem, 5vw, 4.8rem);
+      line-height: 0.95;
+      color: var(--gold);
+    }
+
+    .ribbon-title-expanded {
+      font-family: var(--font-display), serif;
+      font-size: clamp(1.45rem, 2.1vw, 2.05rem);
+      font-weight: 500;
+      color: var(--ivory);
+    }
+
+    .ribbon-desc {
+      font-size: clamp(0.84rem, 1vw, 0.95rem);
+      line-height: 1.55;
+      color: rgba(var(--ivory-rgb), 0.82);
+    }
+
+    .ribbon-progress-track {
+      width: 100%;
+      height: 1px;
+      background: rgba(var(--gold-rgb), 0.2);
+      overflow: hidden;
+    }
+
+    .ribbon-progress-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--gold-muted), var(--gold), rgba(var(--ivory-rgb), 0.9));
+    }
+
+    /* =========================================================================
+       5. DOCK INFERIOR DE NAVEGACIÓN ENTRE ESCENAS
+       ========================================================================= */
+    .dock-wrap {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 45;
+      max-width: 94vw;
+    }
+
+    .dock {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.34rem;
+      border-radius: 999px;
+      background: var(--glass);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(var(--gold-rgb), 0.26);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.82);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .dock::-webkit-scrollbar { display: none; }
+
+    .dock-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--warm-gray);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.58rem 1.1rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.35s var(--ease-luxury);
+    }
+
+    .dock-btn:hover { color: var(--ivory); }
+
+    .dock-btn.is-active {
+      color: var(--gold);
+      background: linear-gradient(135deg, rgba(var(--burgundy-rich-rgb), 0.88), rgba(var(--burgundy-rgb), 0.94));
+      border-color: rgba(var(--gold-rgb), 0.52);
+    }
+
+    /* =========================================================================
+       6. ESTUDIO LATERAL DE CALIBRACIÓN Y EXPORTACIÓN SIN CÓDIGO
+       ========================================================================= */
+    #config-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(420px, 95vw);
+      z-index: 90;
+      background: rgba(9, 7, 8, 0.97);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-left: 1px solid var(--hairline-strong);
+      transform: translateX(100%);
+      transition: transform 0.42s var(--ease-luxury);
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+
+    #config-drawer.is-open { transform: translateX(0); }
+
+    body.mobile-preview-mode {
+      background: #040406;
+    }
+    body.mobile-preview-mode .stage-viewport,
+    body.mobile-preview-mode .top-header,
+    body.mobile-preview-mode .dock-wrap,
+    body.mobile-preview-mode .studio-frame,
+    body.mobile-preview-mode .px-layer {
+      max-width: 390px;
+      left: 50%;
+      right: auto;
+      transform: translateX(-50%);
+    }
+
+    .drawer-head {
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .drawer-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .drawer-status {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.6rem;
+      color: var(--warm-gray);
+      margin-top: 0.15rem;
+    }
+
+    .mini-btn {
+      appearance: none;
+      border: 1px solid var(--hairline);
+      background: transparent;
+      color: var(--warm-gray);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.36rem 0.55rem;
+      border-radius: 0.45rem;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover, .mini-btn.is-active {
+      color: var(--gold);
+      border-color: var(--hairline-strong);
+      background: rgba(var(--gold-rgb), 0.14);
+    }
+
+    .drawer-export-bar {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--hairline);
+      background: rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .btn-export-main {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border-radius: 0.55rem;
+      border: 1px solid var(--hairline-strong);
+      background: rgba(var(--gold-rgb), 0.16);
+      color: var(--gold);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.64rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .btn-export-main:hover {
+      background: rgba(var(--gold-rgb), 0.26);
+    }
+
+    .export-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.35rem;
+    }
+
+    .drawer-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.35rem;
+      padding: 0.25rem;
+      border-radius: 0.55rem;
+      border: 1px solid var(--hairline);
+      background: rgba(0, 0, 0, 0.45);
+      margin: 0.75rem 1rem 0;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0.85rem 1rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .cfg-section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      padding-top: 0.55rem;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .cfg-section-label:first-child {
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .cfg-input, .cfg-select, .cfg-textarea {
+      width: 100%;
+      padding: 0.42rem 0.6rem;
+      border-radius: 0.45rem;
+      border: 1px solid var(--hairline);
+      background: rgba(0, 0, 0, 0.55);
+      color: var(--ivory);
+      font-size: 0.72rem;
+      outline: none;
+    }
+
+    .cfg-input:focus, .cfg-select:focus, .cfg-textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .cfg-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.4rem;
+    }
+
+    .cfg-row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0.35rem;
+    }
+
+    .cfg-row-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.45rem;
+    }
+
+    .cfg-color-input {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 26px;
+      border: 1px solid var(--hairline-strong);
+      border-radius: 0.45rem;
+      background: transparent;
+      cursor: pointer;
+      padding: 1px;
+    }
+
+    .cfg-color-input::-webkit-color-swatch-wrapper { padding: 0; }
+    .cfg-color-input::-webkit-color-swatch { border: none; border-radius: 0.35rem; }
+
+    .cfg-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 3px;
+      background: rgba(var(--gold-rgb), 0.28);
+      border-radius: 999px;
+      outline: none;
+    }
+
+    .cfg-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 1px solid var(--obsidian);
+      cursor: pointer;
+    }
+
+    .hidden-pane { display: none !important; }
+
+    @media (max-width: 900px) {
+      .studio-frame { inset: 0.65rem; }
+      .top-header { padding: 1.15rem 1.2rem; }
+      .brand-sub, .section-note, .cta-top-btn { display: none; }
+      .curtain-shell, .ribbon-shell { padding: 4.5rem 1.2rem 5.8rem; }
+      .curtain-row { padding: 0.95rem 0.8rem; }
+      .curtain-row-main { grid-template-columns: 2rem 1fr; gap: 0.4rem 0.65rem; }
+      .curtain-pill { grid-column: 2 / 3; justify-self: start; padding: 0.28rem 0.7rem; }
+      .lens-layer { padding: 4.5rem 1.25rem 8.8rem; }
+      .lens-footer-bar { bottom: 4.95rem; gap: 0.5rem; padding: 0.32rem 0.38rem 0.32rem 0.85rem; }
+      .lens-hint-text { font-size: 0.62rem; }
+      .ribbon-container { flex-direction: column; height: auto; max-height: calc(100vh - 12.5rem); }
+      .ribbon-panel { flex: none; width: 100%; height: auto; border-right: none; border-bottom: 1px solid var(--hairline); padding: 1rem 1.15rem; }
+      .ribbon-panel:last-child { border-bottom: none; }
+      .ribbon-panel.is-expanded { flex: none; padding: 1.25rem 1.15rem; }
+      .ribbon-vertical-title { writing-mode: horizontal-tb; transform: none; align-self: flex-start; margin-bottom: 0; margin-top: 0.25rem; font-size: 1.3rem; }
+      .ribbon-metric { font-size: 2.35rem; }
+      .dock-btn { font-size: 0.6rem; padding: 0.5rem 0.82rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fondo ambiental y lienzo de partículas en Eje Z -->
+  <div class="studio-backdrop" aria-hidden="true"></div>
+  <canvas id="editorial-z-canvas" aria-hidden="true"></canvas>
+  <div class="studio-frame" aria-hidden="true"></div>
+
+  <!-- 3 Capas Parallax en Eje Z (configurables o subibles desde el estudio) -->
+  <img id="px-layer-portrait" class="px-layer px-portrait" src="https://placehold.co/420x520/19070c/d8b878?text=CAPA+MEDIA+Z" alt="Capa Media Parallax" aria-hidden="true" />
+  <img id="px-layer-body" class="px-layer px-body" src="https://placehold.co/340x400/120508/c59f59?text=CAPA+FONDO+Z" alt="Capa Fondo Parallax" aria-hidden="true" />
+  <img id="px-layer-bracelet" class="px-layer px-bracelet" src="https://placehold.co/220x220/260a11/d8b878?text=FRENTE+Z" alt="Capa Frontal Parallax" aria-hidden="true" />
+
+  <!-- Cabecera Superior -->
+  <header class="top-header">
+    <a id="brand-link" href="#inicio" class="brand-lockup">
+      <span id="brand-monogram" class="brand-monogram">A</span>
+      <span class="brand-meta">
+        <span class="brand-name"><strong id="brand-name-text" style="font-weight:500;">ARCANO</strong><span>·</span><span id="hdr-title-text">EDITORIAL PARALLAX 3D</span></span>
+        <span id="hdr-sub-text" class="brand-sub">Dirección Creativa IA · Paid Media · Embudos de Venta</span>
+      </span>
+    </a>
+
+    <div class="header-controls">
+      <a id="btn-top-cta" href="#cta" class="cta-top-btn">✦ Ver Oferta</a>
+      <div class="lang-switch" role="group" aria-label="Idioma">
+        <button id="btn-lang-es" type="button" class="lang-btn is-active" data-lang="es">ES</button>
+        <button id="btn-lang-en" type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+      <button id="btn-open-config" type="button" class="cfg-trigger-btn">⚙ Calibrar</button>
+    </div>
+  </header>
+
+  <!-- Escenario Principal con Parallax Z Real -->
+  <main id="stage-viewport" class="stage-viewport">
+    <div id="z-camera-rig" class="z-camera-rig">
+
+      <!-- ESCENA 01: CORTINA EDITORIAL -->
+      <section id="scene-1" class="scene" aria-label="Cortina Editorial">
+        <div class="curtain-shell">
+          <div class="section-head z-plane-back">
+            <span id="e1-kicker" class="section-kicker">01 · SISTEMA ARCANO — ÍNDICE DE IMPACTO</span>
+            <span id="e1-note" class="section-note">Pasa el cursor sobre cada pilar para inspeccionar la evidencia</span>
+          </div>
+          <div id="curtain-list" class="curtain-list z-plane-mid"></div>
+        </div>
+      </section>
+
+      <!-- ESCENA 02: LENTE DE CONTRASTE -->
+      <section id="scene-2" class="scene" aria-label="Lente de Contraste">
+        <div id="lens-stage" class="lens-stage">
+          <div class="lens-layer lens-layer--base">
+            <div class="lens-content">
+              <span id="e2-base-kicker" class="lens-kicker z-plane-back">DIAGNÓSTICO DE PAUTA · EL DOLOR</span>
+              <h1 id="e2-base-headline" class="lens-headline z-plane-mid">LA FATIGA CREATIVA QUEMA TU PRESUPUESTO EN SILENCIO.</h1>
+              <div id="e2-base-tags" class="lens-tags z-plane-front"></div>
+            </div>
+          </div>
+
+          <div id="lens-reveal-layer" class="lens-layer lens-layer--reveal" aria-hidden="true">
+            <div class="lens-content">
+              <span id="e2-rev-kicker" class="lens-kicker">ARQUITECTURA ARCANO · LA SOLUCIÓN</span>
+              <h1 id="e2-rev-headline" class="lens-headline"><em>98.7% DE RETENCIÓN.</em> CERO FUGAS EN TU EMBUDO.</h1>
+              <div id="e2-rev-tags" class="lens-tags"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ESCENA 03: BANDAS ARQUITECTÓNICAS -->
+      <section id="scene-3" class="scene" aria-label="Bandas Arquitectónicas">
+        <div class="ribbon-shell">
+          <div class="section-head z-plane-back">
+            <span id="e3-kicker" class="section-kicker">03 · EMBUDO ARCANO — ARQUITECTURA DE CONVERSIÓN</span>
+            <span id="e3-note" class="section-note">Explora las 4 etapas del sistema de adquisición</span>
+          </div>
+          <div id="ribbon-container" class="ribbon-container z-plane-mid"></div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Aro y Barra del Lente anclados al viewport real (sin desfase 3D) -->
+  <div id="lens-ring" class="lens-ring" aria-hidden="true"></div>
+  <div id="lens-footer-bar" class="lens-footer-bar">
+    <span id="e2-hint" class="lens-hint-text">Mueve el cursor para revelar el contraste</span>
+    <button id="btn-lock-reveal" type="button" class="lens-lock-btn">Mantener Revelado</button>
+  </div>
+
+  <!-- Tarjeta Flotante de Métrica (Efecto 01) -->
+  <aside id="floating-kpi-card" class="floating-kpi-card" aria-hidden="true">
+    <div class="fkc-head">
+      <span id="fkc-label">ARCANO · KPI</span>
+      <strong id="fkc-num">01</strong>
+    </div>
+    <div id="fkc-metric" class="fkc-metric">98.7%</div>
+    <p id="fkc-proof" class="fkc-proof">Gancho de alto contraste y cortes al pulso musical que detienen el scroll.</p>
+  </aside>
+
+  <!-- Dock Inferior de Escenas -->
+  <nav class="dock-wrap" aria-label="Efectos Editoriales">
+    <div class="dock">
+      <button id="dock-1" type="button" class="dock-btn is-active" data-scene="1">01 · Cortina Editorial</button>
+      <button id="dock-2" type="button" class="dock-btn" data-scene="2">02 · Lente de Contraste</button>
+      <button id="dock-3" type="button" class="dock-btn" data-scene="3">03 · Bandas Arquitectónicas</button>
+    </div>
+  </nav>
+
+  <!-- =========================================================================
+       PANEL LATERAL DE CALIBRACIÓN BILINGÜE (ES / EN) Y EXPORTACIÓN
+       ========================================================================= -->
+  <aside id="config-drawer" aria-label="Estudio Editorial sin Código">
+    <div class="drawer-head">
+      <div>
+        <div class="drawer-title">Estudio Editorial · Parallax Z</div>
+        <div id="cfg-status-bar" class="drawer-status">60/120Hz Delta-Time · Listo para clonar</div>
+      </div>
+      <div style="display:flex;gap:0.35rem;">
+        <button id="btn-mobile-preview" type="button" class="mini-btn" title="Vista móvil 390px">📱</button>
+        <button id="btn-close-config" type="button" class="mini-btn">✕</button>
+      </div>
+    </div>
+
+    <div class="drawer-export-bar">
+      <button id="btn-export-html" type="button" class="btn-export-main">⚡ Exportar .HTML Listo para Dominio</button>
+      <div class="export-grid-4">
+        <button id="btn-dl-json" type="button" class="mini-btn">↓ .JSON</button>
+        <button id="btn-ul-json" type="button" class="mini-btn">↑ .JSON</button>
+        <button id="btn-copy-link" type="button" class="mini-btn">🔗 Link</button>
+        <button id="btn-reset-all" type="button" class="mini-btn">↺ Reset</button>
+      </div>
+      <input id="input-ul-json" type="file" accept=".json,application/json" class="hidden-pane" />
+    </div>
+
+    <div class="drawer-tabs">
+      <button id="tab-content" type="button" class="mini-btn is-active" style="border:none;">✎ Producto, Capas & Copy</button>
+      <button id="tab-physics" type="button" class="mini-btn" style="border:none;">⚙ Colores & Física Z</button>
+    </div>
+
+    <!-- PESTAÑA 1: MARCA, TIPOGRAFÍAS, 3 CAPAS PARALLAX Y COPY ES/EN -->
+    <div id="pane-content" class="drawer-body">
+      <div class="cfg-section-label">Marca, Tipografía y CTA · Brand & Typography</div>
+      <div class="cfg-row-2">
+        <input id="inp-brand" type="text" class="cfg-input" placeholder="Marca / Kit" />
+        <input id="inp-monogram" type="text" class="cfg-input" maxlength="2" placeholder="Monograma (A)" />
+      </div>
+      <input id="inp-hdr-title" type="text" class="cfg-input" placeholder="Título en cabecera" />
+      <div class="cfg-row-2">
+        <select id="sel-font-display" class="cfg-select">
+          <option value="Cormorant Garamond">Cormorant Garamond</option>
+          <option value="Cinzel">Cinzel</option>
+          <option value="Playfair Display">Playfair Display</option>
+          <option value="Syne">Syne</option>
+          <option value="Space Grotesk">Space Grotesk</option>
+        </select>
+        <select id="sel-font-body" class="cfg-select">
+          <option value="Inter">Inter</option>
+          <option value="Plus Jakarta Sans">Plus Jakarta Sans</option>
+          <option value="Space Grotesk">Space Grotesk</option>
+        </select>
+      </div>
+      <div class="cfg-row-2">
+        <input id="inp-cta-label" type="text" class="cfg-input" placeholder="Texto botón oferta/CTA" />
+        <input id="inp-cta-url" type="text" class="cfg-input" placeholder="URL (https://... o #)" />
+      </div>
+      <input id="inp-ga-id" type="text" class="cfg-input" placeholder="ID Google Analytics 4 (opcional, ej. G-XXXX)" />
+
+      <div class="cfg-section-label">3 Capas Parallax en Eje Z · Z-Layers Media</div>
+      <div style="display:flex;flex-direction:column;gap:0.45rem;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:0.4rem;">
+          <label style="display:flex;align-items:center;gap:0.35rem;font-size:0.68rem;cursor:pointer;">
+            <input id="chk-layer-portrait" type="checkbox" checked />
+            <span>Capa Media (Retrato / Producto)</span>
+          </label>
+          <button type="button" data-upload-layer="portrait" class="mini-btn">📁 Foto</button>
+        </div>
+        <input id="inp-url-portrait" type="text" class="cfg-input" placeholder="URL Capa Media" />
+
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:0.4rem;">
+          <label style="display:flex;align-items:center;gap:0.35rem;font-size:0.68rem;cursor:pointer;">
+            <input id="chk-layer-body" type="checkbox" checked />
+            <span>Capa Fondo (Cuerpo / Ambiente)</span>
+          </label>
+          <button type="button" data-upload-layer="body" class="mini-btn">📁 Foto</button>
+        </div>
+        <input id="inp-url-body" type="text" class="cfg-input" placeholder="URL Capa Fondo" />
+
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:0.4rem;">
+          <label style="display:flex;align-items:center;gap:0.35rem;font-size:0.68rem;cursor:pointer;">
+            <input id="chk-layer-bracelet" type="checkbox" checked />
+            <span>Capa Frente (Detalle / Aro Z+)</span>
+          </label>
+          <button type="button" data-upload-layer="bracelet" class="mini-btn">📁 Foto</button>
+        </div>
+        <input id="inp-url-bracelet" type="text" class="cfg-input" placeholder="URL Capa Frente" />
+        <input id="input-upload-layer-file" type="file" accept="image/*" class="hidden-pane" />
+      </div>
+
+      <div class="cfg-section-label">Editor de Copy por Idioma · Scene Copy</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <span style="font-size:0.66rem;color:var(--warm-gray);">Editando idioma:</span>
+        <div style="display:flex;gap:0.3rem;">
+          <button id="btn-edit-copy-es" type="button" class="mini-btn is-active">Español (ES)</button>
+          <button id="btn-edit-copy-en" type="button" class="mini-btn">English (EN)</button>
+        </div>
+      </div>
+
+      <input id="inp-e1-kicker" type="text" class="cfg-input" placeholder="01 · Kicker" />
+      <input id="inp-e1-note" type="text" class="cfg-input" placeholder="01 · Nota superior" />
+      <div id="edit-e1-rows-box" style="display:flex;flex-direction:column;gap:0.45rem;"></div>
+
+      <input id="inp-e2-base-head" type="text" class="cfg-input" placeholder="02 · Titular base (Dolor)" />
+      <input id="inp-e2-base-tags" type="text" class="cfg-input" placeholder="02 · Etiquetas base (separadas por coma)" />
+      <input id="inp-e2-rev-head" type="text" class="cfg-input" placeholder="02 · Titular revelado (permite <em>...</em>)" />
+      <input id="inp-e2-rev-tags" type="text" class="cfg-input" placeholder="02 · Etiquetas reveladas (separadas por coma)" />
+
+      <input id="inp-e3-kicker" type="text" class="cfg-input" placeholder="03 · Kicker Bandas" />
+      <div id="edit-e3-bands-box" style="display:flex;flex-direction:column;gap:0.45rem;"></div>
+
+      <label style="display:flex;align-items:center;justify-content:space-between;padding-top:0.5rem;border-top:1px solid var(--hairline);font-size:0.68rem;color:var(--warm-gray);cursor:pointer;">
+        <span>Ocultar panel "Calibrar" en .HTML exportado</span>
+        <input id="chk-hide-calibrator-export" type="checkbox" checked />
+      </label>
+    </div>
+
+    <!-- PESTAÑA 2: COLORES, PRESETS Y PARÁMETROS FÍSICOS Z BILINGÜES -->
+    <div id="pane-physics" class="drawer-body hidden-pane">
+      <div class="cfg-section-label">Paleta Editorial · Color Palette</div>
+      <div class="cfg-row-4">
+        <label style="text-align:center;font-size:0.6rem;color:var(--warm-gray);cursor:pointer;">
+          <input id="col-obsidian" type="color" value="#070607" class="cfg-color-input" />
+          <div>Fondo</div>
+        </label>
+        <label style="text-align:center;font-size:0.6rem;color:var(--warm-gray);cursor:pointer;">
+          <input id="col-burgundy" type="color" value="#4a0e1b" class="cfg-color-input" />
+          <div>Cortina</div>
+        </label>
+        <label style="text-align:center;font-size:0.6rem;color:var(--warm-gray);cursor:pointer;">
+          <input id="col-gold" type="color" value="#d8b878" class="cfg-color-input" />
+          <div>Oro</div>
+        </label>
+        <label style="text-align:center;font-size:0.6rem;color:var(--warm-gray);cursor:pointer;">
+          <input id="col-ivory" type="color" value="#f4efe6" class="cfg-color-input" />
+          <div>Texto</div>
+        </label>
+      </div>
+
+      <div class="cfg-section-label">Presets de Dinámica · Motion Presets</div>
+      <div class="cfg-row-3">
+        <button type="button" data-preset="sereno" class="mini-btn ed-preset-btn">Sereno</button>
+        <button type="button" data-preset="editorial" class="mini-btn ed-preset-btn is-active">Editorial</button>
+        <button type="button" data-preset="cinematografico" class="mini-btn ed-preset-btn">Cine Z</button>
+      </div>
+
+      <div id="ed-sliders-container" style="display:flex;flex-direction:column;gap:0.75rem;"></div>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =======================================================================
+      // 1. CONFIGURACIÓN PRINCIPAL Y DICCIONARIO BILINGÜE (ES / EN)
+      // =======================================================================
+      const ARCANO_EDITORIAL_CONFIG = {
+        brandName: 'ARCANO',
+        monogram: 'A',
+        headerTitle: 'EDITORIAL PARALLAX 3D',
+        ctaLabel: '✦ Ver Oferta',
+        ctaUrl: '',
+        gaMeasurementId: '',
+        hideCalibratorOnExport: true,
+
+        fontDisplay: 'Cormorant Garamond',
+        fontBody: 'Inter',
+
+        obsidianColor: '#070607',
+        burgundyColor: '#4a0e1b',
+        goldColor: '#d8b878',
+        ivoryColor: '#f4efe6',
+        preset: 'editorial',
+
+        layerPortraitEnabled: true,
+        layerBodyEnabled: true,
+        layerBraceletEnabled: true,
+        layerPortraitUrl: 'https://placehold.co/420x520/19070c/d8b878?text=CAPA+MEDIA+Z',
+        layerBodyUrl: 'https://placehold.co/340x400/120508/c59f59?text=CAPA+FONDO+Z',
+        layerBraceletUrl: 'https://placehold.co/220x220/260a11/d8b878?text=FRENTE+Z',
+
+        sceneStepZ: 1150,
+        zDollyRange: 420,
+        layerDepthBlur: 2.2,
+        parallaxTilt: 18,
+        lensRadius: 165,
+        starCount: 95,
+        scrollNavigatesScenes: true,
+      };
+
+      const COPY = {
+        es: {
+          hdrSub: 'Dirección Creativa IA · Paid Media · Embudos de Venta',
+          dock: ['01 · Cortina Editorial', '02 · Lente de Contraste', '03 · Bandas Arquitectónicas'],
+          e1Kicker: '01 · SISTEMA ARCANO — ÍNDICE DE IMPACTO',
+          e1Note: 'Pasa el cursor sobre cada pilar para inspeccionar la evidencia',
+          e1Rows: [
+            { num: '01', title: 'Retención de Gancho', pill: '98.7% (0–3s)', kpi: '98.7%', label: 'RETENCIÓN 0–3s', proof: 'Gancho de alto contraste y cortes al pulso musical que detienen el scroll.' },
+            { num: '02', title: 'Matriz Visual Lock', pill: '5 Ángulos', kpi: '5 Ángulos', label: 'CONSISTENCIA IA', proof: 'Consistencia facial y de marca en IA para pruebas A/B sin ruido visual.' },
+            { num: '03', title: 'Telemetría & Pauta', pill: '287K+ Vistas', kpi: '287K+', label: 'DEMAND GEN & META', proof: 'Google Ads Demand Gen, Meta Ads y medición real con Google Tag.' },
+            { num: '04', title: 'Cierre Automatizado', pill: 'Pipeline Directo', kpi: '1-Click', label: 'TIENDA + WHATSAPP', proof: 'Tráfico calificado directo a Tienda Arcano y WhatsApp Business.' },
+          ],
+          e2BaseKicker: 'DIAGNÓSTICO DE PAUTA · EL DOLOR',
+          e2BaseHeadline: 'LA FATIGA CREATIVA QUEMA TU PRESUPUESTO EN SILENCIO.',
+          e2BaseTags: ['CAC elevado', 'Anuncios genéricos', 'Decisiones por intuición'],
+          e2RevKicker: 'ARQUITECTURA ARCANO · LA SOLUCIÓN',
+          e2RevHeadline: '<em>98.7% DE RETENCIÓN.</em> CERO FUGAS EN TU EMBUDO.',
+          e2RevTags: ['Visual Lock IA', 'Telemetría Google Tag', 'Escala con Datos'],
+          e2Hint: 'Mueve el cursor para revelar el contraste',
+          e2LockOff: 'Mantener Revelado',
+          e2LockOn: 'Liberar Lente',
+          e3Kicker: '03 · EMBUDO ARCANO — ARQUITECTURA DE CONVERSIÓN',
+          e3Note: 'Explora las 4 etapas del sistema de adquisición',
+          e3Bands: [
+            { num: '01', shortTitle: 'CREATIVO IA (0–3s)', stageTag: 'ETAPA 01 · IMPACTO', metric: '98.7%', desc: 'Ganchos cinematográficos con identidad bloqueada en 5 ángulos.' },
+            { num: '02', shortTitle: 'PAUTA ACTIVA', stageTag: 'ETAPA 02 · DISTRIBUCIÓN', metric: '287K+', desc: 'Campañas Demand Gen y Meta Ads optimizadas contra fatiga creativa.' },
+            { num: '03', shortTitle: 'TELEMETRÍA', stageTag: 'ETAPA 03 · DATOS', metric: '2,500+ hrs', desc: 'Rastreo de conversiones en Google Tag y pruebas A/B basadas en datos.' },
+            { num: '04', shortTitle: 'CONVERSIÓN', stageTag: 'ETAPA 04 · CIERRE', metric: '1-Click', desc: 'Embudos sin fricción conectados a Tienda Arcano y WhatsApp Business.' },
+          ],
+        },
+        en: {
+          hdrSub: 'AI Creative Direction · Paid Media · Sales Funnels',
+          dock: ['01 · Editorial Curtain', '02 · Contrast Lens', '03 · Architectural Bands'],
+          e1Kicker: '01 · ARCANO SYSTEM — IMPACT INDEX',
+          e1Note: 'Hover over each pillar to inspect verified proof',
+          e1Rows: [
+            { num: '01', title: 'Hook Retention', pill: '98.7% (0–3s)', kpi: '98.7%', label: '0–3s HOOK HOLD', proof: 'High-contrast opening hooks and beat-synced cuts engineered to stop the scroll.' },
+            { num: '02', title: 'Visual Lock Matrix', pill: '5 Angles', kpi: '5 Angles', label: 'AI CONSISTENCY', proof: 'Locked facial and brand identity in AI for clean, noise-free A/B testing.' },
+            { num: '03', title: 'Telemetry & Media', pill: '287K+ Views', kpi: '287K+', label: 'DEMAND GEN & META', proof: 'Google Ads Demand Gen, Meta Ads, and verified conversion tracking via Google Tag.' },
+            { num: '04', title: 'Automated Closing', pill: 'Direct Pipeline', kpi: '1-Click', label: 'STORE + WHATSAPP', proof: 'Qualified traffic routed directly to Arcano Store and WhatsApp Business.' },
+          ],
+          e2BaseKicker: 'AD SPEND DIAGNOSTIC · THE PAIN',
+          e2BaseHeadline: 'CREATIVE FATIGUE QUIETLY BURNS YOUR AD SPEND.',
+          e2BaseTags: ['High CAC', 'Generic Ads', 'Gut-Feeling Decisions'],
+          e2RevKicker: 'ARCANO ARCHITECTURE · THE FIX',
+          e2RevHeadline: '<em>98.7% HOOK RETENTION.</em> ZERO FUNNEL LEAKS.',
+          e2RevTags: ['AI Visual Lock', 'Google Tag Telemetry', 'Data-Driven Scale'],
+          e2Hint: 'Move cursor to reveal contrast',
+          e2LockOff: 'Lock Reveal',
+          e2LockOn: 'Release Lens',
+          e3Kicker: '03 · ARCANO FUNNEL — CONVERSION ARCHITECTURE',
+          e3Note: 'Explore the 4 stages of the acquisition system',
+          e3Bands: [
+            { num: '01', shortTitle: 'AI CREATIVE (0–3s)', stageTag: 'STAGE 01 · ATTENTION', metric: '98.7%', desc: 'Cinematic hooks with character identity locked across 5 studio angles.' },
+            { num: '02', shortTitle: 'PAID MEDIA', stageTag: 'STAGE 02 · DISTRIBUTION', metric: '287K+', desc: 'Demand Gen and Meta Ads campaigns engineered against creative fatigue.' },
+            { num: '03', shortTitle: 'TELEMETRY', stageTag: 'STAGE 03 · DATA', metric: '2,500+ hrs', desc: 'Verified Google Tag conversion tracking and clean data-driven A/B tests.' },
+            { num: '04', shortTitle: 'CONVERSION', stageTag: 'STAGE 04 · CLOSING', metric: '1-Click', desc: 'Frictionless funnels connected directly to Arcano Store and WhatsApp Business.' },
+          ],
+        },
+      };
+
+      const EDITORIAL_PRESETS = {
+        sereno: {
+          sceneStepZ: 950, zDollyRange: 260, layerDepthBlur: 1.5, parallaxTilt: 11, lensRadius: 145, starCount: 70, scrollNavigatesScenes: false,
+        },
+        editorial: {
+          sceneStepZ: 1150, zDollyRange: 420, layerDepthBlur: 2.2, parallaxTilt: 18, lensRadius: 165, starCount: 95, scrollNavigatesScenes: true,
+        },
+        cinematografico: {
+          sceneStepZ: 1450, zDollyRange: 540, layerDepthBlur: 4.5, parallaxTilt: 28, lensRadius: 210, starCount: 150, scrollNavigatesScenes: true,
+        },
+      };
+
+      const STORAGE_KEY = 'arcano_editorial_parallax_v1';
+      const DEFAULT_SNAPSHOT = {
+        config: JSON.parse(JSON.stringify(ARCANO_EDITORIAL_CONFIG)),
+        copy: JSON.parse(JSON.stringify(COPY)),
+      };
+
+      // =======================================================================
+      // 2. ESTADO DEL ESCENARIO, LENTE DE CONTRASTE Y PARALLAX Z
+      // =======================================================================
+      let currentLang = 'es';
+      let editingCopyLang = 'es';
+      let currentScene = 1;
+      let openCurtainIdx = -1;
+      let activeRibbonIdx = 0;
+      let vw = window.innerWidth;
+      let vh = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      let camZ = 0;
+      let targetDollyZ = 0;
+      let mx = 0;
+      let my = 0;
+      let tx = 0;
+      let ty = 0;
+      let lastNow = performance.now();
+      let lastWheelSceneTime = 0;
+
+      const zCanvas = document.getElementById('editorial-z-canvas');
+      const zCtx = zCanvas.getContext('2d');
+      const cameraRig = document.getElementById('z-camera-rig');
+      const backdropEl = document.querySelector('.studio-backdrop');
+      const frameEl = document.querySelector('.studio-frame');
+      const portraitEl = document.getElementById('px-layer-portrait');
+      const bodyLayerEl = document.getElementById('px-layer-body');
+      const braceletEl = document.getElementById('px-layer-bracelet');
+
+      const zStars = [];
+      let goldRgbStr = '216, 184, 120';
+
+      function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+      function hexToRgb(hex) {
+        const clean = (hex || '').replace('#', '');
+        const num = parseInt(clean, 16);
+        if (Number.isNaN(num)) return '216, 184, 120';
+        return `${(num >> 16) & 255}, ${(num >> 8) & 255}, ${num & 255}`;
+      }
+
+      function rebuildZStars() {
+        zStars.length = 0;
+        const count = Math.round(ARCANO_EDITORIAL_CONFIG.starCount || 95);
+        for (let i = 0; i < count; i++) {
+          zStars.push({
+            x: (Math.random() - 0.5) * 2.2,
+            y: (Math.random() - 0.5) * 2.2,
+            z: Math.random() * 950 + 40,
+            prevZ: 990,
+            size: Math.random() * 1.45 + 0.4,
+            alpha: Math.random() * 0.42 + 0.1,
+          });
+        }
+      }
+
+      function resizeViewport() {
+        vw = window.innerWidth;
+        vh = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        zCanvas.width = Math.floor(vw * dpr);
+        zCanvas.height = Math.floor(vh * dpr);
+        zCanvas.style.width = `${vw}px`;
+        zCanvas.style.height = `${vh}px`;
+        zCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      // Tarjeta flotante de métricas (Efecto 01)
+      const curtainListEl = document.getElementById('curtain-list');
+      const floatingCard = document.getElementById('floating-kpi-card');
+      const fkcLabel = document.getElementById('fkc-label');
+      const fkcNum = document.getElementById('fkc-num');
+      const fkcMetric = document.getElementById('fkc-metric');
+      const fkcProof = document.getElementById('fkc-proof');
+
+      const cardState = {
+        visible: false,
+        targetX: vw * 0.5,
+        targetY: vh * 0.5,
+        x: vw * 0.5,
+        y: vh * 0.5,
+      };
+
+      // Lente de Contraste (Efecto 02)
+      const lensStage = document.getElementById('lens-stage');
+      const lensRevealLayer = document.getElementById('lens-reveal-layer');
+      const lensRing = document.getElementById('lens-ring');
+      const lensFooterBar = document.getElementById('lens-footer-bar');
+      const btnLockReveal = document.getElementById('btn-lock-reveal');
+
+      const lens = {
+        x: vw * 0.5,
+        y: vh * 0.48,
+        tx: vw * 0.5,
+        ty: vh * 0.48,
+        r: 145,
+        tr: 145,
+        hovering: false,
+        overFooter: false,
+        locked: false,
+      };
+
+      function getTargetLensRadius() {
+        if (lens.locked) return Math.hypot(vw, vh) * 1.1;
+        if (lens.overFooter) return 0;
+        const baseR = ARCANO_EDITORIAL_CONFIG.lensRadius || 165;
+        return lens.hovering ? baseR : Math.max(88, baseR * 0.62);
+      }
+
+      function syncLensFooterVisibility() {
+        lensFooterBar.classList.toggle('is-visible', currentScene === 2);
+      }
+
+      function renderCurtainRows() {
+        const rows = COPY[currentLang].e1Rows;
+        curtainListEl.innerHTML = '';
+
+        rows.forEach((row, idx) => {
+          const article = document.createElement('article');
+          article.className = 'curtain-row' + (openCurtainIdx === idx ? ' is-open' : '');
+          article.setAttribute('tabindex', '0');
+
+          article.innerHTML = `
+            <div class="curtain-bg" aria-hidden="true"></div>
+            <div class="curtain-row-main">
+              <span class="curtain-index">${row.num}</span>
+              <div class="slot-mask">
+                <span class="slot-text slot-text--upright">${row.title}</span>
+                <span class="slot-text slot-text--italic" aria-hidden="true">${row.title}</span>
+              </div>
+              <span class="curtain-pill">${row.pill}</span>
+            </div>
+            <div class="curtain-mobile-drawer">
+              <div class="curtain-mobile-inner">
+                <p class="curtain-mobile-copy">${row.proof}</p>
+              </div>
+            </div>
+          `;
+
+          article.addEventListener('mouseenter', (e) => {
+            if (currentScene !== 1) return;
+            fkcLabel.textContent = row.label;
+            fkcNum.textContent = row.num;
+            fkcMetric.textContent = row.kpi;
+            fkcProof.textContent = row.proof;
+            cardState.targetX = e.clientX;
+            cardState.targetY = e.clientY;
+            if (!cardState.visible) {
+              cardState.x = e.clientX;
+              cardState.y = e.clientY;
+            }
+            cardState.visible = true;
+            floatingCard.classList.add('is-visible');
+          });
+
+          article.addEventListener('mousemove', (e) => {
+            if (currentScene !== 1) return;
+            cardState.targetX = e.clientX;
+            cardState.targetY = e.clientY;
+          });
+
+          article.addEventListener('click', () => {
+            const wasOpen = article.classList.contains('is-open');
+            curtainListEl.querySelectorAll('.curtain-row').forEach((r) => r.classList.remove('is-open'));
+            if (!wasOpen) {
+              article.classList.add('is-open');
+              openCurtainIdx = idx;
+            } else {
+              openCurtainIdx = -1;
+            }
+          });
+
+          article.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              article.click();
+            }
+          });
+
+          curtainListEl.appendChild(article);
+        });
+      }
+
+      curtainListEl.addEventListener('mouseleave', () => {
+        cardState.visible = false;
+        floatingCard.classList.remove('is-visible');
+      });
+
+      lensStage.addEventListener('mousemove', (e) => {
+        if (currentScene !== 2) return;
+        lens.hovering = true;
+        lens.tx = e.clientX;
+        lens.ty = e.clientY;
+      });
+
+      lensStage.addEventListener('mouseenter', (e) => {
+        if (currentScene !== 2) return;
+        lens.hovering = true;
+        lens.tx = e.clientX;
+        lens.ty = e.clientY;
+      });
+
+      lensStage.addEventListener('mouseleave', () => { lens.hovering = false; });
+
+      lensStage.addEventListener('touchstart', (e) => {
+        if (currentScene !== 2 || !e.touches || !e.touches[0]) return;
+        lens.hovering = true;
+        lens.tx = e.touches[0].clientX;
+        lens.ty = e.touches[0].clientY;
+      }, { passive: true });
+
+      lensStage.addEventListener('touchmove', (e) => {
+        if (currentScene !== 2 || !e.touches || !e.touches[0]) return;
+        lens.hovering = true;
+        lens.tx = e.touches[0].clientX;
+        lens.ty = e.touches[0].clientY;
+      }, { passive: true });
+
+      lensStage.addEventListener('touchend', () => { lens.hovering = false; }, { passive: true });
+
+      lensFooterBar.addEventListener('mouseenter', () => { lens.overFooter = true; });
+      lensFooterBar.addEventListener('mouseleave', () => { lens.overFooter = false; });
+
+      btnLockReveal.addEventListener('click', (e) => {
+        e.stopPropagation();
+        lens.locked = !lens.locked;
+        btnLockReveal.classList.toggle('is-locked', lens.locked);
+        btnLockReveal.textContent = lens.locked ? COPY[currentLang].e2LockOn : COPY[currentLang].e2LockOff;
+      });
+
+      function renderLensCopy() {
+        const c = COPY[currentLang];
+        document.getElementById('e2-base-kicker').textContent = c.e2BaseKicker;
+        document.getElementById('e2-base-headline').textContent = c.e2BaseHeadline;
+        document.getElementById('e2-rev-kicker').textContent = c.e2RevKicker;
+        document.getElementById('e2-rev-headline').innerHTML = c.e2RevHeadline;
+        document.getElementById('e2-hint').textContent = c.e2Hint;
+        btnLockReveal.textContent = lens.locked ? c.e2LockOn : c.e2LockOff;
+
+        document.getElementById('e2-base-tags').innerHTML = c.e2BaseTags.map((t) => `<span class="lens-tag">${t}</span>`).join('');
+        document.getElementById('e2-rev-tags').innerHTML = c.e2RevTags.map((t) => `<span class="lens-tag">${t}</span>`).join('');
+      }
+
+      const ribbonContainer = document.getElementById('ribbon-container');
+      function setExpandedRibbon(index) {
+        activeRibbonIdx = index;
+        ribbonContainer.querySelectorAll('.ribbon-panel').forEach((panel, idx) => {
+          panel.classList.toggle('is-expanded', idx === index);
+        });
+      }
+
+      function renderRibbons() {
+        const bands = COPY[currentLang].e3Bands;
+        ribbonContainer.innerHTML = '';
+
+        bands.forEach((band, idx) => {
+          const panel = document.createElement('article');
+          panel.className = 'ribbon-panel' + (activeRibbonIdx === idx ? ' is-expanded' : '');
+          panel.setAttribute('tabindex', '0');
+
+          panel.innerHTML = `
+            <div class="ribbon-glow" aria-hidden="true"></div>
+            <div class="ribbon-top">
+              <span class="ribbon-num">${band.num}</span>
+              <span class="ribbon-stage-tag">${band.stageTag}</span>
+            </div>
+            <h2 class="ribbon-vertical-title">${band.shortTitle}</h2>
+            <div class="ribbon-body">
+              <div class="ribbon-metric">${band.metric}</div>
+              <h3 class="ribbon-title-expanded">${band.shortTitle}</h3>
+              <p class="ribbon-desc">${band.desc}</p>
+              <div class="ribbon-progress-track">
+                <div class="ribbon-progress-fill"></div>
+              </div>
+            </div>
+          `;
+
+          panel.addEventListener('mouseenter', () => {
+            if (currentScene === 3 && window.innerWidth > 900) setExpandedRibbon(idx);
+          });
+          panel.addEventListener('click', () => setExpandedRibbon(idx));
+          panel.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              setExpandedRibbon(idx);
+            }
+          });
+          ribbonContainer.appendChild(panel);
+        });
+      }
+
+      function switchScene(sceneNum) {
+        const nextScene = clamp(Number(sceneNum) || 1, 1, 3);
+        if (nextScene === currentScene) return;
+        currentScene = nextScene;
+
+        document.querySelectorAll('.scene').forEach((el, idx) => {
+          el.classList.toggle('is-active', idx + 1 === currentScene);
+        });
+
+        document.querySelectorAll('.dock-btn').forEach((btn) => {
+          btn.classList.toggle('is-active', Number(btn.dataset.scene) === currentScene);
+        });
+
+        if (currentScene !== 1) {
+          cardState.visible = false;
+          floatingCard.classList.remove('is-visible');
+        }
+        syncLensFooterVisibility();
+      }
+
+      function applyLanguage(lang) {
+        currentLang = lang;
+        const c = COPY[lang];
+        document.documentElement.lang = lang;
+        document.getElementById('btn-lang-es').classList.toggle('is-active', lang === 'es');
+        document.getElementById('btn-lang-en').classList.toggle('is-active', lang === 'en');
+
+        document.getElementById('hdr-sub-text').textContent = c.hdrSub;
+        document.getElementById('dock-1').textContent = c.dock[0];
+        document.getElementById('dock-2').textContent = c.dock[1];
+        document.getElementById('dock-3').textContent = c.dock[2];
+
+        document.getElementById('e1-kicker').textContent = c.e1Kicker;
+        document.getElementById('e1-note').textContent = c.e1Note;
+        document.getElementById('e3-kicker').textContent = c.e3Kicker;
+        document.getElementById('e3-note').textContent = c.e3Note;
+
+        renderCurtainRows();
+        renderLensCopy();
+        renderRibbons();
+      }
+
+      // =======================================================================
+      // 3. APLICAR CONFIGURACIÓN, CAPAS PARALLAX Y ANALYTICS
+      // =======================================================================
+      function initAnalyticsIfConfigured() {
+        const gaId = (ARCANO_EDITORIAL_CONFIG.gaMeasurementId || '').trim();
+        if (!gaId || document.getElementById('arcano-ed-ga')) return;
+        const s = document.createElement('script');
+        s.id = 'arcano-ed-ga';
+        s.async = true;
+        s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', gaId);
+      }
+
+      function applyConfigToDOM() {
+        const cfg = ARCANO_EDITORIAL_CONFIG;
+        const root = document.documentElement;
+        goldRgbStr = hexToRgb(cfg.goldColor);
+
+        root.style.setProperty('--font-display', `'${cfg.fontDisplay || 'Cormorant Garamond'}'`);
+        root.style.setProperty('--font-body', `'${cfg.fontBody || 'Inter'}'`);
+        root.style.setProperty('--obsidian', cfg.obsidianColor);
+        root.style.setProperty('--obsidian-rgb', hexToRgb(cfg.obsidianColor));
+        root.style.setProperty('--burgundy', cfg.burgundyColor);
+        root.style.setProperty('--burgundy-rgb', hexToRgb(cfg.burgundyColor));
+        root.style.setProperty('--gold', cfg.goldColor);
+        root.style.setProperty('--gold-rgb', goldRgbStr);
+        root.style.setProperty('--ivory', cfg.ivoryColor);
+        root.style.setProperty('--ivory-rgb', hexToRgb(cfg.ivoryColor));
+        root.style.setProperty('--layer-blur', `${cfg.layerDepthBlur}px`);
+
+        document.title = `${cfg.brandName || 'ARCANO'} · ${cfg.headerTitle || 'Editorial Parallax 3D'}`;
+        document.getElementById('meta-og-title').setAttribute('content', document.title);
+
+        document.getElementById('brand-name-text').textContent = cfg.brandName || 'ARCANO';
+        document.getElementById('brand-monogram').textContent = (cfg.monogram || (cfg.brandName || 'A')[0] || 'A').toUpperCase();
+        document.getElementById('hdr-title-text').textContent = cfg.headerTitle || 'EDITORIAL PARALLAX 3D';
+
+        const ctaEl = document.getElementById('btn-top-cta');
+        const cleanUrl = (cfg.ctaUrl || '').trim();
+        ctaEl.textContent = cfg.ctaLabel || '✦ Ver Oferta';
+        if (cleanUrl) {
+          ctaEl.classList.remove('is-hidden');
+          ctaEl.setAttribute('href', cleanUrl);
+          if (cleanUrl.startsWith('http')) {
+            ctaEl.setAttribute('target', '_blank');
+            ctaEl.setAttribute('rel', 'noopener noreferrer');
+          } else {
+            ctaEl.removeAttribute('target');
+          }
+        } else {
+          ctaEl.classList.add('is-hidden');
+        }
+
+        const setLayer = (el, enabled, url) => {
+          if (!el) return;
+          el.classList.toggle('is-hidden', !enabled);
+          if (url && el.getAttribute('src') !== url) el.setAttribute('src', url);
+        };
+        setLayer(portraitEl, cfg.layerPortraitEnabled, cfg.layerPortraitUrl);
+        setLayer(bodyLayerEl, cfg.layerBodyEnabled, cfg.layerBodyUrl);
+        setLayer(braceletEl, cfg.layerBraceletEnabled, cfg.layerBraceletUrl);
+      }
+
+      // =======================================================================
+      // 4. BUCLE UNIFICADO A 60/120HZ (DELTA-TIME + PARALLAX Z + LENTE + KPI)
+      // =======================================================================
+      function positionZLayer(el, baseZ, depthFactor, dt) {
+        if (!el || el.classList.contains('is-hidden')) return;
+        const z = baseZ + camZ * depthFactor;
+        const perspectiveD = 1150;
+        const s = clamp(1 + z / perspectiveD, 0.45, 1.85);
+        const px = mx * ARCANO_EDITORIAL_CONFIG.parallaxTilt * depthFactor;
+        const py = my * (ARCANO_EDITORIAL_CONFIG.parallaxTilt * 0.72) * depthFactor;
+        const blurAmt = z < -180 ? Math.min(8, Math.abs(z + 180) * 0.008 * ARCANO_EDITORIAL_CONFIG.layerDepthBlur) : 0;
+
+        el.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, ${z.toFixed(0)}px) scale(${s.toFixed(3)})`;
+        el.style.filter = blurAmt > 0.2 ? `blur(${blurAmt.toFixed(1)}px)` : 'none';
+      }
+
+      function drawZStarfield(dt) {
+        const focal = 420;
+        const cx = vw * 0.5 + mx * -16;
+        const cy = vh * 0.5 + my * -12;
+        const speedZ = 0.65 + Math.abs(targetDollyZ) * 0.012;
+
+        zCtx.clearRect(0, 0, vw, vh);
+        for (let i = 0; i < zStars.length; i++) {
+          const st = zStars[i];
+          st.prevZ = st.z;
+          st.z -= speedZ * dt;
+          if (st.z <= 12) {
+            st.x = (Math.random() - 0.5) * 2.2;
+            st.y = (Math.random() - 0.5) * 2.2;
+            st.z = 980;
+            st.prevZ = 980;
+          }
+          const px = cx + (st.x * focal * vw * 0.45) / st.z;
+          const py = cy + (st.y * focal * vh * 0.45) / st.z;
+          const alpha = clamp(1 - st.z / 980, 0, 1) * st.alpha;
+
+          zCtx.fillStyle = `rgba(${goldRgbStr}, ${alpha.toFixed(3)})`;
+          zCtx.beginPath();
+          zCtx.arc(px, py, st.size, 0, Math.PI * 2);
+          zCtx.fill();
+        }
+      }
+
+      function tick(now) {
+        requestAnimationFrame(tick);
+
+        const dt = clamp((now - lastNow) / 16.6667, 0.1, 2.5);
+        lastNow = now;
+        const t = now * 0.001;
+
+        camZ += (targetDollyZ - camZ) * (1 - Math.pow(0.93, dt));
+        mx += (tx - mx) * (1 - Math.pow(0.94, dt));
+        my += (ty - my) * (1 - Math.pow(0.94, dt));
+
+        if (backdropEl) {
+          backdropEl.style.transform = `translateZ(${(-600 + camZ * 0.25).toFixed(0)}px) scale(1.6)`;
+        }
+        if (frameEl) {
+          frameEl.style.transform = `translateZ(${(camZ * 0.5).toFixed(0)}px)`;
+        }
+
+        positionZLayer(portraitEl, -160, 1.0, dt);
+        positionZLayer(bodyLayerEl, -320, 1.6, dt);
+        positionZLayer(braceletEl, 120, 0.6, dt);
+
+        drawZStarfield(dt);
+
+        if (currentScene === 1 && cardState.visible) {
+          cardState.x += (cardState.targetX - cardState.x) * (1 - Math.pow(0.88, dt));
+          cardState.y += (cardState.targetY - cardState.y) * (1 - Math.pow(0.88, dt));
+
+          const cardW = 305;
+          const cardH = floatingCard.offsetHeight || 152;
+          let posX = cardState.x + 26;
+          let posY = cardState.y - cardH * 0.5;
+          if (posX + cardW > vw - 24) posX = cardState.x - cardW - 26;
+          posY = Math.max(84, Math.min(vh - cardH - 92, posY));
+          floatingCard.style.transform = `translate3d(${posX.toFixed(1)}px, ${posY.toFixed(1)}px, 0) scale(1)`;
+        }
+
+        if (currentScene === 2) {
+          if (!lens.hovering && !lens.locked) {
+            lens.tx = vw * 0.5 + Math.sin(t * 0.42) * Math.min(vw * 0.2, 220);
+            lens.ty = vh * 0.47 + Math.sin(t * 0.84) * Math.min(vh * 0.08, 58);
+          }
+          lens.tr = getTargetLensRadius();
+
+          const posLerp = 1 - Math.pow(lens.hovering ? 0.87 : 0.955, dt);
+          const radLerp = 1 - Math.pow(0.89, dt);
+
+          lens.x += (lens.tx - lens.x) * posLerp;
+          lens.y += (lens.ty - lens.y) * posLerp;
+          lens.r += (lens.tr - lens.r) * radLerp;
+
+          const clipStr = `circle(${lens.r.toFixed(1)}px at ${lens.x.toFixed(1)}px ${lens.y.toFixed(1)}px)`;
+          lensRevealLayer.style.clipPath = clipStr;
+          lensRevealLayer.style.webkitClipPath = clipStr;
+
+          const showRing = !lens.locked && !lens.overFooter && lens.r > 8;
+          lensRing.style.opacity = showRing ? '1' : '0';
+          if (showRing) {
+            const dia = lens.r * 2;
+            lensRing.style.width = `${dia.toFixed(1)}px`;
+            lensRing.style.height = `${dia.toFixed(1)}px`;
+            lensRing.style.transform = `translate3d(${(lens.x - lens.r).toFixed(1)}px, ${(lens.y - lens.r).toFixed(1)}px, 0)`;
+          }
+        } else {
+          lensRing.style.opacity = '0';
+        }
+      }
+
+      // =======================================================================
+      // 5. ESTUDIO LATERAL, PERSISTENCIA Y EXPORTACIÓN .HTML / .JSON
+      // =======================================================================
+      const drawerEl = document.getElementById('config-drawer');
+      const statusEl = document.getElementById('cfg-status-bar');
+
+      function setStatus(msg) {
+        statusEl.textContent = msg;
+        clearTimeout(statusEl._t);
+        statusEl._t = setTimeout(() => {
+          statusEl.textContent = '60/120Hz Delta-Time · Listo para clonar';
+        }, 3200);
+      }
+
+      function saveLocal() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            config: ARCANO_EDITORIAL_CONFIG,
+            copy: COPY,
+          }));
+        } catch (err) {
+          // Ignorar si supera cuota con imágenes grandes
+        }
+      }
+
+      function applyConfigObject(payload, label) {
+        if (!payload || typeof payload !== 'object') return;
+        const srcCfg = payload.config || payload;
+        Object.keys(DEFAULT_SNAPSHOT.config).forEach((k) => {
+          if (Object.prototype.hasOwnProperty.call(srcCfg, k)) {
+            ARCANO_EDITORIAL_CONFIG[k] = srcCfg[k];
+          }
+        });
+        if (payload.copy) {
+          if (payload.copy.es) COPY.es = JSON.parse(JSON.stringify(payload.copy.es));
+          if (payload.copy.en) COPY.en = JSON.parse(JSON.stringify(payload.copy.en));
+        }
+        applyConfigToDOM();
+        initAnalyticsIfConfigured();
+        rebuildZStars();
+        applyLanguage(currentLang);
+        syncStudioInputs();
+        saveLocal();
+        if (label) setStatus(`✓ Cargado desde ${label}`);
+      }
+
+      const ED_SLIDERS = [
+        {
+          key: 'sceneStepZ',
+          label: 'sceneStepZ (px)',
+          descEs: 'Distancia en profundidad Z entre cada estación editorial.',
+          descEn: 'Z-axis spacing between editorial scenes.',
+          min: 700, max: 1800, step: 50,
+        },
+        {
+          key: 'zDollyRange',
+          label: 'zDollyRange (px)',
+          descEs: 'Alcance del avance/retroceso en Z con la rueda del mouse.',
+          descEn: 'Scroll wheel Z dolly travel range.',
+          min: 100, max: 700, step: 20,
+        },
+        {
+          key: 'layerDepthBlur',
+          label: 'layerDepthBlur (x)',
+          descEs: 'Intensidad del desenfoque óptico en capas y escenas alejadas.',
+          descEn: 'Optical depth-of-field blur strength on distant planes.',
+          min: 0, max: 8, step: 0.2,
+        },
+        {
+          key: 'parallaxTilt',
+          label: 'parallaxTilt (px)',
+          descEs: 'Amplitud del paralaje 3D al mover el cursor.',
+          descEn: '3D pointer parallax shift amplitude.',
+          min: 0, max: 40, step: 1,
+        },
+        {
+          key: 'lensRadius',
+          label: 'lensRadius (px)',
+          descEs: 'Radio del círculo revelador en el Lente de Contraste.',
+          descEn: 'Reveal circle radius for the Contrast Lens.',
+          min: 80, max: 280, step: 5,
+        },
+        {
+          key: 'starCount',
+          label: 'starCount',
+          descEs: 'Cantidad de partículas de profundidad en el espacio Z.',
+          descEn: 'Number of Z-space ambient depth particles.',
+          min: 20, max: 220, step: 10, rebuild: true,
+        },
+        {
+          key: 'scrollNavigatesScenes',
+          label: 'scrollNavigatesScenes',
+          descEs: 'Cambiar de escena automáticamente con un impulso de rueda.',
+          descEn: 'Switch scenes automatically with scroll wheel impulse.',
+          type: 'bool',
+        },
+      ];
+
+      const edSlidersBox = document.getElementById('ed-sliders-container');
+      const edSliderRefs = {};
+      const edSliderValRefs = {};
+
+      function buildEditorialSliders() {
+        edSlidersBox.innerHTML = '';
+        ED_SLIDERS.forEach((def) => {
+          const wrap = document.createElement('div');
+          wrap.style.display = 'flex';
+          wrap.style.flexDirection = 'column';
+          wrap.style.gap = '0.25rem';
+
+          if (def.type === 'bool') {
+            wrap.innerHTML = `
+              <label style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;cursor:pointer;">
+                <div>
+                  <div style="font-family:'JetBrains Mono',monospace;font-size:0.66rem;color:var(--gold);">${def.label}</div>
+                  <div style="font-size:0.64rem;color:var(--warm-gray);">${def.descEs}</div>
+                  <div style="font-size:0.58rem;opacity:0.6;">${def.descEn}</div>
+                </div>
+                <input type="checkbox" ${ARCANO_EDITORIAL_CONFIG[def.key] ? 'checked' : ''} />
+              </label>
+            `;
+            const cb = wrap.querySelector('input');
+            cb.addEventListener('change', () => {
+              ARCANO_EDITORIAL_CONFIG[def.key] = cb.checked;
+              saveLocal();
+            });
+            edSliderRefs[def.key] = cb;
+          } else {
+            wrap.innerHTML = `
+              <div style="display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:0.66rem;">
+                <span style="color:var(--gold);">${def.label}</span>
+                <span data-v>${ARCANO_EDITORIAL_CONFIG[def.key]}</span>
+              </div>
+              <div style="font-size:0.64rem;color:var(--warm-gray);">${def.descEs}</div>
+              <div style="font-size:0.58rem;opacity:0.6;">${def.descEn}</div>
+              <input type="range" class="cfg-slider" min="${def.min}" max="${def.max}" step="${def.step}" value="${ARCANO_EDITORIAL_CONFIG[def.key]}" />
+            `;
+            const inp = wrap.querySelector('input');
+            const vEl = wrap.querySelector('[data-v]');
+            inp.addEventListener('input', () => {
+              const num = parseFloat(inp.value);
+              ARCANO_EDITORIAL_CONFIG[def.key] = num;
+              vEl.textContent = String(num);
+              if (def.key === 'layerDepthBlur') applyConfigToDOM();
+              if (def.rebuild) rebuildZStars();
+              saveLocal();
+            });
+            edSliderRefs[def.key] = inp;
+            edSliderValRefs[def.key] = vEl;
+          }
+          edSlidersBox.appendChild(wrap);
+        });
+      }
+
+      function renderCopyEditors() {
+        const c = COPY[editingCopyLang];
+        document.getElementById('inp-e1-kicker').value = c.e1Kicker;
+        document.getElementById('inp-e1-note').value = c.e1Note;
+        document.getElementById('inp-e2-base-head').value = c.e2BaseHeadline;
+        document.getElementById('inp-e2-base-tags').value = c.e2BaseTags.join(', ');
+        document.getElementById('inp-e2-rev-head').value = c.e2RevHeadline;
+        document.getElementById('inp-e2-rev-tags').value = c.e2RevTags.join(', ');
+        document.getElementById('inp-e3-kicker').value = c.e3Kicker;
+
+        const rowsBox = document.getElementById('edit-e1-rows-box');
+        rowsBox.innerHTML = '';
+        c.e1Rows.forEach((r, idx) => {
+          const box = document.createElement('div');
+          box.style.cssText = 'padding:0.45rem;border:1px solid var(--hairline);border-radius:0.45rem;display:flex;flex-direction:column;gap:0.3rem;';
+          box.innerHTML = `
+            <div class="cfg-row-2">
+              <input type="text" class="cfg-input" data-r-title="${idx}" value="${r.title.replace(/"/g, '&quot;')}" placeholder="Título fila ${idx + 1}" />
+              <input type="text" class="cfg-input" data-r-pill="${idx}" value="${r.pill.replace(/"/g, '&quot;')}" placeholder="Píldora" />
+            </div>
+            <div class="cfg-row-2">
+              <input type="text" class="cfg-input" data-r-kpi="${idx}" value="${r.kpi.replace(/"/g, '&quot;')}" placeholder="Métrica KPI" />
+              <input type="text" class="cfg-input" data-r-proof="${idx}" value="${r.proof.replace(/"/g, '&quot;')}" placeholder="Evidencia" />
+            </div>
+          `;
+          box.querySelector(`[data-r-title="${idx}"]`).addEventListener('input', (e) => {
+            COPY[editingCopyLang].e1Rows[idx].title = e.target.value;
+            applyLanguage(currentLang);
+            saveLocal();
+          });
+          box.querySelector(`[data-r-pill="${idx}"]`).addEventListener('input', (e) => {
+            COPY[editingCopyLang].e1Rows[idx].pill = e.target.value;
+            applyLanguage(currentLang);
+            saveLocal();
+          });
+          box.querySelector(`[data-r-kpi="${idx}"]`).addEventListener('input', (e) => {
+            COPY[editingCopyLang].e1Rows[idx].kpi = e.target.value;
+            saveLocal();
+          });
+          box.querySelector(`[data-r-proof="${idx}"]`).addEventListener('input', (e) => {
+            COPY[editingCopyLang].e1Rows[idx].proof = e.target.value;
+            applyLanguage(currentLang);
+            saveLocal();
+          });
+          rowsBox.appendChild(box);
+        });
+
+        const bandsBox = document.getElementById('edit-e3-bands-box');
+        bandsBox.innerHTML = '';
+        c.e3Bands.forEach((b, idx) => {
+          const box = document.createElement('div');
+          box.style.cssText = 'padding:0.45rem;border:1px solid var(--hairline);border-radius:0.45rem;display:flex;flex-direction:column;gap:0.3rem;';
+          box.innerHTML = `
+            <div class="cfg-row-2">
+              <input type="text" class="cfg-input" data-b-title="${idx}" value="${b.shortTitle.replace(/"/g, '&quot;')}" placeholder="Banda ${idx + 1}" />
+              <input type="text" class="cfg-input" data-b-metric="${idx}" value="${b.metric.replace(/"/g, '&quot;')}" placeholder="Métrica" />
+            </div>
+            <input type="text" class="cfg-input" data-b-desc="${idx}" value="${b.desc.replace(/"/g, '&quot;')}" placeholder="Descripción" />
+          `;
+          box.querySelector(`[data-b-title="${idx}"]`).addEventListener('input', (e) => {
+            COPY[editingCopyLang].e3Bands[idx].shortTitle = e.target.value;
+            applyLanguage(currentLang);
+            saveLocal();
+          });
+          box.querySelector(`[data-b-metric="${idx}"]`).addEventListener('input', (e) => {
+            COPY[editingCopyLang].e3Bands[idx].metric = e.target.value;
+            applyLanguage(currentLang);
+            saveLocal();
+          });
+          box.querySelector(`[data-b-desc="${idx}"]`).addEventListener('input', (e) => {
+            COPY[editingCopyLang].e3Bands[idx].desc = e.target.value;
+            applyLanguage(currentLang);
+            saveLocal();
+          });
+          bandsBox.appendChild(box);
+        });
+      }
+
+      function syncStudioInputs() {
+        const cfg = ARCANO_EDITORIAL_CONFIG;
+        document.getElementById('inp-brand').value = cfg.brandName || '';
+        document.getElementById('inp-monogram').value = cfg.monogram || '';
+        document.getElementById('inp-hdr-title').value = cfg.headerTitle || '';
+        document.getElementById('sel-font-display').value = cfg.fontDisplay || 'Cormorant Garamond';
+        document.getElementById('sel-font-body').value = cfg.fontBody || 'Inter';
+        document.getElementById('inp-cta-label').value = cfg.ctaLabel || '';
+        document.getElementById('inp-cta-url').value = cfg.ctaUrl || '';
+        document.getElementById('inp-ga-id').value = cfg.gaMeasurementId || '';
+        document.getElementById('chk-hide-calibrator-export').checked = Boolean(cfg.hideCalibratorOnExport);
+
+        document.getElementById('chk-layer-portrait').checked = Boolean(cfg.layerPortraitEnabled);
+        document.getElementById('chk-layer-body').checked = Boolean(cfg.layerBodyEnabled);
+        document.getElementById('chk-layer-bracelet').checked = Boolean(cfg.layerBraceletEnabled);
+        document.getElementById('inp-url-portrait').value = cfg.layerPortraitUrl.startsWith('data:') ? '[Imagen local incrustada]' : cfg.layerPortraitUrl;
+        document.getElementById('inp-url-body').value = cfg.layerBodyUrl.startsWith('data:') ? '[Imagen local incrustada]' : cfg.layerBodyUrl;
+        document.getElementById('inp-url-bracelet').value = cfg.layerBraceletUrl.startsWith('data:') ? '[Imagen local incrustada]' : cfg.layerBraceletUrl;
+
+        document.getElementById('col-obsidian').value = cfg.obsidianColor;
+        document.getElementById('col-burgundy').value = cfg.burgundyColor;
+        document.getElementById('col-gold').value = cfg.goldColor;
+        document.getElementById('col-ivory').value = cfg.ivoryColor;
+
+        document.querySelectorAll('.ed-preset-btn').forEach((b) => {
+          b.classList.toggle('is-active', b.dataset.preset === cfg.preset);
+        });
+
+        ED_SLIDERS.forEach((def) => {
+          const el = edSliderRefs[def.key];
+          if (!el) return;
+          if (def.type === 'bool') el.checked = Boolean(cfg[def.key]);
+          else {
+            el.value = String(cfg[def.key]);
+            if (edSliderValRefs[def.key]) edSliderValRefs[def.key].textContent = String(cfg[def.key]);
+          }
+        });
+
+        renderCopyEditors();
+      }
+
+      // Eventos de pestañas y controles del estudio
+      const paneContent = document.getElementById('pane-content');
+      const panePhysics = document.getElementById('pane-physics');
+      const tabContent = document.getElementById('tab-content');
+      const tabPhysics = document.getElementById('tab-physics');
+
+      tabContent.addEventListener('click', () => {
+        tabContent.classList.add('is-active');
+        tabPhysics.classList.remove('is-active');
+        paneContent.classList.remove('hidden-pane');
+        panePhysics.classList.add('hidden-pane');
+      });
+
+      tabPhysics.addEventListener('click', () => {
+        tabPhysics.classList.add('is-active');
+        tabContent.classList.remove('is-active');
+        panePhysics.classList.remove('hidden-pane');
+        paneContent.classList.add('hidden-pane');
+      });
+
+      document.getElementById('btn-open-config').addEventListener('click', () => {
+        drawerEl.classList.toggle('is-open');
+      });
+      document.getElementById('btn-close-config').addEventListener('click', () => {
+        drawerEl.classList.remove('is-open');
+      });
+      document.getElementById('btn-mobile-preview').addEventListener('click', function () {
+        const active = document.body.classList.toggle('mobile-preview-mode');
+        this.classList.toggle('is-active', active);
+        resizeViewport();
+      });
+
+      const bindCfgInput = (id, key, evt = 'input') => {
+        document.getElementById(id).addEventListener(evt, (e) => {
+          ARCANO_EDITORIAL_CONFIG[key] = e.target.value;
+          applyConfigToDOM();
+          if (key === 'gaMeasurementId') initAnalyticsIfConfigured();
+          saveLocal();
+        });
+      };
+
+      bindCfgInput('inp-brand', 'brandName');
+      bindCfgInput('inp-monogram', 'monogram');
+      bindCfgInput('inp-hdr-title', 'headerTitle');
+      bindCfgInput('sel-font-display', 'fontDisplay', 'change');
+      bindCfgInput('sel-font-body', 'fontBody', 'change');
+      bindCfgInput('inp-cta-label', 'ctaLabel');
+      bindCfgInput('inp-cta-url', 'ctaUrl');
+      bindCfgInput('inp-ga-id', 'gaMeasurementId', 'change');
+
+      bindCfgInput('inp-url-portrait', 'layerPortraitUrl');
+      bindCfgInput('inp-url-body', 'layerBodyUrl');
+      bindCfgInput('inp-url-bracelet', 'layerBraceletUrl');
+
+      document.getElementById('chk-layer-portrait').addEventListener('change', (e) => {
+        ARCANO_EDITORIAL_CONFIG.layerPortraitEnabled = e.target.checked;
+        applyConfigToDOM();
+        saveLocal();
+      });
+      document.getElementById('chk-layer-body').addEventListener('change', (e) => {
+        ARCANO_EDITORIAL_CONFIG.layerBodyEnabled = e.target.checked;
+        applyConfigToDOM();
+        saveLocal();
+      });
+      document.getElementById('chk-layer-bracelet').addEventListener('change', (e) => {
+        ARCANO_EDITORIAL_CONFIG.layerBraceletEnabled = e.target.checked;
+        applyConfigToDOM();
+        saveLocal();
+      });
+      document.getElementById('chk-hide-calibrator-export').addEventListener('change', (e) => {
+        ARCANO_EDITORIAL_CONFIG.hideCalibratorOnExport = e.target.checked;
+        saveLocal();
+      });
+
+      // Carga local optimizada a WebP para cualquiera de las 3 capas Parallax
+      let activeUploadTarget = 'portrait';
+      const layerFileInput = document.getElementById('input-upload-layer-file');
+      document.querySelectorAll('[data-upload-layer]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeUploadTarget = btn.dataset.uploadLayer;
+          layerFileInput.click();
+        });
+      });
+
+      layerFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 900;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+              else { w = Math.round((w * maxDim) / h); h = maxDim; }
+            }
+            const c = document.createElement('canvas');
+            c.width = w;
+            c.height = h;
+            c.getContext('2d').drawImage(img, 0, 0, w, h);
+            const dataUrl = c.toDataURL('image/webp', 0.82);
+
+            if (activeUploadTarget === 'portrait') {
+              ARCANO_EDITORIAL_CONFIG.layerPortraitUrl = dataUrl;
+              document.getElementById('inp-url-portrait').value = '[Imagen local incrustada]';
+            } else if (activeUploadTarget === 'body') {
+              ARCANO_EDITORIAL_CONFIG.layerBodyUrl = dataUrl;
+              document.getElementById('inp-url-body').value = '[Imagen local incrustada]';
+            } else {
+              ARCANO_EDITORIAL_CONFIG.layerBraceletUrl = dataUrl;
+              document.getElementById('inp-url-bracelet').value = '[Imagen local incrustada]';
+            }
+            applyConfigToDOM();
+            saveLocal();
+            setStatus('✓ Capa Parallax optimizada e incrustada');
+          };
+          img.src = String(ev.target.result);
+        };
+        reader.readAsDataURL(file);
+        layerFileInput.value = '';
+      });
+
+      document.getElementById('btn-edit-copy-es').addEventListener('click', function () {
+        editingCopyLang = 'es';
+        this.classList.add('is-active');
+        document.getElementById('btn-edit-copy-en').classList.remove('is-active');
+        renderCopyEditors();
+      });
+
+      document.getElementById('btn-edit-copy-en').addEventListener('click', function () {
+        editingCopyLang = 'en';
+        this.classList.add('is-active');
+        document.getElementById('btn-edit-copy-es').classList.remove('is-active');
+        renderCopyEditors();
+      });
+
+      document.getElementById('inp-e1-kicker').addEventListener('input', (e) => {
+        COPY[editingCopyLang].e1Kicker = e.target.value;
+        applyLanguage(currentLang);
+        saveLocal();
+      });
+      document.getElementById('inp-e1-note').addEventListener('input', (e) => {
+        COPY[editingCopyLang].e1Note = e.target.value;
+        applyLanguage(currentLang);
+        saveLocal();
+      });
+      document.getElementById('inp-e2-base-head').addEventListener('input', (e) => {
+        COPY[editingCopyLang].e2BaseHeadline = e.target.value;
+        applyLanguage(currentLang);
+        saveLocal();
+      });
+      document.getElementById('inp-e2-base-tags').addEventListener('input', (e) => {
+        COPY[editingCopyLang].e2BaseTags = e.target.value.split(',').map((s) => s.trim()).filter(Boolean);
+        applyLanguage(currentLang);
+        saveLocal();
+      });
+      document.getElementById('inp-e2-rev-head').addEventListener('input', (e) => {
+        COPY[editingCopyLang].e2RevHeadline = e.target.value;
+        applyLanguage(currentLang);
+        saveLocal();
+      });
+      document.getElementById('inp-e2-rev-tags').addEventListener('input', (e) => {
+        COPY[editingCopyLang].e2RevTags = e.target.value.split(',').map((s) => s.trim()).filter(Boolean);
+        applyLanguage(currentLang);
+        saveLocal();
+      });
+      document.getElementById('inp-e3-kicker').addEventListener('input', (e) => {
+        COPY[editingCopyLang].e3Kicker = e.target.value;
+        applyLanguage(currentLang);
+        saveLocal();
+      });
+
+      const bindCol = (id, key) => {
+        document.getElementById(id).addEventListener('input', (e) => {
+          ARCANO_EDITORIAL_CONFIG[key] = e.target.value;
+          applyConfigToDOM();
+          saveLocal();
+        });
+      };
+      bindCol('col-obsidian', 'obsidianColor');
+      bindCol('col-burgundy', 'burgundyColor');
+      bindCol('col-gold', 'goldColor');
+      bindCol('col-ivory', 'ivoryColor');
+
+      document.querySelectorAll('.ed-preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const p = EDITORIAL_PRESETS[btn.dataset.preset];
+          if (!p) return;
+          ARCANO_EDITORIAL_CONFIG.preset = btn.dataset.preset;
+          Object.assign(ARCANO_EDITORIAL_CONFIG, p);
+          applyConfigToDOM();
+          rebuildZStars();
+          syncStudioInputs();
+          saveLocal();
+        });
+      });
+
+      // Exportar .HTML 100% autónomo
+      document.getElementById('btn-export-html').addEventListener('click', () => {
+        drawerEl.classList.remove('is-open');
+        const wasMobile = document.body.classList.contains('mobile-preview-mode');
+        if (wasMobile) document.body.classList.remove('mobile-preview-mode');
+
+        const cloned = document.documentElement.cloneNode(true);
+        const clonedBody = cloned.querySelector('body');
+        if (clonedBody) clonedBody.classList.remove('mobile-preview-mode');
+
+        const cDrawer = cloned.querySelector('#config-drawer');
+        if (cDrawer) cDrawer.classList.remove('is-open');
+
+        if (ARCANO_EDITORIAL_CONFIG.hideCalibratorOnExport) {
+          const openBtn = cloned.querySelector('#btn-open-config');
+          if (openBtn) openBtn.remove();
+          if (cDrawer) cDrawer.remove();
+        }
+
+        const serializedCfg = JSON.stringify(ARCANO_EDITORIAL_CONFIG, null, 8);
+        const serializedCopy = JSON.stringify(COPY, null, 8);
+
+        cloned.querySelectorAll('script').forEach((sc) => {
+          if (sc.textContent && sc.textContent.includes('const ARCANO_EDITORIAL_CONFIG = {')) {
+            sc.textContent = sc.textContent
+              .replace(/const ARCANO_EDITORIAL_CONFIG = \{[\s\S]*?\n      \};/, `const ARCANO_EDITORIAL_CONFIG = ${serializedCfg};`)
+              .replace(/const COPY = \{[\s\S]*?\n      \};/, `const COPY = ${serializedCopy};`);
+          }
+        });
+
+        const htmlOut = '<!DOCTYPE html>\n' + cloned.outerHTML;
+        const slug = (ARCANO_EDITORIAL_CONFIG.brandName || 'arcano-editorial')
+          .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || 'arcano-editorial';
+
+        const blob = new Blob([htmlOut], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${slug}-parallax-3d.html`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        if (wasMobile) document.body.classList.add('mobile-preview-mode');
+        setStatus(`⚡ Exportado ${slug}-parallax-3d.html`);
+      });
+
+      document.getElementById('btn-dl-json').addEventListener('click', () => {
+        const bundle = JSON.stringify({ config: ARCANO_EDITORIAL_CONFIG, copy: COPY }, null, 2);
+        const blob = new Blob([bundle], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `editorial-config-${Date.now().toString().slice(-4)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        setStatus('↓ .JSON descargado');
+      });
+
+      const ulJsonInput = document.getElementById('input-ul-json');
+      document.getElementById('btn-ul-json').addEventListener('click', () => ulJsonInput.click());
+      ulJsonInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            applyConfigObject(JSON.parse(String(ev.target.result)), file.name);
+          } catch (err) {
+            setStatus('✕ JSON inválido');
+          }
+          ulJsonInput.value = '';
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById('btn-copy-link').addEventListener('click', () => {
+        const safeCfg = { ...ARCANO_EDITORIAL_CONFIG };
+        if (safeCfg.layerPortraitUrl.startsWith('data:')) safeCfg.layerPortraitUrl = '';
+        if (safeCfg.layerBodyUrl.startsWith('data:')) safeCfg.layerBodyUrl = '';
+        if (safeCfg.layerBraceletUrl.startsWith('data:')) safeCfg.layerBraceletUrl = '';
+        const encoded = btoa(unescape(encodeURIComponent(JSON.stringify({ config: safeCfg, copy: COPY }))));
+        const shareUrl = `${window.location.origin}${window.location.pathname}?cfg=${encoded}`;
+        const ta = document.createElement('textarea');
+        ta.value = shareUrl;
+        ta.style.cssText = 'position:fixed;opacity:0;';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          setStatus('🔗 Link copiado al portapapeles');
+        } finally {
+          document.body.removeChild(ta);
+        }
+      });
+
+      document.getElementById('btn-reset-all').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        applyConfigObject(DEFAULT_SNAPSHOT, 'fábrica');
+      });
+
+      // =======================================================================
+      // 6. NAVEGACIÓN, RUEDA Z, VISIBILIDAD Y ARRANQUE
+      // =======================================================================
+      document.querySelectorAll('.dock-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          targetDollyZ = 0;
+          switchScene(Number(btn.dataset.scene));
+        });
+      });
+
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+      });
+
+      window.addEventListener('wheel', (e) => {
+        if (drawerEl.classList.contains('is-open') && drawerEl.contains(e.target)) return;
+        const range = ARCANO_EDITORIAL_CONFIG.zDollyRange || 420;
+        targetDollyZ = clamp(targetDollyZ - e.deltaY * 0.45, -range, range);
+
+        const nowMs = performance.now();
+        if (ARCANO_EDITORIAL_CONFIG.scrollNavigatesScenes && Math.abs(e.deltaY) > 65 && nowMs - lastWheelSceneTime > 520) {
+          if (e.deltaY > 65 && currentScene < 3) {
+            lastWheelSceneTime = nowMs;
+            switchScene(currentScene + 1);
+          } else if (e.deltaY < -65 && currentScene > 1) {
+            lastWheelSceneTime = nowMs;
+            switchScene(currentScene - 1);
+          }
+        }
+      }, { passive: true });
+
+      window.addEventListener('mousemove', (e) => {
+        tx = e.clientX / vw - 0.5;
+        ty = e.clientY / vh - 0.5;
+      }, { passive: true });
+
+      window.addEventListener('touchmove', (e) => {
+        if (e.touches && e.touches[0]) {
+          tx = e.touches[0].clientX / vw - 0.5;
+          ty = e.touches[0].clientY / vh - 0.5;
+        }
+      }, { passive: true });
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) lastNow = performance.now();
+      });
+
+      window.addEventListener('resize', resizeViewport, { passive: true });
+
+      window.addEventListener('load', () => {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const cfgParam = params.get('cfg');
+
+          resizeViewport();
+          buildEditorialSliders();
+          applyConfigToDOM();
+          rebuildZStars();
+          applyLanguage('es');
+          syncStudioInputs();
+          document.querySelectorAll('.scene').forEach((el, idx) => {
+            el.classList.toggle('is-active', idx + 1 === currentScene);
+          });
+          if (cfgParam) {
+            try {
+              applyConfigObject(JSON.parse(decodeURIComponent(escape(atob(cfgParam)))), 'enlace');
+            } catch (err) {
+              // Ignorar parámetro malformado
+            }
+          } else {
+            try {
+              const saved = localStorage.getItem(STORAGE_KEY);
+              if (saved) applyConfigObject(JSON.parse(saved), 'memoria local');
+            } catch (err) {
+              // Ignorar error de memoria local
+            }
+          }
+
+          initAnalyticsIfConfigured();
+          syncLensFooterVisibility();
+          if (params.get('config') === '1') drawerEl.classList.add('is-open');
+
+          lastNow = performance.now();
+          requestAnimationFrame(tick);
+        } catch (err) {
+          console.error('Error al iniciar Editorial Parallax 3D:', err);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
